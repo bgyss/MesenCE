@@ -6,7 +6,9 @@ class BmcGn45 : public MMC3
 {
 private:
 	uint8_t _selectedBlock = 0;
-	bool _wramEnabled = false;
+	//MesenCE: was _wramEnabled, which hid MMC3::_wramEnabled: both were saved under the key
+	//"wramEnabled" and a loaded state gave this one MMC3's value (same bug as MMC3_49)
+	bool _multicartWramEnabled = false;
 
 protected:
 	uint16_t RegisterStartAddress() override { return 0x6000; }
@@ -16,7 +18,11 @@ protected:
 	{
 		MMC3::Serialize(s);
 		SV(_selectedBlock);
-		SV(_wramEnabled);
+		SV(_multicartWramEnabled);
+		if(!s.IsSaving()) {
+			//MesenCE: MMC3::Serialize maps the banks before this class's fields are loaded
+			UpdateState();
+		}
 	}
 
 	void Reset(bool softReset) override
@@ -25,7 +31,7 @@ protected:
 
 		if(softReset) {
 			_selectedBlock = 0;
-			_wramEnabled = false;
+			_multicartWramEnabled = false;
 			ResetMmc3();
 			UpdateState();
 		}
@@ -44,15 +50,15 @@ protected:
 	void WriteRegister(uint16_t addr, uint8_t value) override
 	{
 		if(addr < 0x7000) {
-			if(!_wramEnabled) {
+			if(!_multicartWramEnabled) {
 				_selectedBlock = addr & 0x30;
-				_wramEnabled = (addr & 0x80) != 0;
+				_multicartWramEnabled = (addr & 0x80) != 0;
 				UpdateState();
 			} else {
 				WritePrgRam(addr, value);
 			}
 		} else if(addr < 0x8000) {
-			if(!_wramEnabled) {
+			if(!_multicartWramEnabled) {
 				_selectedBlock = value & 0x30;
 				UpdateState();
 			} else {
