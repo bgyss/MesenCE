@@ -14,7 +14,10 @@ BsxMemoryPack::BsxMemoryPack(SnesConsole* console, vector<uint8_t>& data, bool p
 	_data = new uint8_t[_dataSize];
 	console->GetEmulator()->RegisterMemory(MemoryType::BsxMemoryPack, _data, _dataSize);
 	_persistFlash = persistFlash;
-	memcpy(_data, data.data(), _dataSize);
+	//MesenCE: data.data() is nullptr for the empty pack, and memcpy with nullptr is undefined even for 0 bytes
+	if(_dataSize > 0) {
+		memcpy(_data, data.data(), _dataSize);
+	}
 
 	//MesenCE: 0 for packs under 1 KB, including the empty pack made when the BS-X BIOS is loaded
 	//directly: log2(0) is -inf, and converting it to uint8_t was undefined (arm64 and x86-64 both gave

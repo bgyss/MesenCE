@@ -60,5 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fuzz-crashes
-          path: bin/fuzz/crashes
+          path: |
+            bin/fuzz/crashes
+            bin/fuzz/regress-*.log
           if-no-files-found: ignore

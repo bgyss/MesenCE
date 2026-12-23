@@ -49,7 +49,11 @@ if [ "$regress" = 1 ]; then
     if bin/fuzz/fuzz_$t $(find "$dir" -type f | sort) > "bin/fuzz/regress-$t.log" 2>&1; then
       echo "ok    $t ($n inputs)"
     else
-      echo "FAIL  $t (log: bin/fuzz/regress-$t.log)"; tail -20 "bin/fuzz/regress-$t.log"; status=1
+      echo "FAIL  $t (log: bin/fuzz/regress-$t.log)"
+      # The input that failed, then the start of the report (the error line and the top frames).
+      grep -E '^Running: ' "bin/fuzz/regress-$t.log" | tail -1
+      grep -m1 -A30 -E 'runtime error|ERROR: [A-Za-z]+Sanitizer|ERROR: libFuzzer|Assertion .* failed|deadly signal' "bin/fuzz/regress-$t.log"
+      status=1
     fi
     # Leak check for the ROM harnesses: 300 and then 3000 loads (the inputs and seeded mutations of
     # them, in a scratch corpus libFuzzer may add to); memory may not grow by more than 16 MB. Each
