@@ -25,12 +25,15 @@ typed the code. A change to emulation behaviour should come with whichever of th
 - **The existing checks still passing:**
   - `mise run test:ci` (MesenTests regression suite);
   - `mise run test:cpu`, `test:gb-cpu`, `test:gb-irq`, `test:nes-dma`;
-  - `mise run test:savestate` for state-related changes;
-  - `mise run tla` when the modelled code (DMA scheduler, GB interrupt logic) changes. Update the
-    matching spec too.
+  - `mise run test:savestate` and `mise run test:determinism` for state-related changes;
+  - `mise run test:fuzz` for changes to file loading (ROMs, save states, patches, `.cue`,
+    archives). Add the input that crashed to `tests/fuzz/<target>/`;
+  - `mise run tla` when the modelled code (NES DMA scheduler, GB interrupt logic, Sega CD
+    catch-up) changes. Update the matching spec too.
 - **An entry in the findings log**: [docs/research/nes-verification-findings.md](docs/research/nes-verification-findings.md),
   [docs/research/gb-verification-findings.md](docs/research/gb-verification-findings.md), the
-  Mega Drive, Sega CD and 32X logs (`md-`, `mcd-` and `32x-verification-findings.md`), or a new
+  Mega Drive, Sega CD and 32X logs (`md-`, `mcd-` and `32x-verification-findings.md`), the
+  loader and determinism log (`robustness-verification-findings.md`), or a new
   log for another system. Record it even when the result is "not a bug" or "retracted".
 
 Claims should be checked, not asserted: run the tool, cite the source, and label judgment calls
