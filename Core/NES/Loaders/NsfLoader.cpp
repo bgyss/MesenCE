@@ -122,6 +122,13 @@ void NsfLoader::LoadRom(RomData& romData, vector<uint8_t>& romFile)
 
 	InitHeader(header);
 
+	if(romFile.size() < 0x80) {
+		//MesenCE: shorter than the header: it was read past the buffer and the PRG size below wrapped
+		//around (found alongside the iNES case of tools/fuzz/fuzz_rom_nes)
+		romData.Error = true;
+		return;
+	}
+
 	uint8_t* data = romFile.data();
 	Read(data, header.Header, 5);
 	Read(data, header.Version);

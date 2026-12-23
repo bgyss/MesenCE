@@ -861,7 +861,12 @@ void BaseCartridge::DisplayCartInfo(bool showCorruptedHeaderWarning)
 	MessageManager::Log("Rom Type: $" + HexUtilities::ToHex(_cartInfo.RomType));
 
 	MessageManager::Log("File size: " + std::to_string(_prgRomSize / 1024) + " KB");
-	MessageManager::Log("ROM size: " + std::to_string((0x400 << _cartInfo.RomSize) / 1024) + " KB");
+	//MesenCE: the header byte can be anything (a shift of 32+ is undefined; tools/fuzz/fuzz_rom_snes)
+	if(_cartInfo.RomSize < 22) {
+		MessageManager::Log("ROM size: " + std::to_string((0x400 << _cartInfo.RomSize) / 1024) + " KB");
+	} else {
+		MessageManager::Log("ROM size: invalid header value $" + HexUtilities::ToHex(_cartInfo.RomSize));
+	}
 	if(_saveRamSize > 0) {
 		MessageManager::Log("SRAM size: " + std::to_string(_saveRamSize / 1024) + " KB" + (_hasBattery ? " (with battery)" : ""));
 	}

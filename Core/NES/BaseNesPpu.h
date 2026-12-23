@@ -132,6 +132,16 @@ public:
 	virtual void Reset(bool softReset) = 0;
 	virtual void Run(uint64_t runTo) = 0;
 
+	//MesenCE: the PPU runs until it reaches the CPU's master clock, so a save state whose PPU clock was far
+	//behind the CPU's made it run for billions of cycles (found by tools/fuzz/fuzz_state_nes). A saved state
+	//has them within a few clocks; this only changes states no running console produces.
+	void SyncAfterLoad(uint64_t cpuMasterClock)
+	{
+		if(_masterClock + 1000 < cpuMasterClock) {
+			_masterClock = cpuMasterClock;
+		}
+	}
+
 	uint32_t GetFrameCount() { return _frameCount; }
 	uint32_t GetCurrentCycle() { return _cycle; }
 	int32_t GetCurrentScanline() { return _scanline; }

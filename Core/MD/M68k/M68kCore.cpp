@@ -54,8 +54,15 @@ void M68kCore::Reset()
 	uint32_t ssp = read<Long>(0);
 	r.a[7] = ssp;
 	r.pc = read<Long>(4);
-	prefetch();
-	prefetch();
+	try {
+		prefetch();
+		prefetch();
+	} catch(const AddressErrorAbort&) {
+		// An odd reset PC: an address error during reset exception processing halts the CPU
+		// (double bus fault, MC68000 UM 6.3.9). The abort escaped Reset() and ended the process
+		// (found by tools/fuzz/fuzz_rom_md).
+		_halted = true;
+	}
 }
 
 void M68kCore::SetInterruptLevel(uint8_t level)

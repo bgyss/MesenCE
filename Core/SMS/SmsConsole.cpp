@@ -36,7 +36,9 @@ LoadRomResult SmsConsole::LoadRom(VirtualFile& romFile)
 	romFile.ReadFile(romData);
 
 	if(romData.size() >= 0x100) {
-		if((romData.size() % 0x400) == 0x200) {
+		if((romData.size() % 0x400) == 0x200 && romData.size() > 0x200) {
+			//(MesenCE: not when nothing follows the header: an empty ROM reached log2(0) in InitCart,
+			//found by tools/fuzz/fuzz_rom_sms)
 			//ROM has 512-byte copier header, ignore it
 			romData.erase(romData.begin(), romData.begin() + 0x200);
 		}

@@ -7,6 +7,7 @@ class ZipReader : public ArchiveReader
 {
 private:
 	mz_zip_archive _zipArchive;
+	static constexpr uint64_t MaxEntrySize = 1ull << 30;
 
 protected:
 	bool InternalLoadArchive(void* buffer, size_t size);

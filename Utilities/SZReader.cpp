@@ -31,12 +31,24 @@ bool SZReader::InternalLoadArchive(void* buffer, size_t size)
 	return !SzArEx_Open(&_archive, &_lookStream.s, &allocImp, &allocTempImp);
 }
 
+//MesenCE: names were copied into a fixed 2000-byte buffer, so a name over 999 UTF-16 units overflowed
+//the heap (SzArEx_GetFileNameUtf16 writes the whole name). Size the buffer from the name's length.
+string SZReader::GetEntryName(uint32_t index)
+{
+	size_t len = SzArEx_GetFileNameUtf16(&_archive, index, nullptr);
+	vector<uint16_t> buffer(len + 1, 0);
+	SzArEx_GetFileNameUtf16(&_archive, index, buffer.data());
+	std::u16string name;
+	for(size_t i = 0; i < len && buffer[i]; i++) {
+		name.push_back((char16_t)buffer[i]);
+	}
+	return utf8::utf8::encode(name);
+}
+
 bool SZReader::ExtractFile(string filename, vector<uint8_t>& output)
 {
 	bool result = false;
 	if(_initialized) {
-		char16_t* utf16Filename = (char16_t*)SzAlloc(nullptr, 2000);
-
 		uint32_t blockIndex = 0xFFFFFFFF;
 		uint8_t* outBuffer = 0;
 		size_t outBufferSize = 0;
@@ -49,8 +61,7 @@ bool SZReader::ExtractFile(string filename, vector<uint8_t>& output)
 				continue;
 			}
 
-			SzArEx_GetFileNameUtf16(&_archive, i, (uint16_t*)utf16Filename);
-			string entryName = utf8::utf8::encode(std::u16string(utf16Filename));
+			string entryName = GetEntryName(i);
 			if(filename == entryName) {
 				WRes res = SzArEx_Extract(&_archive, &_lookStream.s, i, &blockIndex, &outBuffer, &outBufferSize, &offset, &outSizeProcessed, &_allocImp, &_allocTempImp);
 				if(res == SZ_OK) {
@@ -61,7 +72,6 @@ bool SZReader::ExtractFile(string filename, vector<uint8_t>& output)
 				break;
 			}
 		}
-		SzFree(nullptr, utf16Filename);
 	}
 
 	return result;
@@ -70,7 +80,6 @@ bool SZReader::ExtractFile(string filename, vector<uint8_t>& output)
 vector<string> SZReader::InternalGetFileList()
 {
 	vector<string> filenames;
-	char16_t* utf16Filename = (char16_t*)SzAlloc(nullptr, 2000);
 
 	if(_initialized) {
 		for(uint32_t i = 0; i < _archive.NumFiles; i++) {
@@ -79,12 +88,9 @@ vector<string> SZReader::InternalGetFileList()
 				continue;
 			}
 
-			SzArEx_GetFileNameUtf16(&_archive, i, (uint16_t*)utf16Filename);
-			string filename = utf8::utf8::encode(std::u16string(utf16Filename));
-			filenames.push_back(filename);
+			filenames.push_back(GetEntryName(i));
 		}
 	}
-	SzFree(nullptr, utf16Filename);
 
 	return filenames;
 }

@@ -1,0 +1,64 @@
+name: Loader fuzzing regressions (ASan + UBSan)
+
+# Replays tests/fuzz/<target>/* through the libFuzzer harnesses in tools/fuzz, built with ASan and
+# UBSan. The macOS development host can't run ASan (tools/fuzz/README.md), so heap overflows
+# outside standard containers are only caught here. Findings:
+# docs/research/robustness-verification-findings.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: 'After the replay, fuzz each harness for this many seconds, starting from the regression inputs (0 = replay only)'
+        default: '0'
+  push:
+    paths:
+      - 'Core/**'
+      - 'Utilities/**'
+      - 'SevenZip/**'
+      - 'tools/fuzz/**'
+      - 'tests/fuzz/**'
+      - '.github/workflows/fuzz-regress.yml'
+      - '.github/sanitizers/**'
+
+jobs:
+  fuzz-regress:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+          clang++ --version
+
+      - name: Build the harnesses (ASan + UBSan)
+        run: make -f tools/fuzz/Makefile -j"$(nproc)" SAN=address,undefined CXX=clang++ CC=clang
+
+      - name: Replay the regression inputs
+        env:
+          ASAN_OPTIONS: detect_leaks=0:abort_on_error=1
+          FUZZ_LEAK_CHECK: '0' # memory growth is checked on the UBSan build (mise run test:fuzz); ASan's quarantine grows memory by design
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: tools/fuzz/run.sh --regress
+
+      - name: Fuzz
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.seconds != '0' }}
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: |
+          for d in tests/fuzz/*/; do
+            t=$(basename "$d")
+            mkdir -p "bin/fuzz/corpus/$t"
+            cp "$d"* "bin/fuzz/corpus/$t/"
+          done
+          tools/fuzz/run.sh --time "${{ inputs.seconds }}" --jobs "$(nproc)"
+
+      - name: Crash inputs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crashes
+          path: bin/fuzz/crashes
+          if-no-files-found: ignore
