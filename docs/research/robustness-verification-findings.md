@@ -280,10 +280,37 @@ a component that catches up to the CPU's clock, loaded from a state whose own cl
   checker reports a difference limited to RTC fields as `KNOWN` and doesn't count it as a
   failure.
 
+## R5: the first Linux CI run (ASan + UBSan, clang 18, x86-64) (2026-12-23)
+
+The `fuzz-regress` workflow's first run replayed the same regression inputs on Linux and failed
+5 of 11 targets. All five are undefined behaviour that the local build (Nix clang 21, arm64,
+macOS) doesn't report: glibc declares `memcpy`'s pointers `nonnull`, 7z takes its unaligned
+path only on x86, and clang 21 doesn't flag a negative left shift. The inputs were already in
+`tests/fuzz`, so they are the regression tests; the job is the reproduction.
+
+- **`memcpy` with a null pointer and 0 bytes** (undefined in C and C++ before C2y):
+  `Serializer::StreamArray` loading an array that has no memory (`BaseMapper::Serialize` with
+  no CHR RAM, `state_nes`); `VirtualFile` built from an empty buffer (`cue/empty.cue`); the
+  empty BS-X pack (`rom_snes/bsx-pack-under-1k.bin`). Each copy now runs only for a size above 0.
+- **7z header words loaded through misaligned `UInt32*`/`UInt64*`** (`SzArEx_Open2`,
+  `archive`): `SevenZip/CpuArch.h` defines `MY_CPU_LE_UNALIGN` on x86 and dereferences casts.
+  For GCC and clang the `GetUi*`/`SetUi*` macros now go through `aligned(1), may_alias`
+  typedefs, which still compile to a single load or store. MSVC keeps the original macros.
+- **Left shift of a negative value in `blip_read_samples`** (`state_gb/apu-clock-far-behind.bin`):
+  the high-pass filter computed `sum -= s << 6`, and `s` is negative whenever the filtered
+  output is below zero. That is undefined before C++20. It is now `s * (1 << 6)`, the same
+  instruction. Any system's audio can reach it; the crafted state reached it first.
+- **Tooling:** `run.sh --regress` printed the last 20 lines of a failure, which cut off the
+  error line. It now prints the failing input and the start of the sanitizer report, and the
+  workflow uploads the logs.
+
+Checks after the fixes: `test:fuzz` (local), `test:ci` 612/612 and 12/12, and the workflow on
+Linux.
+
 ### Not addressed
 
 - **`.mss` file header:** `SaveStateManager::LoadState` reads a name length from the file and
   allocates it unchecked. The harnesses enter after the header (`Serializer::LoadFrom`), so this
   is untested. Noted for the next round.
 - **ASan:** not run locally (it hangs at startup on this Mac's toolchain, see the README), so heap
-  overflows outside standard containers would only show up on Linux.
+  overflows outside standard containers show up only in the Linux workflow (R5).
