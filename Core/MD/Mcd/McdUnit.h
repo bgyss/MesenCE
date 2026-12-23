@@ -120,7 +120,12 @@ private:
 		bool Upper;
 		bool Lower;
 	};
-	static constexpr uint8_t MaxDeferredWrites = 4;
+	//Only the one instruction that crosses the target defers writes (the sub CPU then waits for the
+	//main CPU to pass them), and the most one instruction writes to $FF8000-$FF802F is 24 words: a
+	//MOVEM.L of 16 registers covers 64 bytes, at most 48 of them below $30. With 4 entries a MOVEM of
+	//5+ words applied the rest at once, ahead of the main CPU (docs/research/tla/McdCatchUp.tla)
+	static constexpr uint8_t MaxDeferredWrites = 24;
+	static_assert(MaxDeferredWrites >= 0x30 / 2, "one MOVEM.L can write every register below $30");
 	DeferredWrite _deferred[MaxDeferredWrites] = {};
 	uint8_t _deferredCount = 0;
 	void ApplyDeferredWrites(uint64_t masterClock);

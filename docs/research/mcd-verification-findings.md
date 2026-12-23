@@ -775,3 +775,49 @@ path as `final.png`. Checked in `test:headless`: snaps 20, 40 and 60, the last e
   The other games were only driven with START presses.
 - **Mode 1 + disc in the UI:** a Mode 1 cartridge with a disc in the drive still needs the
   headless hook (S4 limitation).
+
+## S6: a TLA+ model of the main/sub catch-up (2026-12-23)
+
+`docs/research/tla/McdCatchUp.tla` models `McdUnit::Run`, `ApplyDeferredWrites` and the deferral
+branch of `McdUnit::SubWrite` (S5). Time is in master clocks. The main CPU makes register
+accesses at increasing times; before each one the sub CPU runs whole instructions until it reaches
+the main CPU's time, so its last instruction can end past it. Each sub instruction makes up to
+`MaxWrites` writes to the main-visible registers, at distinct times inside it.
+
+- **Property:** every main CPU read returns the latest write, by either CPU, at or before the
+  read's time (both CPUs share one register file). Also: no write is applied over a later one,
+  and every queued write is still in the main CPU's future. Sub CPU reads aren't modelled: they
+  can see the main CPU's writes up to one instruction late, the approximation S5 documents.
+- **Configurations** (`mise run tla`):
+
+  | Config | Models | Result |
+  |---|---|---|
+  | `McdCatchUp_MC.cfg` | current code, up to 4 writes per instruction | holds (2.09M distinct states) |
+  | `McdCatchUp_MC_movem.cfg` | current code, 6 writes per instruction, a queue as large as the writes one instruction can land past the target (5) | holds (3.29M distinct states) |
+  | `McdCatchUp_MC_prefix_0e1a17dd.cfg` | the code before S5 (no deferral) | violated in 4 steps: a write at time 2, from an instruction running 0-2, is visible to a main read at time 1 (MegaRace) |
+  | `McdCatchUp_MC_movem_prefix_b6226e08.cfg` | the queue before this entry (4 entries), 6 writes per instruction | violated: the 5th write is applied at once, ahead of the main CPU |
+
+  With several workers TLC reports whichever invariant it reaches first: on the two old-code
+  configs that is `MainReadsInTimeOrder` or `WritesInTimeOrder`, both consequences of the same
+  early write. `mise run tla` fails unless each current config passes and each old-code config is
+  violated.
+
+- **Finding:** the queue held 4 writes, and when it was full the next write was applied at once.
+  One 68000 instruction can make more: `MOVEM.L` of up to 16 registers to the communication
+  registers ($FF8020-$FF802E, 8 words for `movem.l d0-d3`). Its 5th and later words were then
+  visible to the main CPU before their time, and applying the queued earlier words afterwards
+  could overwrite a register with an older value.
+- **How far it reaches** (from the timing): only the instruction that crosses the target queues
+  writes, and the sub CPU doesn't run again until the main CPU passes them all. The queued writes
+  are the instruction's earlier ones, so they're due before the main CPU's next access. The early
+  ones are visible for less than the rest of that instruction (a `movem.l` of 4 registers to an
+  absolute address takes 48 sub cycles, about 3.8 us). A test cartridge that reads the last word
+  and then the first word of such a MOVEM passed on the old build too: its two reads are further
+  apart than that window. So the model's counterexample is the reproduction. The effect is the
+  same kind of early write that froze MegaRace, when it hits a register both CPUs write.
+- **Fix:** `McdUnit::MaxDeferredWrites` = 24, the most one instruction can write below $30 (a
+  `MOVEM.L` of 16 registers covers 64 bytes, at most 48 of them below $30). A `static_assert`
+  keeps it there. A save state with a queue count above it is treated as empty: the count came
+  straight from the file, and `ApplyDeferredWrites` would have read past the array.
+- **Test:** the four configurations above, in `mise run tla`; `swap_race.py` still passes
+  (`test:md-synthetic`).
