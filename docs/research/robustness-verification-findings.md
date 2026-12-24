@@ -151,7 +151,8 @@ trap or a UBSan error), except `ups-huge-output-size.bin`, which takes 16 s and 
   - UPS copies only as much of the input as fits and bounds every write.
   - BPS bounds SourceRead by the input, and TargetRead stops at the end of the patch.
   - IPS fills RLE records through iterators.
-- **Judgment call:** the 1 GB bound. The largest ROMs MesenCE loads are 64 MB.
+- **Judgment call:** the 1 GB bound. The largest ROMs MesenCE loads are 64 MB. Reviewed and
+  kept by the maintainer (2026-12-24).
 - **`run.sh`:** fuzzing now exits 1 when a run saves a crash, timeout or out-of-memory input.
   libFuzzer's slow-unit reports (over 10 s) are kept but don't fail the run: `-timeout=30`
   catches hangs.
@@ -279,6 +280,8 @@ a component that catches up to the CPU's clock, loaded from a state whose own cl
   running, host time between sessions, as MBC3 does) would change how those carts keep time. The
   checker reports a difference limited to RTC fields as `KNOWN` and doesn't count it as a
   failure.
+- **Decision (maintainer, 2026-12-24):** keep following the host clock. The `KNOWN`
+  classification stays.
 
 ## R5: the first Linux CI run (ASan + UBSan, clang 18, x86-64) (2026-12-23)
 
