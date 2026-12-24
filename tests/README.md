@@ -19,6 +19,11 @@ failures. `<name>.png` is the result screen at the time of recording. **Both ROM
 against cores with the corresponding fix reverted:** the SMS ROM reports the pre-fix timings from
 sms #2–#3 (8 failures), and the SA-1 ROM reports BRK/COP 2 cycles short.
 
+`fuzz/<target>/` is different: it holds inputs that once crashed a loader harness in
+`tools/fuzz` (ROMs, save states, patches, `.cue` sheets, archives), named after what they cover.
+`mise run test:fuzz` replays them; see `tools/fuzz/README.md` and
+`docs/research/robustness-verification-findings.md`.
+
 ## Working with the tests
 
 | Task | What it does |

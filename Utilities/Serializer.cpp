@@ -135,9 +135,12 @@ bool Serializer::LoadFrom(istream& file)
 			return false;
 		}
 
-		uint32_t valueSize = _data[i] | (_data[i + 1] << 8) | (_data[i + 2] << 16) | (_data[i + 3] << 24);
+		uint32_t valueSize = _data[i] | (_data[i + 1] << 8) | (_data[i + 2] << 16) | ((uint32_t)_data[i + 3] << 24);
 		i += 4;
-		if(i + valueSize > size) {
+		//MesenCE: valueSize > size - i, not i + valueSize > size: the sum wrapped around for sizes near
+		//4 GB, so a value past the end of the data was accepted and i moved backwards (an endless loop,
+		//and out-of-bounds reads when the value was loaded; found by tools/fuzz/fuzz_state_*)
+		if(valueSize > size - i) {
 			//invalid
 			return false;
 		}

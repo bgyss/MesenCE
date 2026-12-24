@@ -112,7 +112,9 @@ bool IpsPatcher::PatchBuffer(std::istream& ipsFile, vector<uint8_t>& input, vect
 
 	for(IpsRecord record : records) {
 		if(record.Length == 0) {
-			std::fill(&output[record.Address], &output[record.Address] + record.RepeatCount, record.Value);
+			//MesenCE: iterators, not &output[Address]: an RLE record of 0 bytes at the end of the output
+			//indexed one past the end (found by tools/fuzz/fuzz_patch)
+			std::fill(output.begin() + record.Address, output.begin() + record.Address + record.RepeatCount, record.Value);
 		} else {
 			std::copy(record.Replacement.begin(), record.Replacement.end(), output.begin() + record.Address);
 		}

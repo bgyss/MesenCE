@@ -232,7 +232,9 @@ int blip_read_samples( blip_t* m, short out [], int count, int stereo )
 			out += step;
 			
 			/* High-pass filter */
-			sum -= s << (delta_bits - bass_shift);
+			/* MesenCE: s can be negative, and left-shifting a negative value is undefined before
+			C++20 (UBSan on Linux clang 18, fuzz-regress); the multiply compiles to the same shift. */
+			sum -= s * (1 << (delta_bits - bass_shift));
 		}
 		while ( in != end );
 		m->integrator = sum;

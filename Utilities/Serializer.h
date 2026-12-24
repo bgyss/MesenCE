@@ -437,7 +437,12 @@ public:
 				SerializeValue& savedValue = result->second;
 				//Copy as much data as possible (up to the size of whichever is smaller - savedValue or arrayValues)
 				if constexpr(sizeof(T) == 1 || !isBigEndian) {
-					memcpy(arrayValues, savedValue.DataPtr, std::min<int>(savedValue.Size, sizeof(T) * elementCount));
+					//MesenCE: memcpy with a null pointer is undefined even for 0 bytes, and arrays without
+					//memory (e.g. a NES mapper without CHR RAM) pass nullptr; found by UBSan on Linux
+					int copySize = std::min<int>(savedValue.Size, sizeof(T) * elementCount);
+					if(copySize > 0) {
+						memcpy(arrayValues, savedValue.DataPtr, copySize);
+					}
 				} else {
 					uint8_t* src = savedValue.DataPtr;
 					uint32_t maxCount = std::min<int>(elementCount, savedValue.Size / sizeof(T));

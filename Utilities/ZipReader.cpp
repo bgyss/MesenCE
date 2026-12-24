@@ -33,7 +33,9 @@ vector<string> ZipReader::InternalGetFileList()
 		for(int i = 0, len = (int)mz_zip_reader_get_num_files(&_zipArchive); i < len; i++) {
 			mz_zip_archive_file_stat file_stat;
 			if(!mz_zip_reader_file_stat(&_zipArchive, i, &file_stat)) {
+				//MesenCE: skip the entry (its name was read uninitialised)
 				std::cout << "mz_zip_reader_file_stat() failed!" << std::endl;
+				continue;
 			}
 
 			fileList.push_back(file_stat.m_filename);
@@ -45,8 +47,16 @@ vector<string> ZipReader::InternalGetFileList()
 bool ZipReader::ExtractFile(string filename, vector<uint8_t>& output)
 {
 	if(_initialized) {
+		//MesenCE: miniz allocates the uncompressed size the archive declares before it decompresses,
+		//so a 512-byte zip made it allocate gigabytes (found by tools/fuzz/fuzz_archive). Refuse
+		//entries declared larger than any file MesenCE loads (a CD image is under 1 GiB).
+		int index = mz_zip_reader_locate_file(&_zipArchive, filename.c_str(), nullptr, 0);
+		mz_zip_archive_file_stat stat;
+		if(index < 0 || !mz_zip_reader_file_stat(&_zipArchive, (mz_uint)index, &stat) || stat.m_uncomp_size > MaxEntrySize) {
+			return false;
+		}
 		size_t uncompSize;
-		void* p = mz_zip_reader_extract_file_to_heap(&_zipArchive, filename.c_str(), &uncompSize, 0);
+		void* p = mz_zip_reader_extract_to_heap(&_zipArchive, (mz_uint)index, &uncompSize, 0);
 		if(!p) {
 			return false;
 		}

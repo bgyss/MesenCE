@@ -53,7 +53,10 @@ VirtualFile::VirtualFile(const void* buffer, size_t bufferSize, string fileName)
 	_path = fileName;
 
 	_data.resize(bufferSize);
-	memcpy(_data.data(), buffer, bufferSize);
+	//MesenCE: an empty vector's data() may be nullptr, and memcpy with nullptr is undefined even for 0 bytes
+	if(bufferSize > 0) {
+		memcpy(_data.data(), buffer, bufferSize);
+	}
 }
 
 VirtualFile::VirtualFile(std::istream& input, string filePath)

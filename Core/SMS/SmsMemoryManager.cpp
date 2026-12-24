@@ -22,6 +22,7 @@ SmsMemoryManager::~SmsMemoryManager()
 	delete[] _cartRam;
 	delete[] _prgRom;
 	delete[] _originalCartRam;
+	delete[] _biosRom; //MesenCE: was never freed
 }
 
 void SmsMemoryManager::Init(Emulator* emu, SmsConsole* console, vector<uint8_t>& romData, vector<uint8_t>& biosRom, SmsVdp* vdp, SmsControlManager* controlManager, SmsCart* cart, SmsPsg* psg, SmsFmAudio* fmAudio)

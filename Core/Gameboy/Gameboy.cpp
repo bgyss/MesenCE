@@ -387,6 +387,10 @@ void Gameboy::Serialize(Serializer& s)
 	if(_secondaryConsole) {
 		SV(_secondaryConsole);
 	}
+
+	if(!s.IsSaving()) {
+		_apu->SyncAfterLoad(); //MesenCE: needs the memory manager's cycle count, loaded after the APU
+	}
 }
 
 optional<SaveStateCompatInfo> Gameboy::ValidateSaveStateCompatibility(Serializer& s, ConsoleType stateConsoleType)
