@@ -152,4 +152,6 @@ There is no unit-test suite. Testing is ROM-based:
 - Windows: MSBuild + `dotnet publish`.
 - Linux: clang/gcc × JIT/AOT, x64 and arm64.
 - AppImage.
-- macOS: Intel and ARM.
+- macOS: Intel and ARM. Intel installs nothing from Homebrew, which has built no Intel bottles since September 2026, so any `brew install` there compiles from source for hours. ARM installs only ccache. SDL2 isn't needed to build.
+
+A push to a branch cancels that branch's older `build.yml` runs; master and tag runs always finish. Every build job has a 60-minute timeout.

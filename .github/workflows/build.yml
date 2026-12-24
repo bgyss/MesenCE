@@ -2,6 +2,13 @@ name: Build Mesen
 
 on: [push, pull_request]
 
+# MesenCE: a new push to a branch cancels that branch's older runs, which otherwise keep their
+# runners (GitHub runs at most 5 macOS jobs at a time). master and tags get a group of their own
+# per run, so their builds always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/')) && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
@@ -17,6 +24,7 @@ jobs:
         ]
       fail-fast: false
     runs-on: windows-2025-vs2026
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -80,6 +88,7 @@ jobs:
             make_flags: "USE_AOT=true"
       fail-fast: false
     runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -130,7 +139,9 @@ jobs:
           {os: ubuntu-22.04, name: x64, script: Linux/appimage/appimage.sh, libraUrl: librashader-x64-ubuntu.zip},
           {os: ubuntu-22.04-arm, name: ARM64, script: Linux/appimage/appimage-arm64.sh, libraUrl: librashader-arm-ubuntu.zip}
         ]
+      fail-fast: false
     runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -189,6 +200,7 @@ jobs:
             make_flags: "USE_AOT=true"
       fail-fast: false
     runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -201,15 +213,23 @@ jobs:
         with:
           dotnet-version: 10.x
 
+      # MesenCE: Homebrew builds no macOS Intel bottles since September 2026 (Homebrew 5.0.0: Intel
+      # x86_64 is Tier 3), so on macos-15-intel `brew install sdl2 ccache` compiled 25 formulae from
+      # source (cmake, python, rust, llvm...) for hours, until GitHub's 6-hour job limit. SDL2 isn't
+      # needed to build: Sdl/include/Sdl2.h loads it at runtime and the app doesn't bundle it. ccache
+      # only speeds up builds, so Intel builds without it.
       - name: Install dependencies
+        if: matrix.platform.arch == 'arm64'
         run: |
-          brew install sdl2 ccache
+          brew install ccache
 
       - name: Get brew prefix
+        if: matrix.platform.arch == 'arm64'
         run: |
           echo "brewPrefix=$(brew --prefix)" >> "$GITHUB_ENV"
 
       - name: Setup CCache
+        if: matrix.platform.arch == 'arm64'
         uses: ./.github/actions/setup-ccache-action
         with:
           ccache-path: '${{ env.brewPrefix }}/opt/ccache/libexec'

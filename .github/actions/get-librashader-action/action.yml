@@ -18,7 +18,8 @@ runs:
         $zipPath = "librashader.zip"
         $extractDir = "librashader"
 
-        Invoke-WebRequest -Uri "https://nightly.link/SourMesen/librashader/workflows/build/Mesen/${{ inputs.url }}" -OutFile $zipPath -MaximumRedirection 10
+        # MesenCE: nightly.link sometimes answers HTTP 500; retry before failing the job
+        Invoke-WebRequest -Uri "https://nightly.link/SourMesen/librashader/workflows/build/Mesen/${{ inputs.url }}" -OutFile $zipPath -MaximumRedirection 10 -MaximumRetryCount 4 -RetryIntervalSec 15
         Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
 
         $targetFile = Get-ChildItem -Path $extractDir -File -Filter "${{ inputs.file }}" | Select-Object -First 1
