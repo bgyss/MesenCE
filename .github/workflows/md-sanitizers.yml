@@ -6,7 +6,7 @@ name: Mega Drive sanitizers and x86-64 benchmark
 
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     paths:
       - 'Core/MD/**'
       - 'Utilities/Audio/NukedOpn2/**' # vendored FM cores the console runs (the Nuked UBSan

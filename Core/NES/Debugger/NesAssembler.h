@@ -6,7 +6,7 @@
 
 class LabelManager;
 
-class NesAssembler final : public Base6502Assembler<NesAddrMode>
+class NesAssembler : public Base6502Assembler<NesAddrMode>
 {
 private:
 	string GetOpName(uint8_t opcode) override;
@@ -15,6 +15,6 @@ private:
 	AssemblerSpecialCodes ResolveOpMode(AssemblerLineData& op, uint32_t instructionAddress, bool firstPass) override;
 
 public:
-	NesAssembler(LabelManager* labelManager);
+	NesAssembler(LabelManager* labelManager, CpuType cpuType = CpuType::Nes);
 	virtual ~NesAssembler() = default;
 };

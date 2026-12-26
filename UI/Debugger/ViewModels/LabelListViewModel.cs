@@ -220,7 +220,7 @@ namespace Mesen.Debugger.ViewModels
 			if(Label.MemoryType.IsRelativeMemory()) {
 				AbsAddressDisplay = "";
 			} else {
-				AbsAddressDisplay = "$" + label.Address.ToString(label.MemoryType.GetFormatString()) + " [" + label.MemoryType.GetShortName() + "]";
+				AbsAddressDisplay = "$" + label.MemoryType.GetAddressText((int)label.Address, label.MemoryType.GetFormatString()) + " [" + label.MemoryType.GetShortName() + "]";
 			}
 		}
 	}

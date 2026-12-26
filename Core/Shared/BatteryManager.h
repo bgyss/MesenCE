@@ -36,5 +36,8 @@ public:
 
 	vector<uint8_t> LoadBattery(string extension);
 	void LoadBattery(string extension, uint8_t* data, uint32_t length);
+
+	//Data that depends on the moment when the game is started (date, time): it isn't saved to a file, but movies record it
+	vector<uint8_t> GetStartData(string extension, vector<uint8_t> currentData);
 	uint32_t GetBatteryFileSize(string extension);
 };

@@ -28,7 +28,7 @@ def main():
         print(log)
         print(f"FAIL 32x debugger: exit {proc.returncode}")
         sys.exit(1)
-    print("ok   32x debugger (SH-2 exec/write callbacks, m32xMasterMemory/m32xSdram access, memory sizes)")
+    print("ok   32x debugger (SH-2 exec/write callbacks, m32xMasterMemory/m32xSdram access, memory sizes, code log)")
 
 
 if __name__ == "__main__":

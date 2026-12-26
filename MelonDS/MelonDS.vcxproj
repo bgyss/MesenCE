@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="PGO Optimize|x64">
+      <Configuration>PGO Optimize</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="PGO Profile|x64">
+      <Configuration>PGO Profile</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Interface\NdsCore.cpp" />
+    <ClCompile Include="Interface\NdsEngine.cpp" />
+    <ClCompile Include="Interface\NdsGdbStub.cpp" />
+    <ClCompile Include="Interface\NdsPlatform.cpp" />
+    <ClCompile Include="src\AREngine.cpp" />
+    <ClCompile Include="src\ARM.cpp" />
+    <ClCompile Include="src\ARMInterpreter.cpp" />
+    <ClCompile Include="src\ARMInterpreter_ALU.cpp" />
+    <ClCompile Include="src\ARMInterpreter_Branch.cpp" />
+    <ClCompile Include="src\ARMInterpreter_LoadStore.cpp" />
+    <ClCompile Include="src\CP15.cpp" />
+    <ClCompile Include="src\CRC32.cpp" />
+    <ClCompile Include="src\DMA.cpp" />
+    <ClCompile Include="src\DMA_Timings.cpp" />
+    <ClCompile Include="src\DSi.cpp" />
+    <ClCompile Include="src\DSi_AES.cpp" />
+    <ClCompile Include="src\DSi_Camera.cpp" />
+    <ClCompile Include="src\DSi_DSP.cpp" />
+    <ClCompile Include="src\DSi_I2C.cpp" />
+    <ClCompile Include="src\DSi_I2S.cpp" />
+    <ClCompile Include="src\DSi_NAND.cpp" />
+    <ClCompile Include="src\DSi_NDMA.cpp" />
+    <ClCompile Include="src\DSi_NWifi.cpp" />
+    <ClCompile Include="src\DSi_SD.cpp" />
+    <ClCompile Include="src\DSi_SPI_TSC.cpp" />
+    <ClCompile Include="src\DSP_HLE\AACUcode.cpp" />
+    <ClCompile Include="src\DSP_HLE\G711Ucode.cpp" />
+    <ClCompile Include="src\DSP_HLE\GraphicsUcode.cpp" />
+    <ClCompile Include="src\DSP_HLE\UcodeBase.cpp" />
+    <ClCompile Include="src\fatfs\ff.c" />
+    <ClCompile Include="src\fatfs\ffsystem.c" />
+    <ClCompile Include="src\fatfs\ffunicode.c" />
+    <ClCompile Include="src\FATIO.cpp" />
+    <ClCompile Include="src\FATStorage.cpp" />
+    <ClCompile Include="src\FreeBIOS.cpp" />
+    <ClCompile Include="src\GBACart.cpp" />
+    <ClCompile Include="src\GBACartMotionPak.cpp" />
+    <ClCompile Include="src\GPU.cpp" />
+    <ClCompile Include="src\GPU2D.cpp" />
+    <ClCompile Include="src\GPU2D_Soft.cpp" />
+    <ClCompile Include="src\GPU3D.cpp" />
+    <ClCompile Include="src\GPU3D_Soft.cpp" />
+    <ClCompile Include="src\GPU_Soft.cpp" />
+    <ClCompile Include="src\Mic.cpp" />
+    <ClCompile Include="src\NDS.cpp" />
+    <ClCompile Include="src\NDSCart.cpp" />
+    <ClCompile Include="src\NDSCart\CartCommon.cpp" />
+    <ClCompile Include="src\NDSCart\CartHomebrew.cpp" />
+    <ClCompile Include="src\NDSCart\CartR4.cpp" />
+    <ClCompile Include="src\NDSCart\CartRetail.cpp" />
+    <ClCompile Include="src\NDSCart\CartRetailBT.cpp" />
+    <ClCompile Include="src\NDSCart\CartRetailIR.cpp" />
+    <ClCompile Include="src\NDSCart\CartRetailNAND.cpp" />
+    <ClCompile Include="src\NDSCart\CartSD.cpp" />
+    <ClCompile Include="src\ROMList.cpp" />
+    <ClCompile Include="src\RTC.cpp" />
+    <ClCompile Include="src\Savestate.cpp" />
+    <ClCompile Include="src\sha1\sha1.c" />
+    <ClCompile Include="src\SPI.cpp" />
+    <ClCompile Include="src\SPI_Firmware.cpp" />
+    <ClCompile Include="src\SPU.cpp" />
+    <ClCompile Include="src\teakra\src\ahbm.cpp" />
+    <ClCompile Include="src\teakra\src\apbp.cpp" />
+    <ClCompile Include="src\teakra\src\btdmp.cpp" />
+    <ClCompile Include="src\teakra\src\dma.cpp" />
+    <ClCompile Include="src\teakra\src\memory_interface.cpp" />
+    <ClCompile Include="src\teakra\src\mmio.cpp" />
+    <ClCompile Include="src\teakra\src\processor.cpp" />
+    <ClCompile Include="src\teakra\src\teakra.cpp" />
+    <ClCompile Include="src\teakra\src\timer.cpp" />
+    <ClCompile Include="src\tiny-AES-c\aes.c" />
+    <ClCompile Include="src\Utils.cpp" />
+    <ClCompile Include="src\Wifi.cpp" />
+    <ClCompile Include="src\WifiAP.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Interface\NdsCore.h" />
+    <ClInclude Include="Interface\NdsEngine.h" />
+    <ClInclude Include="Interface\version.h" />
+    <ClInclude Include="Interface\windows\dirent.h" />
+    <ClInclude Include="src\ARCodeFile.h" />
+    <ClInclude Include="src\AREngine.h" />
+    <ClInclude Include="src\Args.h" />
+    <ClInclude Include="src\ARM.h" />
+    <ClInclude Include="src\ARM_InstrTable.h" />
+    <ClInclude Include="src\ARMInterpreter.h" />
+    <ClInclude Include="src\ARMInterpreter_ALU.h" />
+    <ClInclude Include="src\ARMInterpreter_Branch.h" />
+    <ClInclude Include="src\ARMInterpreter_LoadStore.h" />
+    <ClInclude Include="src\ARMJIT.h" />
+    <ClInclude Include="src\ARMJIT_Memory.h" />
+    <ClInclude Include="src\blip-buf\blip_buf.h" />
+    <ClInclude Include="src\CRC32.h" />
+    <ClInclude Include="src\debug\GdbArch.h" />
+    <ClInclude Include="src\debug\GdbCmds.h" />
+    <ClInclude Include="src\debug\GdbStub.h" />
+    <ClInclude Include="src\DMA.h" />
+    <ClInclude Include="src\DMA_Timings.h" />
+    <ClInclude Include="src\DSi.h" />
+    <ClInclude Include="src\DSi_AES.h" />
+    <ClInclude Include="src\DSi_Camera.h" />
+    <ClInclude Include="src\DSi_DSP.h" />
+    <ClInclude Include="src\DSi_I2C.h" />
+    <ClInclude Include="src\DSi_I2S.h" />
+    <ClInclude Include="src\DSi_NAND.h" />
+    <ClInclude Include="src\DSi_NDMA.h" />
+    <ClInclude Include="src\DSi_NWifi.h" />
+    <ClInclude Include="src\DSi_SD.h" />
+    <ClInclude Include="src\DSi_SPI_TSC.h" />
+    <ClInclude Include="src\DSi_TMD.h" />
+    <ClInclude Include="src\DSP_HLE\AACUcode.h" />
+    <ClInclude Include="src\DSP_HLE\G711Ucode.h" />
+    <ClInclude Include="src\DSP_HLE\GraphicsUcode.h" />
+    <ClInclude Include="src\DSP_HLE\UcodeBase.h" />
+    <ClInclude Include="src\fatfs\diskio.h" />
+    <ClInclude Include="src\fatfs\ff.h" />
+    <ClInclude Include="src\fatfs\ffconf.h" />
+    <ClInclude Include="src\FATIO.h" />
+    <ClInclude Include="src\FATStorage.h" />
+    <ClInclude Include="src\FIFO.h" />
+    <ClInclude Include="src\FreeBIOS.h" />
+    <ClInclude Include="src\FreeBIOS_Data.h" />
+    <ClInclude Include="src\GBACart.h" />
+    <ClInclude Include="src\GPU.h" />
+    <ClInclude Include="src\GPU2D.h" />
+    <ClInclude Include="src\GPU2D_Soft.h" />
+    <ClInclude Include="src\GPU3D.h" />
+    <ClInclude Include="src\GPU3D_Soft.h" />
+    <ClInclude Include="src\GPU_ColorOp.h" />
+    <ClInclude Include="src\GPU_Soft.h" />
+    <ClInclude Include="src\MemConstants.h" />
+    <ClInclude Include="src\MemRegion.h" />
+    <ClInclude Include="src\Mic.h" />
+    <ClInclude Include="src\NDS.h" />
+    <ClInclude Include="src\NDS_Header.h" />
+    <ClInclude Include="src\NDSCart.h" />
+    <ClInclude Include="src\NDSCart\CartCommon.h" />
+    <ClInclude Include="src\NDSCart\CartHomebrew.h" />
+    <ClInclude Include="src\NDSCart\CartR4.h" />
+    <ClInclude Include="src\NDSCart\CartRetail.h" />
+    <ClInclude Include="src\NDSCart\CartRetailBT.h" />
+    <ClInclude Include="src\NDSCart\CartRetailIR.h" />
+    <ClInclude Include="src\NDSCart\CartRetailNAND.h" />
+    <ClInclude Include="src\NDSCart\CartSD.h" />
+    <ClInclude Include="src\NDSCart\melonDLDI.h" />
+    <ClInclude Include="src\NonStupidBitfield.h" />
+    <ClInclude Include="src\Platform.h" />
+    <ClInclude Include="src\ROMList.h" />
+    <ClInclude Include="src\RTC.h" />
+    <ClInclude Include="src\Savestate.h" />
+    <ClInclude Include="src\sha1\sha1.h" />
+    <ClInclude Include="src\sha1\sha1.hpp" />
+    <ClInclude Include="src\SPI.h" />
+    <ClInclude Include="src\SPI_Firmware.h" />
+    <ClInclude Include="src\SPU.h" />
+    <ClInclude Include="src\teakra\include\teakra\teakra.h" />
+    <ClInclude Include="src\teakra\src\ahbm.h" />
+    <ClInclude Include="src\teakra\src\apbp.h" />
+    <ClInclude Include="src\teakra\src\bit.h" />
+    <ClInclude Include="src\teakra\src\btdmp.h" />
+    <ClInclude Include="src\teakra\src\common_types.h" />
+    <ClInclude Include="src\teakra\src\core_timing.h" />
+    <ClInclude Include="src\teakra\src\crash.h" />
+    <ClInclude Include="src\teakra\src\decoder.h" />
+    <ClInclude Include="src\teakra\src\dma.h" />
+    <ClInclude Include="src\teakra\src\icu.h" />
+    <ClInclude Include="src\teakra\src\interpreter.h" />
+    <ClInclude Include="src\teakra\src\matcher.h" />
+    <ClInclude Include="src\teakra\src\memory_interface.h" />
+    <ClInclude Include="src\teakra\src\mmio.h" />
+    <ClInclude Include="src\teakra\src\operand.h" />
+    <ClInclude Include="src\teakra\src\processor.h" />
+    <ClInclude Include="src\teakra\src\register.h" />
+    <ClInclude Include="src\teakra\src\shared_memory.h" />
+    <ClInclude Include="src\teakra\src\timer.h" />
+    <ClInclude Include="src\tiny-AES-c\aes.h" />
+    <ClInclude Include="src\tiny-AES-c\aes.hpp" />
+    <ClInclude Include="src\types.h" />
+    <ClInclude Include="src\Utils.h" />
+    <ClInclude Include="src\Wifi.h" />
+    <ClInclude Include="src\WifiAP.h" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{0E3C1C55-6D5B-4E0C-9D6B-3A7B8E5B1D42}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>MelonDS</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- melonDS needs Clang: its code uses features that Microsoft's compiler doesn't have. The component is called "C++ Clang tools for Windows" in Visual Studio's installer. -->
+  <!-- Use the same version of Microsoft's C++ library as the other projects (v143): the newest one can need functions that they aren't linked with -->
+  <Import Project="$([MSBuild]::GetVsInstallRoot())\VC\Auxiliary\Build\Microsoft.VCToolsVersion.v143.default.props" Condition="Exists('$([MSBuild]::GetVsInstallRoot())\VC\Auxiliary\Build\Microsoft.VCToolsVersion.v143.default.props')" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Optimize|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Profile|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Optimize|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\PGO Profile\</OutDir>
+    <IntDir>obj\$(Platform)\PGO Profile\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Profile|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;_USE_MATH_DEFINES;__WIN32__;GDBSTUB_ENABLED;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\teakra\include;src\teakra\src;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='PGO Optimize|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;_USE_MATH_DEFINES;__WIN32__;GDBSTUB_ENABLED;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\teakra\include;src\teakra\src;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='PGO Profile|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;_USE_MATH_DEFINES;__WIN32__;GDBSTUB_ENABLED;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\teakra\include;src\teakra\src;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;_USE_MATH_DEFINES;__WIN32__;GDBSTUB_ENABLED;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\teakra\include;src\teakra\src;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -164,7 +164,7 @@ namespace Mesen.Debugger
 		public string GetAddressText(AddressDisplayType addressDisplayType, string addrFormat)
 		{
 			string addressText = HasAddress ? Address.ToString(addrFormat) : "";
-			string absAddress = AbsoluteAddress.Address >= 0 && !IsAddressHidden ? AbsoluteAddress.Address.ToString(addrFormat) : "";
+			string absAddress = AbsoluteAddress.Address >= 0 && !IsAddressHidden ? AbsoluteAddress.Type.GetAddressText(AbsoluteAddress.Address, addrFormat) : "";
 			string compactAbsAddress = AbsoluteAddress.Address >= 0 && !IsAddressHidden ? (AbsoluteAddress.Address >> 12).ToString("X") : "";
 			return addressDisplayType switch {
 				AddressDisplayType.CpuAddress => addressText,

@@ -23,6 +23,7 @@
 #include "Core/Debugger/TraceLogFileSaver.h"
 #include "Core/Debugger/FrozenAddressManager.h"
 #include "Core/Gameboy/GbTypes.h"
+#include "Core/Atari/AtariDefaultVideoFilter.h"
 #include "Utilities/StringUtilities.h"
 
 extern unique_ptr<Emulator> _emu;
@@ -231,12 +232,12 @@ extern "C"
 
 	DllExport void __stdcall UpdateFrozenAddresses(CpuType cpuType, uint32_t start, uint32_t end, bool freeze)
 	{
-		return WithToolVoid(GetFrozenAddressManager(cpuType), UpdateFrozenAddresses(start, end, freeze));
+		return WithToolVoid(GetCpuDebugger(cpuType), UpdateFrozenAddresses(start, end, freeze));
 	}
 
 	DllExport void __stdcall GetFrozenState(CpuType cpuType, uint32_t start, uint32_t end, bool* outState)
 	{
-		return WithToolVoid(GetFrozenAddressManager(cpuType), GetFrozenState(start, end, outState));
+		return WithToolVoid(GetCpuDebugger(cpuType), GetFrozenState(start, end, outState));
 	}
 
 	DllExport void __stdcall SetMemoryState(MemoryType type, uint8_t* buffer, int32_t length)
@@ -397,6 +398,14 @@ extern "C"
 	DllExport void __stdcall SetPaletteColor(CpuType cpuType, int32_t colorIndex, uint32_t color)
 	{
 		WithToolVoid(GetPpuTools(cpuType), SetPaletteColor(colorIndex, color));
+	}
+
+	//The RGB colors of the 256 color codes
+	DllExport void __stdcall GetAtariPalette(AtariModel model, AtariTvSystem tvSystem, uint32_t* palette)
+	{
+		for(int i = 0; i < 256; i++) {
+			palette[i] = 0xFF000000 | AtariDefaultVideoFilter::GetColor(model, tvSystem, (uint8_t)i);
+		}
 	}
 
 	DllExport int32_t __stdcall GetTilePixel(AddressInfo tileAddress, TileFormat format, int32_t x, int32_t y)

@@ -36,6 +36,7 @@ namespace Mesen.ViewModels
 		private RomInfo RomInfo => MainWindow.RomInfo;
 		private bool IsGameRunning => RomInfo.Format != RomFormat.Unknown;
 		private bool IsFdsGame => RomInfo.Format == RomFormat.Fds;
+		private bool IsSaturnGame => RomInfo.ConsoleType == ConsoleType.Saturn;
 		private bool IsVsSystemGame => RomInfo.Format == RomFormat.VsSystem || RomInfo.Format == RomFormat.VsDualSystem;
 		private bool IsVsDualSystemGame => RomInfo.Format == RomFormat.VsDualSystem;
 		private List<RecentItem> RecentItems => ConfigManager.Config.RecentFiles.Items;
@@ -43,6 +44,8 @@ namespace Mesen.ViewModels
 		public bool AutoPaused { get; set; } = false;
 
 		private ConfigWindow? _cfgWindow = null;
+		private string[] _saturnDiscs = Array.Empty<string>();
+		private string _saturnCurrentDisc = "";
 		private MainMenuAction _selectControllerAction = new();
 		private FileSystemWatcher? _fileWatcher;
 
@@ -113,6 +116,11 @@ namespace Mesen.ViewModels
 						new ContextMenuSeparator(),
 						new MainMenuAction(EmulatorShortcut.SaveStateDialog) { ActionType = ActionType.SaveStateDialog },
 						new MainMenuAction(EmulatorShortcut.SaveStateToFile) { ActionType = ActionType.SaveStateToFile },
+						new MainMenuAction() {
+							ActionType = ActionType.SaveStateUncompressed,
+							IsEnabled = () => EmuApi.IsShortcutAllowed(EmulatorShortcut.SaveStateToFile),
+							OnClick = () => SaveStateUncompressed(wnd)
+						},
 					}
 				},
 				new MainMenuAction() {
@@ -133,6 +141,11 @@ namespace Mesen.ViewModels
 						new ContextMenuSeparator(),
 						new MainMenuAction(EmulatorShortcut.LoadStateDialog) { ActionType = ActionType.LoadStateDialog },
 						new MainMenuAction(EmulatorShortcut.LoadStateFromFile) { ActionType = ActionType.LoadStateFromFile },
+						new MainMenuAction() {
+							ActionType = ActionType.LoadStateUncompressed,
+							IsEnabled = () => EmuApi.IsShortcutAllowed(EmulatorShortcut.LoadStateFromFile),
+							OnClick = () => LoadStateUncompressed(wnd)
+						},
 					}
 				},
 
@@ -214,6 +227,25 @@ namespace Mesen.ViewModels
 			};
 		}
 
+		//The uncompressed options are not EmulatorShortcut values on purpose: shortcut names are written to
+		//settings.json, and a version that doesn't know them can't load the file and resets all settings
+		private async void SaveStateUncompressed(Window wnd)
+		{
+			string? filename = await FileDialogHelper.SaveFile(ConfigManager.SaveStateFolder, null, wnd, FileDialogHelper.MesenSaveStateExt);
+			if(filename != null && filename.Length > 0) {
+				EmuApi.SaveStateFile(filename, false);
+			}
+		}
+
+		private async void LoadStateUncompressed(Window wnd)
+		{
+			string? filename = await FileDialogHelper.OpenFile(ConfigManager.SaveStateFolder, wnd, FileDialogHelper.MesenSaveStateExt);
+			if(filename != null) {
+				//The core detects uncompressed states by itself
+				EmuApi.LoadStateFile(filename);
+			}
+		}
+
 		private void InitGameMenu(MainWindow wnd)
 		{
 			GameMenuItems = new List<object>() {
@@ -236,10 +268,10 @@ namespace Mesen.ViewModels
 				new ContextMenuSeparator(),
 				new MainMenuAction(EmulatorShortcut.PowerOff) { ActionType = ActionType.PowerOff },
 
-				new ContextMenuSeparator() { IsVisible = () => IsGameRunning && RomInfo.ConsoleType != ConsoleType.Gameboy && RomInfo.Format != RomFormat.GameGear && RomInfo.ConsoleType != ConsoleType.Gba },
+				new ContextMenuSeparator() { IsVisible = () => IsGameRunning && RomInfo.ConsoleType != ConsoleType.Gameboy && RomInfo.Format != RomFormat.GameGear && RomInfo.ConsoleType != ConsoleType.Gba && RomInfo.ConsoleType != ConsoleType.Nds && RomInfo.ConsoleType != ConsoleType.Saturn },
 				new MainMenuAction() {
 					ActionType = ActionType.GameConfig,
-					IsVisible = () => IsGameRunning && RomInfo.ConsoleType != ConsoleType.Gameboy && RomInfo.Format != RomFormat.GameGear && RomInfo.ConsoleType != ConsoleType.Gba,
+					IsVisible = () => IsGameRunning && RomInfo.ConsoleType != ConsoleType.Gameboy && RomInfo.Format != RomFormat.GameGear && RomInfo.ConsoleType != ConsoleType.Gba && RomInfo.ConsoleType != ConsoleType.Nds && RomInfo.ConsoleType != ConsoleType.Saturn,
 					IsEnabled = () => IsGameRunning,
 					OnClick = () => {
 						new GameConfigWindow().ShowCenteredDialog((Control)wnd);
@@ -266,6 +298,35 @@ namespace Mesen.ViewModels
 				new MainMenuAction(EmulatorShortcut.FdsEjectDisk) {
 					ActionType = ActionType.EjectDisk,
 					IsVisible = () => IsFdsGame,
+				},
+
+				new ContextMenuSeparator() { IsVisible = () => IsSaturnGame },
+				new MainMenuAction() {
+					ActionType = ActionType.ChangeDisc,
+					IsVisible = () => {
+						UpdateSaturnDiscs();
+						return IsSaturnGame;
+					},
+					SubActions = new List<object>() {
+						GetSaturnDiscItem(0),
+						GetSaturnDiscItem(1),
+						GetSaturnDiscItem(2),
+						GetSaturnDiscItem(3),
+						GetSaturnDiscItem(4),
+						GetSaturnDiscItem(5),
+						GetSaturnDiscItem(6),
+						GetSaturnDiscItem(7),
+						new ContextMenuSeparator(),
+						new MainMenuAction() {
+							ActionType = ActionType.SelectDiscFile,
+							OnClick = async () => {
+								string? file = await FileDialogHelper.OpenFile(Path.GetDirectoryName(((ResourcePath)RomInfo.RomPath).Path), wnd, "cue", "ccd", "chd", "toc");
+								if(file != null) {
+									EmuApi.ChangeSaturnDisc(file);
+								}
+							}
+						}
+					}
 				},
 
 				new ContextMenuSeparator() { IsVisible = () => IsVsSystemGame },
@@ -308,6 +369,23 @@ namespace Mesen.ViewModels
 				CustomText = "Disk " + ((diskSide / 2) + 1) + " Side " + ((diskSide % 2 == 0) ? "A" : "B"),
 				ShortcutParam = (uint)diskSide,
 				IsVisible = () => EmuApi.IsShortcutAllowed(EmulatorShortcut.FdsInsertDiskNumber, (uint)diskSide)
+			};
+		}
+
+		private void UpdateSaturnDiscs()
+		{
+			_saturnDiscs = IsSaturnGame ? EmuApi.GetSaturnDiscs() : Array.Empty<string>();
+			_saturnCurrentDisc = IsSaturnGame ? EmuApi.GetSaturnCurrentDisc() : "";
+		}
+
+		private MainMenuAction GetSaturnDiscItem(int index)
+		{
+			return new MainMenuAction() {
+				ActionType = ActionType.Custom,
+				DynamicText = () => index < _saturnDiscs.Length ? Path.GetFileNameWithoutExtension(_saturnDiscs[index]) : "",
+				IsVisible = () => index < _saturnDiscs.Length,
+				IsSelected = () => index < _saturnDiscs.Length && _saturnDiscs[index] == _saturnCurrentDisc,
+				OnClick = () => EmuApi.ChangeSaturnDisc(_saturnDiscs[index])
 			};
 		}
 
@@ -474,7 +552,7 @@ namespace Mesen.ViewModels
 					IsEnabled = () => IsGameRunning,
 					IsVisible = () => (
 						!IsGameRunning ||
-						MainWindow.RomInfo.ConsoleType != ConsoleType.Gameboy && MainWindow.RomInfo.ConsoleType != ConsoleType.Gba
+						MainWindow.RomInfo.ConsoleType != ConsoleType.Gameboy && MainWindow.RomInfo.ConsoleType != ConsoleType.Gba && MainWindow.RomInfo.ConsoleType != ConsoleType.Nds && MainWindow.RomInfo.ConsoleType != ConsoleType.Saturn
 					),
 					SubActions = new List<object>() {
 						GetRegionMenuItem(ConsoleRegion.Auto),
@@ -549,6 +627,14 @@ namespace Mesen.ViewModels
 					OnClick = () => OpenConfig(wnd, ConfigWindowTab.Gba)
 				},
 				new MainMenuAction() {
+					ActionType = ActionType.Nds,
+					OnClick = () => OpenConfig(wnd, ConfigWindowTab.Nds)
+				},
+				new MainMenuAction() {
+					ActionType = ActionType.Saturn,
+					OnClick = () => OpenConfig(wnd, ConfigWindowTab.Saturn)
+				},
+				new MainMenuAction() {
 					ActionType = ActionType.PcEngine,
 					OnClick = () => OpenConfig(wnd, ConfigWindowTab.PcEngine)
 				},
@@ -563,6 +649,10 @@ namespace Mesen.ViewModels
 				new MainMenuAction() {
 					ActionType = ActionType.Md,
 					OnClick = () => OpenConfig(wnd, ConfigWindowTab.Md)
+				},
+				new MainMenuAction() {
+					ActionType = ActionType.Atari,
+					OnClick = () => OpenConfig(wnd, ConfigWindowTab.Atari)
 				},
 				new MainMenuAction() {
 					ActionType = ActionType.OtherConsoles,
@@ -612,7 +702,7 @@ namespace Mesen.ViewModels
 				ActionType = ActionType.Custom,
 				DynamicText = () => ResourceHelper.GetEnumText(region),
 				IsVisible = () => {
-					if(MainWindow.RomInfo.ConsoleType == ConsoleType.PcEngine || MainWindow.RomInfo.ConsoleType == ConsoleType.Gameboy || MainWindow.RomInfo.ConsoleType == ConsoleType.Ws) {
+					if(MainWindow.RomInfo.ConsoleType == ConsoleType.PcEngine || MainWindow.RomInfo.ConsoleType == ConsoleType.Gameboy || MainWindow.RomInfo.ConsoleType == ConsoleType.Ws || MainWindow.RomInfo.ConsoleType == ConsoleType.Lynx || MainWindow.RomInfo.ConsoleType == ConsoleType.Nds || MainWindow.RomInfo.ConsoleType == ConsoleType.Saturn) {
 						return false;
 					}
 
@@ -628,6 +718,12 @@ namespace Mesen.ViewModels
 					ConsoleType.Snes => ConfigManager.Config.Snes.Region == region,
 					ConsoleType.Nes => ConfigManager.Config.Nes.Region == region,
 					ConsoleType.Md => ConfigManager.Config.Md.Region == region,
+					ConsoleType.Atari => (
+						MainWindow.RomInfo.Format switch {
+							RomFormat.Atari7800 => ConfigManager.Config.Atari7800.Region == region,
+							_ => ConfigManager.Config.Atari2600.TvFormat == GetAtari2600TvFormat(region)
+						}
+					),
 					ConsoleType.Sms => (
 						MainWindow.RomInfo.Format switch {
 							RomFormat.ColecoVision => ConfigManager.Config.Cv.Region,
@@ -655,6 +751,16 @@ namespace Mesen.ViewModels
 							ConfigManager.Config.Md.ApplyConfig();
 							break;
 
+						case ConsoleType.Atari:
+							if(MainWindow.RomInfo.Format == RomFormat.Atari7800) {
+								ConfigManager.Config.Atari7800.Region = region;
+								ConfigManager.Config.Atari7800.ApplyConfig();
+							} else {
+								ConfigManager.Config.Atari2600.TvFormat = GetAtari2600TvFormat(region);
+								ConfigManager.Config.Atari2600.ApplyConfig();
+							}
+							break;
+
 						case ConsoleType.Sms:
 							switch(MainWindow.RomInfo.Format) {
 								default: case RomFormat.Sms: ConfigManager.Config.Sms.Region = region; break;
@@ -669,6 +775,15 @@ namespace Mesen.ViewModels
 							break;
 					}
 				}
+			};
+		}
+
+		private static Atari2600TvFormat GetAtari2600TvFormat(ConsoleRegion region)
+		{
+			return region switch {
+				ConsoleRegion.Ntsc => Atari2600TvFormat.Ntsc,
+				ConsoleRegion.Pal => Atari2600TvFormat.Pal,
+				_ => Atari2600TvFormat.Auto
 			};
 		}
 
@@ -1054,6 +1169,21 @@ namespace Mesen.ViewModels
 					OnClick = () => DebuggerWindow.GetOrOpenWindow(CpuType.M32xSlave)
 				},
 				new ContextMenuAction() {
+					ActionType = ActionType.OpenNdsArm7Debugger,
+					IsVisible = () => MainWindow.RomInfo.CpuTypes.Contains(CpuType.NdsArm7),
+					OnClick = () => DebuggerWindow.GetOrOpenWindow(CpuType.NdsArm7)
+				},
+				new ContextMenuAction() {
+					ActionType = ActionType.OpenSaturnSlaveDebugger,
+					IsVisible = () => MainWindow.RomInfo.CpuTypes.Contains(CpuType.SaturnSlave),
+					OnClick = () => DebuggerWindow.GetOrOpenWindow(CpuType.SaturnSlave)
+				},
+				new ContextMenuAction() {
+					ActionType = ActionType.OpenSaturnM68kDebugger,
+					IsVisible = () => MainWindow.RomInfo.CpuTypes.Contains(CpuType.SaturnM68k),
+					OnClick = () => DebuggerWindow.GetOrOpenWindow(CpuType.SaturnM68k)
+				},
+				new ContextMenuAction() {
 					ActionType = ActionType.OpenGameboyDebugger,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenGameboyDebugger),
 					IsVisible = () => MainWindow.RomInfo.ConsoleType == ConsoleType.Snes && MainWindow.RomInfo.CpuTypes.Contains(CpuType.Gameboy),
@@ -1063,7 +1193,7 @@ namespace Mesen.ViewModels
 				new ContextMenuAction() {
 					ActionType = ActionType.OpenEventViewer,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenEventViewer),
-					IsEnabled = () => IsGameRunning,
+					IsEnabled = () => IsGameRunning && MainWindow.RomInfo.ConsoleType.HasPictureViewers(),
 					OnClick = () => EventViewerWindow.GetOrOpenWindow(MainWindow.RomInfo.ConsoleType.GetMainCpuType())
 				},
 				new ContextMenuAction() {
@@ -1075,7 +1205,7 @@ namespace Mesen.ViewModels
 				new ContextMenuAction() {
 					ActionType = ActionType.OpenRegisterViewer,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenRegisterViewer),
-					IsEnabled = () => IsGameRunning,
+					IsEnabled = () => IsGameRunning && MainWindow.RomInfo.ConsoleType.HasPictureViewers(),
 					OnClick = () => DebugWindowManager.OpenDebugWindow(() => new RegisterViewerWindow(new RegisterViewerWindowViewModel()))
 				},
 				new ContextMenuAction() {
@@ -1088,25 +1218,25 @@ namespace Mesen.ViewModels
 				new ContextMenuAction() {
 					ActionType = ActionType.OpenTilemapViewer,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenTilemapViewer),
-					IsEnabled = () => IsGameRunning,
+					IsEnabled = () => IsGameRunning && MainWindow.RomInfo.ConsoleType.HasTilemapViewer(),
 					OnClick = () => DebugWindowManager.OpenDebugWindow(() => new TilemapViewerWindow(MainWindow.RomInfo.ConsoleType.GetMainCpuType()))
 				},
 				new ContextMenuAction() {
 					ActionType = ActionType.OpenTileViewer,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenTileViewer),
-					IsEnabled = () => IsGameRunning,
+					IsEnabled = () => IsGameRunning && MainWindow.RomInfo.ConsoleType.HasPictureViewers(),
 					OnClick = () => DebugWindowManager.OpenDebugWindow(() => new TileViewerWindow(MainWindow.RomInfo.ConsoleType.GetMainCpuType()))
 				},
 				new ContextMenuAction() {
 					ActionType = ActionType.OpenSpriteViewer,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenSpriteViewer),
-					IsEnabled = () => IsGameRunning,
+					IsEnabled = () => IsGameRunning && MainWindow.RomInfo.ConsoleType.HasSpriteViewer(),
 					OnClick = () => DebugWindowManager.OpenDebugWindow(() => new SpriteViewerWindow(MainWindow.RomInfo.ConsoleType.GetMainCpuType()))
 				},
 				new ContextMenuAction() {
 					ActionType = ActionType.OpenPaletteViewer,
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.OpenPaletteViewer),
-					IsEnabled = () => IsGameRunning,
+					IsEnabled = () => IsGameRunning && MainWindow.RomInfo.ConsoleType.HasPictureViewers(),
 					OnClick = () => DebugWindowManager.OpenDebugWindow(() => new PaletteViewerWindow(MainWindow.RomInfo.ConsoleType.GetMainCpuType()))
 				},
 				new ContextMenuSeparator(),

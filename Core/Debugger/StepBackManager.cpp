@@ -30,7 +30,7 @@ void StepBackManager::StepBack(StepBackType type)
 
 		_active = true;
 		_allowRetry = true;
-		_stateClockLimit = StepBackManager::DefaultClockLimit;
+		_stateClockLimit = cfg.StateCycleLimit;
 	}
 }
 
@@ -40,7 +40,8 @@ bool StepBackManager::CheckStepBack()
 		return false;
 	}
 
-	uint64_t clock = _debugger->GetStepBackConfig().CurrentCycle;
+	StepBackConfig cfg = _debugger->GetStepBackConfig();
+	uint64_t clock = cfg.CurrentCycle;
 
 	if(!_rewindManager->IsStepBack()) {
 		if(_cache.size() > 1) {
@@ -71,6 +72,9 @@ bool StepBackManager::CheckStepBack()
 
 	if(clock < _targetClock && _targetClock - clock < _stateClockLimit) {
 		//Create a save state every instruction for the last X clocks
+		if(_cache.size() >= cfg.MaxStateCount) {
+			_cache.pop_front();
+		}
 		_cache.push_back(StepBackCacheEntry());
 		_cache.back().Clock = clock;
 		_emu->Serialize(_cache.back().SaveState, true, 0);
@@ -81,12 +85,12 @@ bool StepBackManager::CheckStepBack()
 		if(_cache.size() > 0) {
 			_emu->Deserialize(_cache.back().SaveState, SaveStateManager::FileFormatVersion, true, std::nullopt, false);
 			_rewindManager->StopRewinding(true, true);
-		} else if(_allowRetry && clock > _prevClock && (clock - _prevClock) > StepBackManager::DefaultClockLimit) {
+		} else if(_allowRetry && clock > _prevClock && (clock - _prevClock) > cfg.StateCycleLimit) {
 			//Cache is empty, this can happen when a single instruction takes more than X clocks (e.g block transfers, dma)
 			//In this case, re-run the step back process again but start recordings state earlier
 			_rewindManager->StopRewinding(true);
 			_rewindManager->StartRewinding(true);
-			_stateClockLimit = (clock - _prevClock) + StepBackManager::DefaultClockLimit;
+			_stateClockLimit = (clock - _prevClock) + cfg.StateCycleLimit;
 			_allowRetry = false;
 			return false;
 		} else {

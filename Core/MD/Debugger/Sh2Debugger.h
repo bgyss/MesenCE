@@ -45,6 +45,7 @@ class Sh2Debugger final : public IDebugger
 	unique_ptr<MdVdpTools> _ppuTools;
 	unique_ptr<CallstackManager> _callstackManager;
 	unique_ptr<CodeDataLogger> _codeDataLogger;
+	CodeDataLogger* _cdl = nullptr;
 	unique_ptr<BreakpointManager> _breakpointManager;
 	unique_ptr<Sh2TraceLogger> _traceLogger;
 

@@ -28,7 +28,7 @@ def main():
         print(log)
         print(f"FAIL mcd debugger: exit {proc.returncode}")
         sys.exit(1)
-    print("ok   mcd debugger (sub CPU exec callback, mcdMemory/mcdPrgRam access, memory sizes)")
+    print("ok   mcd debugger (sub CPU exec callback, mcdMemory/mcdPrgRam access, memory sizes, code log)")
 
 
 if __name__ == "__main__":

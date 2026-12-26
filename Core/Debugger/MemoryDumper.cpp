@@ -29,6 +29,12 @@
 #include "MD/Mcd/McdUnit.h"
 #include "MD/M32x/M32xUnit.h"
 #include "WS/WsMemoryManager.h"
+#include "Atari/AtariConsole.h"
+#include "Atari/AtariMemoryManager.h"
+#include "Lynx/LynxConsole.h"
+#include "Lynx/LynxMemoryManager.h"
+#include "NDS/NdsConsole.h"
+#include "Saturn/SaturnConsole.h"
 #include "Shared/Video/VideoDecoder.h"
 #include "Debugger/DebugTypes.h"
 #include "Debugger/DebugBreakHelper.h"
@@ -62,6 +68,14 @@ MemoryDumper::MemoryDumper(Debugger* debugger)
 		_wsConsole = ws;
 	} else if(MdConsole* md = dynamic_cast<MdConsole*>(console)) {
 		_mdConsole = md;
+	} else if(AtariConsole* atari = dynamic_cast<AtariConsole*>(console)) {
+		_atariConsole = atari;
+	} else if(LynxConsole* lynx = dynamic_cast<LynxConsole*>(console)) {
+		_lynxConsole = lynx;
+	} else if(NdsConsole* nds = dynamic_cast<NdsConsole*>(console)) {
+		_ndsConsole = nds;
+	} else if(SaturnConsole* saturn = dynamic_cast<SaturnConsole*>(console)) {
+		_saturnConsole = saturn;
 	}
 
 	for(int i = 0; i < DebugUtilities::GetMemoryTypeCount(); i++) {
@@ -75,6 +89,13 @@ MemoryDumper::MemoryDumper(Debugger* debugger)
 void MemoryDumper::SetMemoryState(MemoryType type, uint8_t* buffer, uint32_t length)
 {
 	if(length > GetMemorySize(type)) {
+		return;
+	}
+
+	if(_saturnConsole) {
+		for(uint32_t i = 0; i < length; i++) {
+			_saturnConsole->WriteMemory(type, i, buffer[i]);
+		}
 		return;
 	}
 
@@ -115,6 +136,13 @@ uint32_t MemoryDumper::GetMemorySize(MemoryType type)
 		case MemoryType::McdMemory: return 0x1000000;
 		case MemoryType::M32xMasterMemory:
 		case MemoryType::M32xSlaveMemory: return M32xUnit::Sh2DebugSpaceSize;
+		case MemoryType::AtariMemory: return 0x10000;
+		case MemoryType::LynxMemory: return 0x10000;
+		case MemoryType::NdsArm9Memory: return 0x10000000;
+		case MemoryType::NdsArm7Memory: return 0x10000000;
+		case MemoryType::SaturnMasterMemory:
+		case MemoryType::SaturnSlaveMemory: return 0x08000000;
+		case MemoryType::SaturnM68kMemory: return 0x200000; //With the registers of the sound chip ($100000)
 		case MemoryType::SnesRegister: return 0x10000;
 		case MemoryType::SmsPort: return 0x100;
 		case MemoryType::WsPort: return 0x10000;
@@ -249,6 +277,51 @@ void MemoryDumper::GetMemoryState(MemoryType type, uint8_t* buffer)
 			break;
 		}
 
+		case MemoryType::AtariMemory: {
+			if(_atariConsole) {
+				AtariMemoryManager* memManager = _atariConsole->GetMemoryManager();
+				for(int i = 0; i <= 0xFFFF; i++) {
+					buffer[i] = memManager->DebugRead(i);
+				}
+			}
+			break;
+		}
+
+		case MemoryType::LynxMemory: {
+			if(_lynxConsole) {
+				LynxMemoryManager* memManager = _lynxConsole->GetMemoryManager();
+				for(int i = 0; i <= 0xFFFF; i++) {
+					buffer[i] = memManager->DebugRead(i);
+				}
+			}
+			break;
+		}
+
+		case MemoryType::NdsArm9Memory:
+		case MemoryType::NdsArm7Memory: {
+			if(_ndsConsole) {
+				uint32_t size = GetMemorySize(type);
+				CpuType cpuType = DebugUtilities::ToCpuType(type);
+				for(uint32_t i = 0; i < size; i++) {
+					buffer[i] = _ndsConsole->DebugRead(i, cpuType);
+				}
+			}
+			break;
+		}
+
+		case MemoryType::SaturnMasterMemory:
+		case MemoryType::SaturnSlaveMemory:
+		case MemoryType::SaturnM68kMemory: {
+			if(_saturnConsole) {
+				uint32_t size = GetMemorySize(type);
+				CpuType cpuType = DebugUtilities::ToCpuType(type);
+				for(uint32_t i = 0; i < size; i++) {
+					buffer[i] = _saturnConsole->DebugRead(i, cpuType);
+				}
+			}
+			break;
+		}
+
 		case MemoryType::WsMemory: {
 			if(_wsConsole) {
 				WsMemoryManager* memManager = _wsConsole->GetMemoryManager();
@@ -260,6 +333,15 @@ void MemoryDumper::GetMemoryState(MemoryType type, uint8_t* buffer)
 		}
 
 		default:
+			if(_saturnConsole) {
+				//The bytes are in another order in most of the console's memories
+				uint32_t size = GetMemorySize(type);
+				for(uint32_t i = 0; i < size; i++) {
+					buffer[i] = _saturnConsole->ReadMemory(type, i);
+				}
+				break;
+			}
+
 			uint8_t* src = GetMemoryBuffer(type);
 			if(src) {
 				memcpy(buffer, src, GetMemorySize(type));
@@ -324,6 +406,11 @@ void MemoryDumper::InternalSetMemoryValues(MemoryType originalMemoryType, uint32
 					_mdConsole->GetM32x()->ShDebugWrite(address, value);
 				}
 				break;
+			case MemoryType::AtariMemory: _atariConsole->GetMemoryManager()->DebugWrite(address, value); break;
+			case MemoryType::LynxMemory: _lynxConsole->GetMemoryManager()->DebugWrite(address, value); break;
+			case MemoryType::SaturnMasterMemory:
+			case MemoryType::SaturnSlaveMemory:
+			case MemoryType::SaturnM68kMemory: _saturnConsole->DebugWrite(address, DebugUtilities::ToCpuType(memoryType), value); break;
 			case MemoryType::SpcDspRegisters: _spc->DebugWriteDspReg(address, value); break;
 
 			default:
@@ -337,7 +424,7 @@ void MemoryDumper::InternalSetMemoryValues(MemoryType originalMemoryType, uint32
 							undoEntry = { memoryType, address };
 						}
 
-						uint8_t originalValue = src[address];
+						uint8_t originalValue = _saturnConsole ? _saturnConsole->ReadMemory(memoryType, address) : src[address];
 						undoEntry.OriginalData.push_back(originalValue);
 					}
 
@@ -351,8 +438,24 @@ void MemoryDumper::InternalSetMemoryValues(MemoryType originalMemoryType, uint32
 						case MemoryType::PcePaletteRam: src[address] = (address & 0x01) ? (value & 0x01) : value; break;
 						case MemoryType::SmsPaletteRam: _smsConsole->GetVdp()->DebugWritePalette(address, value); break;
 
+						case MemoryType::NdsVideoRam:
+						case MemoryType::NdsPaletteRam:
+						case MemoryType::NdsSpriteRam:
+						case MemoryType::NdsItcm:
+						case MemoryType::NdsDtcm: {
+							//The emulation core must know that this memory has changed
+							_ndsConsole->DebugWrite(memoryType, address, value);
+							AddressInfo ndsAddr = { (int32_t)address, memoryType };
+							disassembler->InvalidateCache(ndsAddr, DebugUtilities::ToCpuType(memoryType));
+							break;
+						}
+
 						default:
-							src[address] = value;
+							if(_saturnConsole) {
+								_saturnConsole->WriteMemory(memoryType, address, value);
+							} else {
+								src[address] = value;
+							}
 
 							AddressInfo addr = { (int32_t)address, memoryType };
 							disassembler->InvalidateCache(addr, DebugUtilities::ToCpuType(memoryType));
@@ -431,8 +534,19 @@ uint8_t MemoryDumper::InternalGetMemoryValue(MemoryType memoryType, uint32_t add
 		case MemoryType::McdMemory: return _mdConsole->GetMcd() ? _mdConsole->GetMcd()->SubDebugRead(address) : 0;
 		case MemoryType::M32xMasterMemory:
 		case MemoryType::M32xSlaveMemory: return _mdConsole->GetM32x() ? _mdConsole->GetM32x()->ShPeek8(address) : 0;
+		case MemoryType::AtariMemory: return _atariConsole->GetMemoryManager()->DebugRead(address);
+		case MemoryType::LynxMemory: return _lynxConsole->GetMemoryManager()->DebugRead(address);
+		case MemoryType::NdsArm9Memory: return _ndsConsole->DebugRead(address, CpuType::NdsArm9);
+		case MemoryType::NdsArm7Memory: return _ndsConsole->DebugRead(address, CpuType::NdsArm7);
+		case MemoryType::SaturnMasterMemory: return _saturnConsole->DebugRead(address, CpuType::SaturnMaster);
+		case MemoryType::SaturnSlaveMemory: return _saturnConsole->DebugRead(address, CpuType::SaturnSlave);
+		case MemoryType::SaturnM68kMemory: return _saturnConsole->DebugRead(address, CpuType::SaturnM68k);
 
 		default:
+			if(_saturnConsole) {
+				return _saturnConsole->ReadMemory(memoryType, address);
+			}
+
 			uint8_t* src = GetMemoryBuffer(memoryType);
 			return src ? src[address] : 0;
 	}
@@ -441,9 +555,9 @@ uint8_t MemoryDumper::InternalGetMemoryValue(MemoryType memoryType, uint32_t add
 uint16_t MemoryDumper::GetMemoryValue16(MemoryType memoryType, uint32_t address, bool disableSideEffects)
 {
 	uint32_t memorySize = GetMemorySize(memoryType);
-	uint8_t lsb = GetMemoryValue(memoryType, address);
-	uint8_t msb = GetMemoryValue(memoryType, address + 1 >= memorySize ? 0 : address + 1);
-	return (msb << 8) | lsb;
+	uint8_t b0 = GetMemoryValue(memoryType, address);
+	uint8_t b1 = GetMemoryValue(memoryType, address + 1 >= memorySize ? 0 : address + 1);
+	return DebugUtilities::IsBigEndian(memoryType) ? ((b0 << 8) | b1) : ((b1 << 8) | b0);
 }
 
 uint32_t MemoryDumper::GetMemoryValue32(MemoryType memoryType, uint32_t address, bool disableSideEffects)
@@ -453,23 +567,25 @@ uint32_t MemoryDumper::GetMemoryValue32(MemoryType memoryType, uint32_t address,
 	uint8_t b1 = GetMemoryValue(memoryType, address + 1 >= memorySize ? 0 : address + 1);
 	uint8_t b2 = GetMemoryValue(memoryType, address + 2 >= memorySize ? 0 : address + 2);
 	uint8_t b3 = GetMemoryValue(memoryType, address + 3 >= memorySize ? 0 : address + 3);
-	return (b3 << 24) | (b2 << 16) | (b1 << 8) | b0;
+	return DebugUtilities::IsBigEndian(memoryType) ? ((b0 << 24) | (b1 << 16) | (b2 << 8) | b3) : ((b3 << 24) | (b2 << 16) | (b1 << 8) | b0);
 }
 
 void MemoryDumper::SetMemoryValue16(MemoryType memoryType, uint32_t address, uint16_t value, bool disableSideEffects)
 {
 	DebugBreakHelper helper(_debugger);
-	SetMemoryValue(memoryType, address, (uint8_t)value, disableSideEffects);
-	SetMemoryValue(memoryType, address + 1, (uint8_t)(value >> 8), disableSideEffects);
+	bool bigEndian = DebugUtilities::IsBigEndian(memoryType);
+	for(int i = 0; i < 2; i++) {
+		SetMemoryValue(memoryType, address + i, (uint8_t)(value >> ((bigEndian ? 1 - i : i) * 8)), disableSideEffects);
+	}
 }
 
 void MemoryDumper::SetMemoryValue32(MemoryType memoryType, uint32_t address, uint32_t value, bool disableSideEffects)
 {
 	DebugBreakHelper helper(_debugger);
-	SetMemoryValue(memoryType, address, (uint8_t)value, disableSideEffects);
-	SetMemoryValue(memoryType, address + 1, (uint8_t)(value >> 8), disableSideEffects);
-	SetMemoryValue(memoryType, address + 2, (uint8_t)(value >> 16), disableSideEffects);
-	SetMemoryValue(memoryType, address + 3, (uint8_t)(value >> 24), disableSideEffects);
+	bool bigEndian = DebugUtilities::IsBigEndian(memoryType);
+	for(int i = 0; i < 4; i++) {
+		SetMemoryValue(memoryType, address + i, (uint8_t)(value >> ((bigEndian ? 3 - i : i) * 8)), disableSideEffects);
+	}
 }
 
 bool MemoryDumper::HasUndoHistory()

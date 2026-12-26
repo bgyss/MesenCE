@@ -75,6 +75,31 @@ extern "C"
 		_emu->GetSettings()->SetMdConfig(config);
 	}
 
+	DllExport void __stdcall SetAtari2600Config(Atari2600Config config)
+	{
+		_emu->GetSettings()->SetAtari2600Config(config);
+	}
+
+	DllExport void __stdcall SetAtari7800Config(Atari7800Config config)
+	{
+		_emu->GetSettings()->SetAtari7800Config(config);
+	}
+
+	DllExport void __stdcall SetLynxConfig(LynxConfig config)
+	{
+		_emu->GetSettings()->SetLynxConfig(config);
+	}
+
+	DllExport void __stdcall SetNdsConfig(NdsConfig config)
+	{
+		_emu->GetSettings()->SetNdsConfig(config);
+	}
+
+	DllExport void __stdcall SetSaturnConfig(SaturnConfig config)
+	{
+		_emu->GetSettings()->SetSaturnConfig(config);
+	}
+
 	DllExport void __stdcall SetWsConfig(WsConfig config)
 	{
 		_emu->GetSettings()->SetWsConfig(config);

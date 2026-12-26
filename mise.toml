@@ -344,7 +344,7 @@ exec bin/nes-dma-regression bin/rom/dmc_oam_overlap.nes "$@"
 '''
 
 [tasks."test:savestate"]
-description = "Save-state round-trip check: NES, GB, SNES, SMS/GG, PCE, WS (mise run test:savestate -- [--warmup W] [--frames K] <roms|dir>)"
+description = "Save-state round-trip check: NES, GB, SNES, SMS/GG, PCE, WS, Atari 2600/7800/Lynx, DS (mise run test:savestate -- [--warmup W] [--frames K] <roms|dir>)"
 depends = ["core"]
 run = '''
 #!/usr/bin/env bash
@@ -533,6 +533,172 @@ lib=$(ls "$objdir"/MesenCore.* | head -1)
 clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/md-vdp-tools-check/check.cpp "$lib" -pthread -o bin/md-vdp-tools-check
 export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
 bin/md-vdp-tools-check --frames 6 bin/md-synthetic/render_*.md
+'''
+
+[tasks."test:md-freeze"]
+description = "Mega Drive: bytes frozen in the memory viewer hold against every kind of 68000 write to Work RAM, and only those bytes"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p bin
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/md-freeze-check/check.cpp "$lib" -pthread -o bin/md-freeze-check
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+bin/md-freeze-check
+'''
+
+[tasks."test:m6502-cpu"]
+description = "Atari 6502 (Core/Shared/Processors/M6502) vs SingleStepTests 6502, incl. decimal mode and bus traces (mise run test:m6502-cpu -- [--details N] [opcode files...])"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+data="$PWD/bin/SingleStepTests-6502"
+if [ ! -d "$data/6502" ]; then
+  git clone --depth 1 --filter=blob:none --sparse https://github.com/SingleStepTests/65x02.git "$data"
+  git -C "$data" sparse-checkout set 6502
+fi
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+mkdir -p bin
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/m6502-singlestep/singlestep.cpp "$lib" -pthread -o bin/m6502-singlestep
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+havePath=0
+for a in "$@"; do [ -e "$a" ] && havePath=1; done
+if [ $havePath -eq 0 ]; then set -- "$@" "$data/6502/v1"; fi
+exec bin/m6502-singlestep "$@"
+'''
+
+[tasks."test:m65c02-cpu"]
+description = "Atari Lynx 65C02 (Core/Shared/Processors/M65C02) vs SingleStepTests rockwell65c02, incl. decimal mode and bus traces (mise run test:m65c02-cpu -- [--details N] [opcode files...])"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+data="$PWD/bin/SingleStepTests-65c02"
+if [ ! -d "$data/rockwell65c02" ]; then
+  git clone --depth 1 --filter=blob:none --sparse https://github.com/SingleStepTests/65x02.git "$data"
+  git -C "$data" sparse-checkout set rockwell65c02
+fi
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+mkdir -p bin
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/m6502-singlestep/singlestep.cpp "$lib" -pthread -o bin/m6502-singlestep
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+havePath=0
+for a in "$@"; do [ -e "$a" ] && havePath=1; done
+if [ $havePath -eq 0 ]; then set -- "$@" "$data/rockwell65c02/v1"; fi
+exec bin/m6502-singlestep --cpu 65c02 "$@"
+'''
+
+[tasks."test:atari2600"]
+description = "Atari 2600: 221 generated cartridges (tests/Atari/2600: pictures, sound, bank switching) vs the recorded results that match Stella, then controllers, switches, cheats, frozen memory and save states"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+python3 tests/Atari/2600/gen.py bin/atari2600
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/atari-check/check.cpp "$lib" -pthread -o bin/atari-check
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/savestate-roundtrip/roundtrip.cpp "$lib" -pthread -o bin/savestate-roundtrip
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+bin/atari-check carts bin/atari2600 tests/Atari/2600/expected.txt
+bin/atari-check inputs bin/atari2600
+bin/savestate-roundtrip bin/atari2600
+'''
+
+[tasks."test:atari7800"]
+description = "Atari 7800: 172 generated cartridges (tests/Atari/7800: pictures, sound, bank switching) vs the recorded results that match the k7800 circuit, then controllers, switches, light gun, cheats, frozen memory and save states"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+python3 tests/Atari/7800/gen.py bin/atari7800
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/atari-check/check.cpp "$lib" -pthread -o bin/atari-check
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/savestate-roundtrip/roundtrip.cpp "$lib" -pthread -o bin/savestate-roundtrip
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+bin/atari-check carts bin/atari7800 tests/Atari/7800/expected.txt
+bin/atari-check inputs bin/atari7800
+bin/savestate-roundtrip bin/atari7800
+'''
+
+[tasks."test:lynx"]
+description = "Atari Lynx: 241 generated programs and cartridges (tests/Atari/Lynx: sprites, timers, sound, serial port, math, EEPROM) vs the recorded results that match Gearlynx, then buttons, rotation, cheats, frozen memory, saved data and save states"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+python3 tests/Atari/Lynx/gen.py bin/lynx
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/lynx-check/check.cpp "$lib" -pthread -o bin/lynx-check
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/savestate-roundtrip/roundtrip.cpp "$lib" -pthread -o bin/savestate-roundtrip
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+bin/lynx-check programs bin/lynx tests/Atari/Lynx/expected.txt
+bin/lynx-check inputs bin/lynx
+bin/savestate-roundtrip bin/lynx
+'''
+
+[tasks."test:ui-assets"]
+description = "The pictures and views used by the UI's code exist (icons of the menus and of each debugger window, status panel of each processor)"
+run = "python3 -I tools/ui-check/check_assets.py"
+
+[tasks."test:release"]
+description = "The files of a release: the zip, and what the application's update function reads"
+run = "python3 -I tools/make-release/release.py test"
+
+[tasks."test:ui-number-box"]
+description = "The boxes where the user types a number: every type and limit, and the memory search window's formats and sizes"
+run = "dotnet run -c Release --project tools/ui-check/number-box"
+
+[tasks."test:ui-firmware"]
+description = "A console's BIOS chosen by the user: the file itself, a zip file that contains it, wrong files"
+run = "dotnet run -c Release --project tools/ui-check/firmware"
+
+[tasks."test:nds"]
+description = "Nintendo DS (melonDS's core, unmodified): 6 programs (tests/NDS: buttons, touch screen, 3D, tiles, memory, save data, calls) vs the recorded pictures, RAM and sound, also with a second thread, with the debugger and with garbage in new memory; then input, cheats, frozen memory, memory viewer, saves, save states, rewind and the debugger"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+python3 -I MelonDS/vendor.py check
+rm -rf bin/nds && mkdir -p bin/nds
+python3 -I -m zipfile -e tests/NDS/programs.zip bin/nds
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/nds-check/check.cpp "$lib" -pthread -o bin/nds-check
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/savestate-roundtrip/roundtrip.cpp "$lib" -pthread -o bin/savestate-roundtrip
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+bin/nds-check programs bin/nds tests/NDS/expected.txt
+# New memory isn't always filled with zeros (Linux: glibc's MALLOC_PERTURB_, macOS: MallocPreScribble)
+MALLOC_PERTURB_=170 MallocPreScribble=1 bin/nds-check programs bin/nds tests/NDS/expected.txt
+bin/nds-check features bin/nds
+bin/nds-check disassembly tests/NDS/disassembly.txt
+bin/savestate-roundtrip bin/nds
+'''
+
+[tasks."test:saturn"]
+description = "Sega Saturn (Beetle Saturn's core, with the changes of BeetleSaturn/patches): 12 programs (tests/Saturn: pictures, sprites, sound, disc, both processors...) vs the recorded pictures, RAM and sound, also with the memory viewer, with the debugger, with the complete cache emulation and with garbage in new memory; then controllers, cheats, frozen memory, memory viewer, saves, disc formats, change of disc, save states, rewind, 2 consoles at the same time and the debugger of the 3 processors. No BIOS needed."
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+python3 -I BeetleSaturn/vendor.py check
+rm -rf bin/saturn && mkdir -p bin/saturn
+python3 -I -m zipfile -e tests/Saturn/programs.zip bin/saturn
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/saturn-check/check.cpp "$lib" -pthread -o bin/saturn-check
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+bin/saturn-check programs bin/saturn tests/Saturn/expected.txt
+# New memory isn't always filled with zeros (Linux: glibc's MALLOC_PERTURB_, macOS: MallocPreScribble)
+MALLOC_PERTURB_=170 MallocPreScribble=1 bin/saturn-check programs bin/saturn tests/Saturn/expected.txt
+bin/saturn-check features bin/saturn
 '''
 
 [tasks."test:md-xarch"]

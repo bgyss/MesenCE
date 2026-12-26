@@ -26,7 +26,7 @@ namespace Mesen.Windows
 
 		public AboutWindow()
 		{
-			Version = EmuApi.GetMesenVersion().ToString();
+			Version = UpdateHelper.GetVersion().ToString();
 			BuildDate = EmuApi.GetMesenBuildDate();
 			RuntimeVersion = ".NET " + Environment.Version;
 			RuntimeVersion += RuntimeFeature.IsDynamicCodeSupported ? " (JIT)" : " (AOT)";
@@ -70,6 +70,18 @@ namespace Mesen.Windows
 				new("ymfm", "", "BSD 3-clause", "https://github.com/aaronsgiles/ymfm"),
 				new("GBA Multiply Algo (zaydlang)", "", "zlib", "https://github.com/zaydlang/multiplication-algorithm/"),
 				new("librashader", "", "MPL-2.0", "https://github.com/SnowflakePowered/librashader/"),
+				new("Nuked-OPN2", "Nuke.YKT", "LGPL 2.1+", "https://github.com/nukeykt/Nuked-OPN2"),
+				new("melonDS", "Arisotura and the melonDS team", "GPL3+", "https://github.com/melonDS-emu/melonDS"),
+				new("FreeBIOS (Gilead Kutnick)", "Gilead Kutnick", "BSD 2-clause", "https://github.com/melonDS-emu/melonDS/tree/master/freebios"),
+				new("Teakra", "Weiyi Wang", "MIT", "https://github.com/wwylele/teakra"),
+				new("Beetle Saturn (Mednafen)", "Mednafen team, libretro team", "GPL2+", "https://github.com/libretro/beetle-saturn-libretro"),
+				new("libretro-common", "The RetroArch team", "MIT", "https://github.com/libretro/libretro-common"),
+				new("Tremor", "Xiph.org Foundation", "BSD 3-clause", "https://gitlab.xiph.org/xiph/tremor"),
+				new("FatFs", "ChaN", "BSD-style", "http://elm-chan.org/fsw/ff/"),
+				new("Stella", "The Stella Team", "GPL2+", "https://github.com/stella-emu/stella"),
+				new("k7800 (Jamie Blanks)", "Jamie Blanks", "MIT", "https://github.com/MiSTer-devel/Atari7800_MiSTer"),
+				new("Gearlynx", "Ignacio Sanchez", "GPL3+", "https://github.com/drhelius/Gearlynx"),
+				new("Felix", "Waldemar Pawlaszek", "MIT", "https://github.com/laoo/Felix"),
 			};
 
 			LibraryList.Sort((a, b) => a.Name.CompareTo(b.Name));
@@ -81,6 +93,8 @@ namespace Mesen.Windows
 				new("BizHawk (PCEHawk)", "", "MIT", "https://github.com/TASEmulators/BizHawk"),
 				new("FrankenGraphics", "", "Mesen icon", "https://www.patreon.com/frankengraphics"),
 				new("Mighty Mo", "", "Cheat DB", ""),
+				new("Brian Gyss (Mega Drive, Sega CD, 32X)", "Brian Gyss", "GPL3", "https://github.com/bgyss/MesenCE"),
+				new("Mesen Community Edition", "", "GPL3", "https://github.com/nesdev-org/MesenCE"),
 			};
 			AcknowledgeList.Sort((a, b) => a.Name.CompareTo(b.Name));
 
@@ -108,12 +122,12 @@ namespace Mesen.Windows
 
 		private void OnMesenLinkTapped(object? sender, TappedEventArgs e)
 		{
-			ApplicationHelper.OpenBrowser("https://github.com/nesdev-org/MesenCE");
+			ApplicationHelper.OpenBrowser("https://github.com/Suikoden4Fans/MesenCE");
 		}
 
 		private void OnCommitLinkTapped(object? sender, TappedEventArgs e)
 		{
-			ApplicationHelper.OpenBrowser("https://github.com/nesdev-org/MesenCE/commit/" + BuildSha);
+			ApplicationHelper.OpenBrowser("https://github.com/Suikoden4Fans/MesenCE/commit/" + BuildSha);
 		}
 	}
 

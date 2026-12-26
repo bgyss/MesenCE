@@ -73,7 +73,7 @@ public class FirmwareSelect : UserControl
 			foreach(FirmwareFileInfo firmwareInfo in firmwareFiles) {
 				if(fileSize == firmwareInfo.Size) {
 					string hash = FirmwareHelper.GetFileHash(path);
-					if(Array.IndexOf(firmwareInfo.Hashes, hash) < 0) {
+					if(firmwareInfo.Hashes.Length > 0 && Array.IndexOf(firmwareInfo.Hashes, hash) < 0) {
 						WarningMessage = ResourceHelper.GetMessage("UnknownFirmwareHash", firmwareInfo.Hashes[0], hash);
 					}
 					incorrectSize = false;

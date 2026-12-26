@@ -685,6 +685,164 @@
 			<Control ID="lblMdAccessoryNote">Light guns are aimed with the mouse and are normally plugged into port 2. Menacer and Justifier games may ask you to calibrate the gun. The mouse is captured while a Sega Mouse is connected.</Control>
 		</Form>
 
+		<Form ID="AtariConfigView">
+			<Control ID="tabAtari2600">Atari 2600</Control>
+			<Control ID="tabAtari7800">Atari 7800</Control>
+			<Control ID="tabLynx">Atari Lynx</Control>
+		</Form>
+
+		<Form ID="Atari2600ConfigView">
+			<Control ID="tpgInput">Input</Control>
+			<Control ID="chkAutoDetectControllers">Use the right controller for each game (recommended)</Control>
+			<Control ID="lblController1">Left port:</Control>
+			<Control ID="lblController2">Right port:</Control>
+			<Control ID="lblControllerNote">To change the keys of a controller, select it in the list and click Setup. Click the picture to use the mouse with paddles and driving controllers.</Control>
+			<Control ID="chkAllowInvalidInput">Allow invalid input (e.g Down + Up or Left + Right at the same time)</Control>
+
+			<Control ID="lblConsoleSwitches">Console Switches</Control>
+			<Control ID="lblSwitchesKeys">Keys for Select, Reset and the other switches:</Control>
+			<Control ID="btnSetup">Setup</Control>
+			<Control ID="lblSwitchesPosition">Position of the switches when a game starts:</Control>
+			<Control ID="chkBlackAndWhite">TV type: black and white</Control>
+			<Control ID="chkLeftDifficultyA">Left difficulty: A (expert)</Control>
+			<Control ID="chkRightDifficultyA">Right difficulty: A (expert)</Control>
+
+			<Control ID="tpgVideo">Video</Control>
+			<Control ID="lblTvFormat">TV format:</Control>
+			<Control ID="lblBlendFrames">Blend frames (less flicker):</Control>
+			<Control ID="lblOverscan">Overscan</Control>
+			<Control ID="lblOverscanNtsc">NTSC</Control>
+			<Control ID="lblOverscanPal">PAL</Control>
+
+			<Control ID="tpgAudio">Audio</Control>
+			<Control ID="grpVolume">Volume</Control>
+			<Control ID="lblChannel1">Channel 1</Control>
+			<Control ID="lblChannel2">Channel 2</Control>
+
+			<Control ID="tpgEmulation">Emulation</Control>
+			<Control ID="lblRamPowerOnState">Default power on state for RAM: </Control>
+		</Form>
+
+		<Form ID="Atari7800ConfigView">
+			<Control ID="tpgInput">Input</Control>
+			<Control ID="chkAutoDetectControllers">Use the right controller for each game (recommended)</Control>
+			<Control ID="lblController1">Left port:</Control>
+			<Control ID="lblController2">Right port:</Control>
+			<Control ID="lblControllerNote">To change the keys of a controller, select it in the list and click Setup. The light gun is aimed with the mouse.</Control>
+			<Control ID="chkAllowInvalidInput">Allow invalid input (e.g Down + Up or Left + Right at the same time)</Control>
+
+			<Control ID="lblConsoleSwitches">Console Switches</Control>
+			<Control ID="lblSwitchesKeys">Keys for Select, Reset, Pause and the other switches:</Control>
+			<Control ID="btnSetup">Setup</Control>
+			<Control ID="lblSwitchesPosition">Position of the switches when a game starts:</Control>
+			<Control ID="chkLeftDifficultyA">Left difficulty: A (expert)</Control>
+			<Control ID="chkRightDifficultyA">Right difficulty: A (expert)</Control>
+
+			<Control ID="tpgVideo">Video</Control>
+			<Control ID="lblRegion">Region:</Control>
+			<Control ID="lblOverscan">Overscan</Control>
+			<Control ID="lblOverscanNtsc">NTSC</Control>
+			<Control ID="lblOverscanPal">PAL</Control>
+
+			<Control ID="tpgAudio">Audio</Control>
+			<Control ID="grpVolume">Volume</Control>
+			<Control ID="lblChannel1">Channel 1</Control>
+			<Control ID="lblChannel2">Channel 2</Control>
+			<Control ID="lblPokey">POKEY</Control>
+
+			<Control ID="tpgEmulation">Emulation</Control>
+			<Control ID="lblRamPowerOnState">Default power on state for RAM: </Control>
+		</Form>
+
+		<Form ID="AtariJoystickView">
+			<Control ID="lblFire">Fire</Control>
+		</Form>
+
+		<Form ID="LynxConfigView">
+			<Control ID="tpgInput">Input</Control>
+			<Control ID="lblController">Keys of the console:</Control>
+			<Control ID="btnSetup">Setup</Control>
+
+			<Control ID="tpgVideo">Video</Control>
+			<Control ID="chkAutoRotate">Turn the picture (and the directions) for the games that are played with the console on its side</Control>
+			<Control ID="chkBlendFrames">Blend frames (the screen of the console is slow)</Control>
+
+			<Control ID="tpgAudio">Audio</Control>
+			<Control ID="grpVolume">Volume</Control>
+			<Control ID="lblChannel1">Channel 1</Control>
+			<Control ID="lblChannel2">Channel 2</Control>
+			<Control ID="lblChannel3">Channel 3</Control>
+			<Control ID="lblChannel4">Channel 4</Control>
+			<Control ID="chkEnableLowPassFilter">Softer sound, like the speaker of the console</Control>
+
+			<Control ID="tpgEmulation">Emulation</Control>
+			<Control ID="chkUseBootRom">Use boot ROM (optional: shows the original start screen)</Control>
+			<Control ID="lblRamPowerOnState">Default power on state for RAM: </Control>
+		</Form>
+
+		<Form ID="SaturnConfigView">
+			<Control ID="tpgGeneral">General</Control>
+			<Control ID="lblSaturnRegion">Region:</Control>
+			<Control ID="lblSaturnLanguage">Console language:</Control>
+			<Control ID="lblSaturnCartridge">Cartridge:</Control>
+			<Control ID="lblSaturnCacheMode">Processor cache:</Control>
+			<Control ID="lblSaturnPowerCycleNote">These changes take effect at the next power cycle (Game → Power Cycle). If a game stops or doesn't start, try "Accurate" for the processor cache.</Control>
+			<Control ID="grpSaturnBios">BIOS</Control>
+			<Control ID="lblSaturnBiosNote">The games need the BIOS of the console: sega_101.bin for Japanese games, mpr-17933.bin for the other ones (512 KB each). The name of your file doesn't matter, and it can be inside a zip file.</Control>
+			<Control ID="lblSaturnBiosJapan">Japan:</Control>
+			<Control ID="lblSaturnBiosUsaEurope">North America, Europe:</Control>
+
+			<Control ID="tpgInput">Input</Control>
+			<Control ID="grpControllers">Controllers</Control>
+			<Control ID="lblController1">Port 1:</Control>
+			<Control ID="lblController2">Port 2:</Control>
+			<Control ID="lblSaturnInputNote">Light gun: the mouse aims. To reload, shoot outside of the picture or use the "Reload" button.</Control>
+
+			<Control ID="tpgVideo">Video</Control>
+			<Control ID="lblSaturnOverrides">Saturn - Global Config Overrides</Control>
+			<Control ID="lblMiscSettings">Miscellaneous Settings</Control>
+			<Control ID="lblSaturnDeinterlaceMode">High resolution pictures:</Control>
+			<Control ID="chkSaturnTransparentMeshes">Real transparency instead of a pattern of dots (shadows, etc.)</Control>
+			<Control ID="chkSaturnBlendPixels">Blend each pixel with the one next to it</Control>
+			<Control ID="chkBlendFrames">Enable frame blending</Control>
+		</Form>
+
+		<Form ID="NdsConfigView">
+			<Control ID="tpgInput">Input</Control>
+			<Control ID="lblController">Keys of the console:</Control>
+			<Control ID="btnSetup">Setup</Control>
+			<Control ID="lblTouchScreenHint">Touch screen: click the bottom screen with the left mouse button.</Control>
+			<Control ID="chkAllowInvalidInput">Allow invalid input (e.g Down + Up or Left + Right at the same time)</Control>
+
+			<Control ID="tpgVideo">Video</Control>
+			<Control ID="lblScreenLayout">Screens: </Control>
+			<Control ID="chkBlendFrames">Blend frames (the screens of the console are slow)</Control>
+			<Control ID="chkEnableThreaded3D">Draw the 3D graphics on another processor core (faster)</Control>
+
+			<Control ID="tpgUserSettings">Settings of the console</Control>
+			<Control ID="lblUserSettingsHint">Games read these settings when they start.</Control>
+			<Control ID="lblLanguage">Language: </Control>
+			<Control ID="lblFavoriteColor">Favorite color: </Control>
+			<Control ID="lblBirthday">Birthday (month / day): </Control>
+		</Form>
+
+		<Form ID="NdsControllerView">
+			<Control ID="lblNdsTouchScreen">Touch screen</Control>
+			<Control ID="lblNdsMicrophone">Blow in the microphone</Control>
+			<Control ID="lblNdsCloseLid">Close the console</Control>
+		</Form>
+
+		<Form ID="LynxControllerView">
+			<Control ID="lblLynxOption1">Option 1</Control>
+			<Control ID="lblLynxOption2">Option 2</Control>
+			<Control ID="lblLynxPause">Pause</Control>
+		</Form>
+
+		<Form ID="Atari7800JoystickView">
+			<Control ID="lblLeftButton">1 (left)</Control>
+			<Control ID="lblRightButton">2 (right)</Control>
+		</Form>
+
 		<Form ID="WsConfigView">
 			<Control ID="tpgGeneral">General</Control>
 			<Control ID="lblModel">Model:</Control>
@@ -744,10 +902,13 @@
 			<Control ID="tabSnes">SNES</Control>
 			<Control ID="tabGameboy">Game Boy</Control>
 			<Control ID="tabGba">GBA</Control>
+			<Control ID="tabNds">DS</Control>
+			<Control ID="tabSaturn">Saturn</Control>
 			<Control ID="tabPcEngine">PC Engine</Control>
 			<Control ID="tabSms">SMS</Control>
 			<Control ID="tabWs">WonderSwan</Control>
 			<Control ID="tabMd">Mega Drive</Control>
+			<Control ID="tabAtari">Atari</Control>
 			<Control ID="tabOtherConsoles">Other systems</Control>
 			<Control ID="tabPreferences">Preferences</Control>
 
@@ -804,6 +965,8 @@
 			<Control ID="chkSgRomFiles">SG-1000 roms: .sg</Control>
 			<Control ID="chkCvRomFiles">ColecoVision roms: .col</Control>
 			<Control ID="chkWsRomFiles">WonderSwan roms: .ws, .wsc, .pc2</Control>
+			<Control ID="chkAtariRomFiles">Atari roms: .a26, .a78, .lnx</Control>
+			<Control ID="chkNdsRomFiles">Nintendo DS roms: .nds</Control>
 
 			<Control ID="grpDataStorageLocation">Data Storage Folder</Control>
 			<Control ID="btnChangeStorageFolder">Change folder...</Control>
@@ -917,7 +1080,7 @@
 			<Control ID="wndTitle">About - MesenCE</Control>
 			<Control ID="lblName">Mesen Community Edition</Control>
 			<Control ID="lblWebsite">Website:</Control>
-			<Control ID="lblLink">github.com/nesdev-org/MesenCE</Control>
+			<Control ID="lblLink">github.com/Suikoden4Fans/MesenCE</Control>
 			<Control ID="lblVersion">Version:</Control>
 			<Control ID="lblBuildDate">Build Date:</Control>
 			<Control ID="lblCommitId">Commit ID:</Control>
@@ -1121,10 +1284,13 @@
 			<Control ID="lblSnes">SNES</Control>
 			<Control ID="lblGameboy">Game Boy</Control>
 			<Control ID="lblGba">GBA</Control>
+			<Control ID="lblNds">DS</Control>
+			<Control ID="lblSaturn">Saturn</Control>
 			<Control ID="lblPcEngine">PC Engine</Control>
 			<Control ID="lblSms">SMS</Control>
 			<Control ID="lblWs">WonderSwan</Control>
 			<Control ID="lblMd">Mega Drive</Control>
+			<Control ID="lblAtari">Atari</Control>
 		</Form>
 		
 		<Form ID="AudioPlayerView">
@@ -1865,7 +2031,8 @@
 E
 		<Message ID="FirmwareNotFound">This game requires a firmware file for the: {0}&#xA;&#xA;  Filename: {1}&#xA;  Size: {2} bytes&#xA;&#xA;Would you like to select it now?</Message>
 		<Message ID="FirmwareMismatch">The selected file does not match the firmware required for the: {0}&#xA;&#xA;Firmware SHA-256:&#xA;{1}&#xA;&#xA;Selected file's SHA-256:&#xA;{2}&#xA;&#xA;Would you like to use this file anyway?</Message>
-		<Message ID="FirmwareFileWrongSize">The selected file does not match the required size ({0} bytes) and cannot be used.</Message>
+		<Message ID="FirmwareFileWrongSize">The selected file does not match the required size and cannot be used.&#xA;&#xA;Required size: {0} bytes&#xA;Selected file: {1} bytes</Message>
+		<Message ID="FirmwareNotInZip">The selected zip file does not contain a file with the required size ({0} bytes).</Message>
 
 		<Message ID="MouseModeEnabled">Mouse enabled - pause to release cursor</Message>
 
@@ -2120,6 +2287,19 @@ E
 			<Value ID="MdMouse">Sega Mouse</Value>
 			<Value ID="MdMenacer">Sega Menacer</Value>
 			<Value ID="MdJustifier">Konami Justifier</Value>
+			<Value ID="AtariJoystick">Joystick (Atari)</Value>
+			<Value ID="AtariPaddles">Paddles (Atari)</Value>
+			<Value ID="AtariDrivingController">Driving Controller (Atari)</Value>
+			<Value ID="AtariKeypad">Keypad (Atari)</Value>
+			<Value ID="AtariSwitches">Console Switches (Atari)</Value>
+			<Value ID="Atari7800Joystick">Joystick - 2 buttons (Atari 7800)</Value>
+			<Value ID="Atari7800LightGun">Light Gun (Atari XG-1)</Value>
+			<Value ID="Atari7800Switches">Console Switches (Atari 7800)</Value>
+			<Value ID="LynxController">Atari Lynx</Value>
+			<Value ID="NdsController">Nintendo DS</Value>
+			<Value ID="SaturnController">Control Pad (Saturn)</Value>
+			<Value ID="SaturnLightGun">Light Gun (Saturn)</Value>
+			<Value ID="SaturnMouse">Mouse (Saturn)</Value>
 			<Value ID="ColecoVisionController">ColecoVision Controller</Value>
 		</Enum>
 		<Enum ID="NesJissenMahjongButtons">
@@ -2194,6 +2374,17 @@ E
 			<Value ID="Sinc">Sinc</Value>
 			<Value ID="None">None</Value>
 		</Enum>
+		<Enum ID="SaturnMouseButtons">
+			<Value ID="Left">Left button</Value>
+			<Value ID="Right">Right button</Value>
+			<Value ID="Middle">Middle button</Value>
+			<Value ID="Start">Start</Value>
+		</Enum>
+		<Enum ID="SaturnLightGunButtons">
+			<Value ID="Trigger">Trigger</Value>
+			<Value ID="Reload">Reload</Value>
+			<Value ID="Start">Start</Value>
+		</Enum>
 		<Enum ID="MdMouseButtons">
 			<Value ID="Left">Left button</Value>
 			<Value ID="Right">Right button</Value>
@@ -2209,6 +2400,51 @@ E
 		<Enum ID="MdJustifierButtons">
 			<Value ID="Trigger">Trigger</Value>
 			<Value ID="Start">Start</Value>
+		</Enum>
+		<Enum ID="AtariPaddlesButtons">
+			<Value ID="PaddleALeft">Paddle A - Left</Value>
+			<Value ID="PaddleARight">Paddle A - Right</Value>
+			<Value ID="PaddleAFire">Paddle A - Fire</Value>
+			<Value ID="PaddleBLeft">Paddle B - Left</Value>
+			<Value ID="PaddleBRight">Paddle B - Right</Value>
+			<Value ID="PaddleBFire">Paddle B - Fire</Value>
+		</Enum>
+		<Enum ID="AtariDrivingControllerButtons">
+			<Value ID="Left">Left</Value>
+			<Value ID="Right">Right</Value>
+			<Value ID="Fire">Fire</Value>
+		</Enum>
+		<Enum ID="AtariKeypadButtons">
+			<Value ID="Num1">Number 1</Value>
+			<Value ID="Num2">Number 2</Value>
+			<Value ID="Num3">Number 3</Value>
+			<Value ID="Num4">Number 4</Value>
+			<Value ID="Num5">Number 5</Value>
+			<Value ID="Num6">Number 6</Value>
+			<Value ID="Num7">Number 7</Value>
+			<Value ID="Num8">Number 8</Value>
+			<Value ID="Num9">Number 9</Value>
+			<Value ID="Star">Star (*)</Value>
+			<Value ID="Num0">Number 0</Value>
+			<Value ID="Pound">Pound (#)</Value>
+		</Enum>
+		<Enum ID="AtariSwitchesButtons">
+			<Value ID="Select">Game Select</Value>
+			<Value ID="Reset">Game Reset (start the game)</Value>
+			<Value ID="BlackAndWhite">Color / Black and white (on/off)</Value>
+			<Value ID="LeftDifficulty">Left difficulty A/B (on/off)</Value>
+			<Value ID="RightDifficulty">Right difficulty A/B (on/off)</Value>
+		</Enum>
+		<Enum ID="Atari7800SwitchesButtons">
+			<Value ID="Select">Select</Value>
+			<Value ID="Reset">Reset (start the game)</Value>
+			<Value ID="Pause">Pause</Value>
+			<Value ID="LeftDifficulty">Left difficulty A/B (on/off)</Value>
+			<Value ID="RightDifficulty">Right difficulty A/B (on/off)</Value>
+		</Enum>
+		<Enum ID="Atari7800LightGunButtons">
+			<Value ID="Trigger">Trigger</Value>
+			<Value ID="FireOffscreen">Point outside of the screen</Value>
 		</Enum>
 		<Enum ID="SnesSuperScopeButtons">
 			<Value ID="Fire">Fire</Value>
@@ -2688,6 +2924,10 @@ E
 			<Value ID="SmsProActionReplay">Pro Action Replay (e.g 00AAAAVV)</Value>
 			<Value ID="MdGameGenie">Mega Drive - Game Genie (e.g ABCD-EFGH)</Value>
 			<Value ID="MdProActionReplay">Mega Drive - Pro Action Replay (AAAAAA:VVVV)</Value>
+			<Value ID="AtariCustom">Atari - Custom (AAAA:VV or AAAA:VV:CC)</Value>
+			<Value ID="LynxCustom">Atari Lynx - Custom (AAAA:VV or AAAA:VV:CC)</Value>
+			<Value ID="NdsActionReplay">Nintendo DS - Action Replay (XXXXXXXX YYYYYYYY)</Value>
+			<Value ID="SaturnActionReplay">Saturn - Action Replay (XXXXXXXX YYYY)</Value>
 		</Enum>
 		<Enum ID="VideoLayer">
 			<Value ID="Bg1">BG layer 1</Value>
@@ -2706,6 +2946,20 @@ E
 		<Enum ID="MdFmCore">
 			<Value ID="Ymfm">ymfm (fast)</Value>
 			<Value ID="Nuked">Nuked-OPN2 (cycle-accurate, default)</Value>
+		</Enum>
+
+		<Enum ID="Atari2600TvFormat">
+			<Value ID="Auto">Auto</Value>
+			<Value ID="Ntsc">NTSC</Value>
+			<Value ID="Pal">PAL</Value>
+			<Value ID="Secam">SECAM</Value>
+			<Value ID="Pal60">PAL60 (PAL colors, 60 Hz)</Value>
+		</Enum>
+
+		<Enum ID="Atari2600BlendMode">
+			<Value ID="Auto">Only for games that need it</Value>
+			<Value ID="Always">Always</Value>
+			<Value ID="Never">Never</Value>
 		</Enum>
 
 		<Enum ID="SmsRevision">
@@ -2732,6 +2986,74 @@ E
 			<Value ID="Default">Auto</Value>
 			<Value ID="Arm">ARM</Value>
 			<Value ID="Thumb">Thumb</Value>
+		</Enum>
+
+		<Enum ID="SaturnRegion">
+			<Value ID="Auto">Auto</Value>
+			<Value ID="Japan">Japan</Value>
+			<Value ID="AsiaNtsc">Asia (NTSC)</Value>
+			<Value ID="NorthAmerica">North America</Value>
+			<Value ID="LatinAmericaNtsc">Latin America (NTSC)</Value>
+			<Value ID="Korea">Korea</Value>
+			<Value ID="AsiaPal">Asia (PAL)</Value>
+			<Value ID="Europe">Europe (PAL)</Value>
+			<Value ID="LatinAmericaPal">Latin America (PAL)</Value>
+		</Enum>
+		<Enum ID="SaturnCartridge">
+			<Value ID="Auto">Auto</Value>
+			<Value ID="None">None</Value>
+			<Value ID="BackupRam">Backup memory (512 KB)</Value>
+			<Value ID="Ram1M">Extended RAM (1 MB)</Value>
+			<Value ID="Ram4M">Extended RAM (4 MB)</Value>
+		</Enum>
+		<Enum ID="SaturnCacheMode">
+			<Value ID="Auto">Auto</Value>
+			<Value ID="Fast">Fast</Value>
+			<Value ID="Accurate">Accurate (slower)</Value>
+		</Enum>
+		<Enum ID="SaturnLanguage">
+			<Value ID="English">English</Value>
+			<Value ID="German">German</Value>
+			<Value ID="French">French</Value>
+			<Value ID="Spanish">Spanish</Value>
+			<Value ID="Italian">Italian</Value>
+			<Value ID="Japanese">Japanese</Value>
+		</Enum>
+		<Enum ID="SaturnDeinterlaceMode">
+			<Value ID="Weave">Weave (default)</Value>
+			<Value ID="Bob">Bob (no lines when objects move)</Value>
+			<Value ID="Blend">Weave and bob (depends on the movement)</Value>
+			<Value ID="Progressive">Draw all the lines each time (slower)</Value>
+		</Enum>
+		<Enum ID="NdsScreenLayout">
+			<Value ID="Vertical">One above the other</Value>
+			<Value ID="Horizontal">Side by side</Value>
+		</Enum>
+		<Enum ID="NdsLanguage">
+			<Value ID="Japanese">Japanese</Value>
+			<Value ID="English">English</Value>
+			<Value ID="French">French</Value>
+			<Value ID="German">German</Value>
+			<Value ID="Italian">Italian</Value>
+			<Value ID="Spanish">Spanish</Value>
+		</Enum>
+		<Enum ID="NdsFavoriteColor">
+			<Value ID="Gray">Gray</Value>
+			<Value ID="Brown">Brown</Value>
+			<Value ID="Red">Red</Value>
+			<Value ID="Pink">Pink</Value>
+			<Value ID="Orange">Orange</Value>
+			<Value ID="Yellow">Yellow</Value>
+			<Value ID="LimeGreen">Lime green</Value>
+			<Value ID="Green">Green</Value>
+			<Value ID="DarkGreen">Dark green</Value>
+			<Value ID="SeaGreen">Sea green</Value>
+			<Value ID="Turquoise">Turquoise</Value>
+			<Value ID="Blue">Blue</Value>
+			<Value ID="DarkBlue">Dark blue</Value>
+			<Value ID="Purple">Purple</Value>
+			<Value ID="Violet">Violet</Value>
+			<Value ID="Magenta">Magenta</Value>
 		</Enum>
 
 		<Enum ID="MemorySizes">
@@ -2931,6 +3253,11 @@ E
 			<Value ID="Ymf288AdpcmRom">YFM288 ADPCM ROM (EPSM)</Value>
 			<Value ID="SmsBootRom">Master System - Boot ROM</Value>
 			<Value ID="GgBootRom">Game Gear - Boot ROM</Value>
+			<Value ID="LynxBootRom">Atari Lynx - Boot ROM</Value>
+			<Value ID="SaturnJapan">Sega Saturn BIOS (Japan)</Value>
+			<Value ID="SaturnUsaEurope">Sega Saturn BIOS (North America, Europe)</Value>
+			<Value ID="SaturnKof95">King of Fighters '95 - cartridge (Saturn)</Value>
+			<Value ID="SaturnUltraman">Ultraman - cartridge (Saturn)</Value>
 		</Enum>
 
 		<Enum ID="CpuType">
@@ -2952,6 +3279,13 @@ E
 			<Value ID="McdM68k">Sega CD sub 68000</Value>
 			<Value ID="M32xMaster">32X master SH-2</Value>
 			<Value ID="M32xSlave">32X slave SH-2</Value>
+			<Value ID="Atari">Atari</Value>
+			<Value ID="Lynx">Atari Lynx</Value>
+			<Value ID="NdsArm9">DS ARM9</Value>
+			<Value ID="NdsArm7">DS ARM7</Value>
+			<Value ID="SaturnMaster">Saturn SH-2 (master)</Value>
+			<Value ID="SaturnSlave">Saturn SH-2 (slave)</Value>
+			<Value ID="SaturnM68k">Saturn 68000 (sound)</Value>
 		</Enum>
 		
 		<Enum ID="MemoryType">
@@ -3073,6 +3407,45 @@ E
 			<Value ID="McdBios">Sega CD BIOS</Value>
 			<Value ID="M32xMasterMemory">32X Master SH-2 Memory</Value>
 			<Value ID="M32xSlaveMemory">32X Slave SH-2 Memory</Value>
+			<Value ID="AtariMemory">CPU Memory</Value>
+			<Value ID="AtariPrgRom">ROM</Value>
+			<Value ID="AtariWorkRam">Work RAM</Value>
+			<Value ID="AtariCartRam">Cart RAM</Value>
+			<Value ID="AtariRiotRam">RIOT RAM</Value>
+
+			<Value ID="LynxMemory">CPU Memory</Value>
+			<Value ID="LynxPrgRom">Cartridge ROM</Value>
+			<Value ID="LynxWorkRam">Work RAM</Value>
+			<Value ID="LynxSaveRam">Save RAM</Value>
+			<Value ID="LynxBootRom">Boot ROM</Value>
+
+			<Value ID="NdsArm9Memory">ARM9 Memory</Value>
+			<Value ID="NdsArm7Memory">ARM7 Memory</Value>
+			<Value ID="NdsPrgRom">Game card ROM</Value>
+			<Value ID="NdsMainRam">Main RAM</Value>
+			<Value ID="NdsSharedWram">Shared Work RAM</Value>
+			<Value ID="NdsArm7Wram">ARM7 Work RAM</Value>
+			<Value ID="NdsItcm">ARM9 ITCM</Value>
+			<Value ID="NdsDtcm">ARM9 DTCM</Value>
+			<Value ID="NdsVideoRam">Video RAM</Value>
+			<Value ID="NdsPaletteRam">Palette RAM</Value>
+			<Value ID="NdsSpriteRam">OAM (Sprites)</Value>
+			<Value ID="NdsSaveRam">Save memory</Value>
+			<Value ID="NdsArm9BootRom">ARM9 BIOS</Value>
+			<Value ID="NdsArm7BootRom">ARM7 BIOS</Value>
+			<Value ID="SaturnMasterMemory">Master SH-2 Memory</Value>
+			<Value ID="SaturnSlaveMemory">Slave SH-2 Memory</Value>
+			<Value ID="SaturnM68kMemory">68000 Memory</Value>
+			<Value ID="SaturnWorkRamHigh">Work RAM (High)</Value>
+			<Value ID="SaturnWorkRamLow">Work RAM (Low)</Value>
+			<Value ID="SaturnVdp1Ram">VDP1 RAM (sprites)</Value>
+			<Value ID="SaturnVdp1FrameBuffer">VDP1 Frame Buffers</Value>
+			<Value ID="SaturnVdp2Ram">VDP2 RAM</Value>
+			<Value ID="SaturnColorRam">Color RAM</Value>
+			<Value ID="SaturnSoundRam">Sound RAM</Value>
+			<Value ID="SaturnBackupRam">Backup RAM</Value>
+			<Value ID="SaturnCartRam">Cartridge RAM</Value>
+			<Value ID="SaturnBootRom">BIOS</Value>
 			<Value ID="M32xSdram">32X SDRAM</Value>
 			<Value ID="M32xFrameBuffer">32X Frame Buffer</Value>
 			<Value ID="M32xPalette">32X Palette</Value>
@@ -3739,6 +4112,9 @@ E
 			<Value ID="OpenMcdM68kDebugger">Sega CD Sub CPU Debugger</Value>
 			<Value ID="OpenM32xMasterDebugger">32X Master SH-2 Debugger</Value>
 			<Value ID="OpenM32xSlaveDebugger">32X Slave SH-2 Debugger</Value>
+			<Value ID="OpenNdsArm7Debugger">ARM7 Debugger</Value>
+			<Value ID="OpenSaturnSlaveDebugger">Slave SH-2 Debugger</Value>
+			<Value ID="OpenSaturnM68kDebugger">68000 Debugger (sound)</Value>
 			<Value ID="OpenSa1Debugger">SA-1 Debugger</Value>
 			<Value ID="OpenSt018Debugger">ST018 Debugger</Value>
 			<Value ID="OpenGsuDebugger">GSU Debugger</Value>
@@ -3815,10 +4191,13 @@ E
 			<Value ID="Snes">SNES</Value>
 			<Value ID="Gameboy">Game Boy</Value>
 			<Value ID="Gba">GBA</Value>
+			<Value ID="Nds">DS</Value>
+			<Value ID="Saturn">Saturn</Value>
 			<Value ID="PcEngine">PC Engine</Value>
 			<Value ID="Sms">SMS</Value>
 			<Value ID="Ws">WonderSwan</Value>
 			<Value ID="Md">Mega Drive</Value>
+			<Value ID="Atari">Atari</Value>
 			<Value ID="OtherConsoles">Other systems</Value>
 
 			<Value ID="Resume">Resume</Value>
@@ -3826,6 +4205,8 @@ E
 			<Value ID="PowerOff">Power Off</Value>
 			<Value ID="SelectDisk">Select Disk</Value>
 			<Value ID="EjectDisk">Eject Disk</Value>
+			<Value ID="ChangeDisc">Change Disc</Value>
+			<Value ID="SelectDiscFile">Select a File...</Value>
 			
 			<Value ID="InsertCoin1">Insert Coin (1)</Value>
 			<Value ID="InsertCoin2">Insert Coin (2)</Value>
@@ -3838,9 +4219,11 @@ E
 
 			<Value ID="LoadStateDialog">Load State Menu</Value>
 			<Value ID="LoadStateFromFile">Load from file...</Value>
+			<Value ID="LoadStateUncompressed">Load As Uncompressed...</Value>
 
 			<Value ID="SaveStateDialog">Save State Menu</Value>
 			<Value ID="SaveStateToFile">Save to file...</Value>
+			<Value ID="SaveStateUncompressed">Save As Uncompressed...</Value>
 
 			<Value ID="RecentFiles">Recent Files</Value>
 

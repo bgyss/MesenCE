@@ -76,20 +76,20 @@ void SaveStateManager::GetSaveStateHeader(ostream& stream)
 	stream.write(romName.c_str(), romName.size());
 }
 
-void SaveStateManager::SaveState(ostream& stream)
+void SaveStateManager::SaveState(ostream& stream, bool compress)
 {
 	GetSaveStateHeader(stream);
-	_emu->Serialize(stream, false);
+	_emu->Serialize(stream, false, compress ? 1 : 0);
 }
 
-bool SaveStateManager::SaveState(string filepath, bool showSuccessMessage)
+bool SaveStateManager::SaveState(string filepath, bool showSuccessMessage, bool compress)
 {
 	ofstream file(filepath, ios::out | ios::binary);
 
 	if(file) {
 		{
 			auto lock = _emu->AcquireLock();
-			SaveState(file);
+			SaveState(file, compress);
 			_emu->ProcessEvent(EventType::StateSaved);
 		}
 		file.close();

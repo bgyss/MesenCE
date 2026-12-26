@@ -37,6 +37,11 @@ void EmuSettings::CopySettings(EmuSettings& src)
 	SetGbaConfig(src._gba);
 	SetWsConfig(src._ws);
 	SetMdConfig(src._md);
+	SetAtari2600Config(src._atari2600);
+	SetAtari7800Config(src._atari7800);
+	SetLynxConfig(src._lynx);
+	SetNdsConfig(src._nds);
+	SetSaturnConfig(src._saturn);
 
 	_shader = src._shader;
 }
@@ -164,6 +169,42 @@ void EmuSettings::Serialize(Serializer& s)
 			SV(_md.Region);
 			SV(_md.Model);
 			SV(_md.RamPowerOnState);
+			break;
+
+		case ConsoleType::Atari:
+			SV(_atari2600.Port1.Type);
+			SV(_atari2600.Port2.Type);
+			SV(_atari2600.AutoDetectControllers);
+			SV(_atari2600.TvFormat);
+			SV(_atari2600.RamPowerOnState);
+
+			SV(_atari7800.Port1.Type);
+			SV(_atari7800.Port2.Type);
+			SV(_atari7800.AutoDetectControllers);
+			SV(_atari7800.Region);
+			SV(_atari7800.RamPowerOnState);
+			break;
+
+		case ConsoleType::Lynx:
+			SV(_lynx.UseBootRom);
+			SV(_lynx.RamPowerOnState);
+			SV(_lynx.AutoRotate);
+			break;
+
+		case ConsoleType::Nds:
+			SV(_nds.Language);
+			SV(_nds.FavoriteColor);
+			SV(_nds.BirthdayMonth);
+			SV(_nds.BirthdayDay);
+			break;
+
+		case ConsoleType::Saturn:
+			SV(_saturn.Port1.Type);
+			SV(_saturn.Port2.Type);
+			SV(_saturn.Region);
+			SV(_saturn.Cartridge);
+			SV(_saturn.CacheMode);
+			SV(_saturn.Language);
 			break;
 
 		default:
@@ -361,6 +402,56 @@ MdConfig& EmuSettings::GetMdConfig()
 	return _md;
 }
 
+void EmuSettings::SetAtari2600Config(Atari2600Config& config)
+{
+	_atari2600 = config;
+}
+
+Atari2600Config& EmuSettings::GetAtari2600Config()
+{
+	return _atari2600;
+}
+
+void EmuSettings::SetAtari7800Config(Atari7800Config& config)
+{
+	_atari7800 = config;
+}
+
+Atari7800Config& EmuSettings::GetAtari7800Config()
+{
+	return _atari7800;
+}
+
+void EmuSettings::SetLynxConfig(LynxConfig& config)
+{
+	_lynx = config;
+}
+
+LynxConfig& EmuSettings::GetLynxConfig()
+{
+	return _lynx;
+}
+
+void EmuSettings::SetNdsConfig(NdsConfig& config)
+{
+	_nds = config;
+}
+
+NdsConfig& EmuSettings::GetNdsConfig()
+{
+	return _nds;
+}
+
+void EmuSettings::SetSaturnConfig(SaturnConfig& config)
+{
+	_saturn = config;
+}
+
+SaturnConfig& EmuSettings::GetSaturnConfig()
+{
+	return _saturn;
+}
+
 void EmuSettings::SetGameConfig(GameConfig& config)
 {
 	_game = config;
@@ -520,10 +611,19 @@ OverscanDimensions EmuSettings::GetOverscan()
 				return _emu->GetRegion() == ConsoleRegion::Ntsc ? _sms.NtscOverscan : _sms.PalOverscan;
 			}
 
+		case ConsoleType::Atari:
+			if(romFormat == RomFormat::Atari7800) {
+				return _emu->GetRegion() == ConsoleRegion::Ntsc ? _atari7800.NtscOverscan : _atari7800.PalOverscan;
+			}
+			return _emu->GetRegion() == ConsoleRegion::Ntsc ? _atari2600.NtscOverscan : _atari2600.PalOverscan;
+
 		case ConsoleType::Gameboy:
 		case ConsoleType::Gba:
 		case ConsoleType::Ws:
+		case ConsoleType::Lynx:
 		case ConsoleType::Md:
+		case ConsoleType::Nds:
+		case ConsoleType::Saturn:
 			break;
 	}
 
@@ -553,22 +653,35 @@ double EmuSettings::GetAspectRatio(ConsoleRegion region, FrameInfo baseFrameSize
 {
 	double screenAspectRatio = (double)baseFrameSize.Width / baseFrameSize.Height;
 
+	//Width of a pixel (relative to its height) on NTSC and PAL TVs
+	double ntscPixelRatio = 8.0 / 7.0;
+	double palPixelRatio = 11.0 / 8.0;
+	if(_emu->GetConsoleType() == ConsoleType::Atari) {
+		//320 pixels per line, output 4/3 as fast as most other consoles' 256
+		ntscPixelRatio = 6.0 / 7.0;
+		palPixelRatio = 1.04;
+	} else if(_emu->GetConsoleType() == ConsoleType::Saturn) {
+		//320 or 352 pixels (or twice as many) in the same part of each line. High resolution pictures also have twice as many lines.
+		ntscPixelRatio = 6.0 / 7.0 * 352 / (baseFrameSize.Width > 352 ? baseFrameSize.Width / 2 : baseFrameSize.Width);
+		palPixelRatio = 28.0 / 27.0 * 352 / (baseFrameSize.Width > 352 ? baseFrameSize.Width / 2 : baseFrameSize.Width);
+	}
+
 	switch(_video.AspectRatio) {
 		case VideoAspectRatio::NoStretching: return screenAspectRatio;
 
 		//For auto, ntsc and pal, these are PAR ratios, so multiply them with the base screen's aspect ratio to get the expected screen aspect ratio
 		case VideoAspectRatio::Auto:
-			if(_emu->GetConsoleType() == ConsoleType::Gameboy || _emu->GetConsoleType() == ConsoleType::Gba || _emu->GetConsoleType() == ConsoleType::Ws) {
-				//GB/GBA/WS shouldn't use NTSC/PAL aspect ratio when in auto mode
+			if(_emu->GetConsoleType() == ConsoleType::Gameboy || _emu->GetConsoleType() == ConsoleType::Gba || _emu->GetConsoleType() == ConsoleType::Ws || _emu->GetConsoleType() == ConsoleType::Nds) {
+				//GB/GBA/WS/DS shouldn't use NTSC/PAL aspect ratio when in auto mode
 				return screenAspectRatio;
 			} else if(_emu->GetRomInfo().Format == RomFormat::GameGear) {
 				//GG has a 6:5 PAR
 				return screenAspectRatio * (6.0 / 5.0);
 			}
-			return screenAspectRatio * ((region == ConsoleRegion::Pal || region == ConsoleRegion::Dendy) ? (11.0 / 8.0) : (8.0 / 7.0));
+			return screenAspectRatio * ((region == ConsoleRegion::Pal || region == ConsoleRegion::Dendy) ? palPixelRatio : ntscPixelRatio);
 
-		case VideoAspectRatio::NTSC: return screenAspectRatio * 8.0 / 7.0;
-		case VideoAspectRatio::PAL: return screenAspectRatio * 11.0 / 8.0;
+		case VideoAspectRatio::NTSC: return screenAspectRatio * ntscPixelRatio;
+		case VideoAspectRatio::PAL: return screenAspectRatio * palPixelRatio;
 
 		case VideoAspectRatio::Standard: return 4.0 / 3.0;
 		case VideoAspectRatio::Widescreen: return 16.0 / 9.0;

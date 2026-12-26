@@ -221,7 +221,7 @@ namespace Mesen.Debugger.Utilities
 			get
 			{
 				if(AbsoluteAddress?.Address >= 0) {
-					return "$" + AbsoluteAddress?.Address.ToString("X4") + ":$" + Value.ToString("X2");
+					return "$" + AbsoluteAddress?.Type.GetAddressText(AbsoluteAddress.Value.Address, "X4") + ":$" + Value.ToString("X2");
 				}
 				return "";
 			}

@@ -1,0 +1,520 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="PGO Optimize|x64">
+      <Configuration>PGO Optimize</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="PGO Profile|x64">
+      <Configuration>PGO Profile</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Interface\M68k.c" />
+    <ClCompile Include="Interface\SaturnCore.cpp" />
+    <ClCompile Include="Interface\SaturnGlue.c" />
+    <ClCompile Include="src\calendar_rtc.c" />
+    <ClCompile Include="src\disc.c" />
+    <ClCompile Include="src\libretro-common\compat\compat_posix_string.c" />
+    <ClCompile Include="src\libretro-common\compat\compat_strcasestr.c" />
+    <ClCompile Include="src\libretro-common\compat\compat_strl.c" />
+    <ClCompile Include="src\libretro-common\compat\fopen_utf8.c" />
+    <ClCompile Include="src\libretro-common\encodings\encoding_crc32.c">
+      <AdditionalOptions>/clang:-mpclmul %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_deflate.c">
+      <AdditionalOptions>/clang:-mcrc32 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_huffman.c" />
+    <ClCompile Include="src\libretro-common\encodings\encoding_rzstd.c" />
+    <ClCompile Include="src\libretro-common\encodings\encoding_utf.c" />
+    <ClCompile Include="src\libretro-common\encodings\encoding_xxh64.c" />
+    <ClCompile Include="src\libretro-common\features\features_cpu.c" />
+    <ClCompile Include="src\libretro-common\file\file_path.c" />
+    <ClCompile Include="src\libretro-common\file\file_path_io.c" />
+    <ClCompile Include="src\libretro-common\file\retro_dirent.c" />
+    <ClCompile Include="src\libretro-common\formats\7z\r7z_lzma.c" />
+    <ClCompile Include="src\libretro-common\formats\chd\rchd.c" />
+    <ClCompile Include="src\libretro-common\formats\flac\rflac.c" />
+    <ClCompile Include="src\libretro-common\formats\mp3\rmp3.c" />
+    <ClCompile Include="src\libretro-common\formats\mpeg1\rmpeg1_ps.c" />
+    <ClCompile Include="src\libretro-common\formats\mpeg1\rmpeg1_video.c" />
+    <ClCompile Include="src\libretro-common\lists\dir_list.c" />
+    <ClCompile Include="src\libretro-common\lists\string_list.c" />
+    <ClCompile Include="src\libretro-common\memmap\memalign.c" />
+    <ClCompile Include="src\libretro-common\queues\retro_spsc.c" />
+    <ClCompile Include="src\libretro-common\rthreads\rthreads.c">
+      <AdditionalOptions>/clang:-mmwaitx /clang:-mwaitpkg %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\streams\file_stream.c" />
+    <ClCompile Include="src\libretro-common\streams\file_stream_transforms.c" />
+    <ClCompile Include="src\libretro-common\string\rstrtod.c" />
+    <ClCompile Include="src\libretro-common\string\stdstring.c" />
+    <ClCompile Include="src\libretro-common\time\rtime.c" />
+    <ClCompile Include="src\libretro-common\vfs\vfs_implementation.c" />
+    <ClCompile Include="src\libretro_settings.c" />
+    <ClCompile Include="src\mednafen\cdrom\audioreader.c" />
+    <ClCompile Include="src\mednafen\cdrom\CDAccess.c" />
+    <ClCompile Include="src\mednafen\cdrom\CDAccess_CCD.c" />
+    <ClCompile Include="src\mednafen\cdrom\CDAccess_CHD.c" />
+    <ClCompile Include="src\mednafen\cdrom\CDAccess_Image.c" />
+    <ClCompile Include="src\mednafen\cdrom\cdromif.c" />
+    <ClCompile Include="src\mednafen\cdrom\CDUtility.c" />
+    <ClCompile Include="src\mednafen\cdrom\edc_crc32.c" />
+    <ClCompile Include="src\mednafen\cdrom\galois.c" />
+    <ClCompile Include="src\mednafen\cdrom\l-ec.c" />
+    <ClCompile Include="src\mednafen\cdrom\lec.c" />
+    <ClCompile Include="src\mednafen\cdrom\recover-raw.c" />
+    <ClCompile Include="src\mednafen\cdstream.c" />
+    <ClCompile Include="src\mednafen\general.c" />
+    <ClCompile Include="src\mednafen\hash\crc.c" />
+    <ClCompile Include="src\mednafen\hash\md5.c" />
+    <ClCompile Include="src\mednafen\hash\sha256.c" />
+    <ClCompile Include="src\mednafen\mempatcher.c" />
+    <ClCompile Include="src\mednafen\settings.c" />
+    <ClCompile Include="src\mednafen\ss\a64emit.c" />
+    <ClCompile Include="src\mednafen\ss\ak93c45.c" />
+    <ClCompile Include="src\mednafen\ss\cart.c" />
+    <ClCompile Include="src\mednafen\ss\cart\ar4mp.c" />
+    <ClCompile Include="src\mednafen\ss\cart\backup.c" />
+    <ClCompile Include="src\mednafen\ss\cart\bootrom.c" />
+    <ClCompile Include="src\mednafen\ss\cart\cs1ram.c" />
+    <ClCompile Include="src\mednafen\ss\cart\extram.c" />
+    <ClCompile Include="src\mednafen\ss\cart\rom.c" />
+    <ClCompile Include="src\mednafen\ss\cart\stv.c" />
+    <ClCompile Include="src\mednafen\ss\cart\stv_5881.c" />
+    <ClCompile Include="src\mednafen\ss\cdb.c" />
+    <ClCompile Include="src\mednafen\ss\db.c" />
+    <ClCompile Include="src\mednafen\ss\jitdump.c" />
+    <ClCompile Include="src\mednafen\ss\mpeg.c" />
+    <ClCompile Include="src\mednafen\ss\scsp_dsp_jit.c" />
+    <ClCompile Include="src\mednafen\ss\scsp_dsp_jit_x86.c" />
+    <ClCompile Include="src\mednafen\ss\scu_dsp_gen.c" />
+    <ClCompile Include="src\mednafen\ss\scu_dsp_jit.c" />
+    <ClCompile Include="src\mednafen\ss\scu_dsp_jit_x86.c" />
+    <ClCompile Include="src\mednafen\ss\scu_dsp_jmp.c" />
+    <ClCompile Include="src\mednafen\ss\scu_dsp_misc.c" />
+    <ClCompile Include="src\mednafen\ss\scu_dsp_mvi.c" />
+    <ClCompile Include="src\mednafen\ss\sh7095_jit_x86.c" />
+    <ClCompile Include="src\mednafen\ss\smpc.c" />
+    <ClCompile Include="src\mednafen\ss\smpc_iodevice.c" />
+    <ClCompile Include="src\mednafen\ss\sound.c" />
+    <ClCompile Include="src\mednafen\ss\ss.c" />
+    <ClCompile Include="src\mednafen\ss\stvio.c" />
+    <ClCompile Include="src\mednafen\ss\vdp1.c" />
+    <ClCompile Include="src\mednafen\ss\vdp1_line.c" />
+    <ClCompile Include="src\mednafen\ss\vdp1_poly.c" />
+    <ClCompile Include="src\mednafen\ss\vdp1_sprite.c" />
+    <ClCompile Include="src\mednafen\ss\vdp2.c" />
+    <ClCompile Include="src\mednafen\ss\vdp2_render.c" />
+    <ClCompile Include="src\mednafen\ss\x86emit.c" />
+    <ClCompile Include="src\mednafen\state.c" />
+    <ClCompile Include="src\mednafen\thread_eventcount.c" />
+    <ClCompile Include="src\mednafen\thread_eventcount_common.c" />
+    <ClCompile Include="src\mednafen\thread_queue.c" />
+    <ClCompile Include="src\mednafen\tremor\bitwise.c" />
+    <ClCompile Include="src\mednafen\tremor\block.c" />
+    <ClCompile Include="src\mednafen\tremor\codebook.c" />
+    <ClCompile Include="src\mednafen\tremor\floor0.c" />
+    <ClCompile Include="src\mednafen\tremor\floor1.c" />
+    <ClCompile Include="src\mednafen\tremor\framing.c" />
+    <ClCompile Include="src\mednafen\tremor\info.c" />
+    <ClCompile Include="src\mednafen\tremor\mapping0.c" />
+    <ClCompile Include="src\mednafen\tremor\mdct.c" />
+    <ClCompile Include="src\mednafen\tremor\registry.c" />
+    <ClCompile Include="src\mednafen\tremor\res012.c" />
+    <ClCompile Include="src\mednafen\tremor\sharedbook.c" />
+    <ClCompile Include="src\mednafen\tremor\synthesis.c" />
+    <ClCompile Include="src\mednafen\tremor\vorbisfile.c" />
+    <ClCompile Include="src\mednafen\tremor\window.c" />
+    <ClCompile Include="src\mednafen\video\Deinterlacer.c" />
+    <ClCompile Include="src\zip_reader.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Interface\SaturnCore.h" />
+    <ClInclude Include="Interface\SaturnDebug.inc" />
+    <ClInclude Include="Interface\SaturnDebugSteps.inc" />
+    <ClInclude Include="Interface\SaturnGlue.h" />
+    <ClInclude Include="Interface\windows\strings.h" />
+    <ClInclude Include="Interface\windows\unistd.h" />
+    <ClInclude Include="src\calendar_rtc.h" />
+    <ClInclude Include="src\disc.h" />
+    <ClInclude Include="src\input.h" />
+    <ClInclude Include="src\libretro-common\encodings\encoding_crc32_tables.h" />
+    <ClInclude Include="src\libretro-common\features\cpu_class.h" />
+    <ClInclude Include="src\libretro-common\formats\mpeg1\rmpeg1_tables.h" />
+    <ClInclude Include="src\libretro-common\include\7z\r7z_lzma.h" />
+    <ClInclude Include="src\libretro-common\include\boolean.h" />
+    <ClInclude Include="src\libretro-common\include\cdrom\cdrom.h" />
+    <ClInclude Include="src\libretro-common\include\compat\fopen_utf8.h" />
+    <ClInclude Include="src\libretro-common\include\compat\intrinsics.h" />
+    <ClInclude Include="src\libretro-common\include\compat\msvc.h" />
+    <ClInclude Include="src\libretro-common\include\compat\posix_string.h" />
+    <ClInclude Include="src\libretro-common\include\compat\strcasestr.h" />
+    <ClInclude Include="src\libretro-common\include\compat\strl.h" />
+    <ClInclude Include="src\libretro-common\include\encodings\crc32.h" />
+    <ClInclude Include="src\libretro-common\include\encodings\deflate.h" />
+    <ClInclude Include="src\libretro-common\include\encodings\huffman.h" />
+    <ClInclude Include="src\libretro-common\include\encodings\rzstd.h" />
+    <ClInclude Include="src\libretro-common\include\encodings\utf.h" />
+    <ClInclude Include="src\libretro-common\include\encodings\xxh64.h" />
+    <ClInclude Include="src\libretro-common\include\features\features_cpu.h" />
+    <ClInclude Include="src\libretro-common\include\file\archive_mount.h" />
+    <ClInclude Include="src\libretro-common\include\file\file_path.h" />
+    <ClInclude Include="src\libretro-common\include\formats\rchd.h" />
+    <ClInclude Include="src\libretro-common\include\formats\rflac.h" />
+    <ClInclude Include="src\libretro-common\include\formats\rmp3.h" />
+    <ClInclude Include="src\libretro-common\include\formats\rmpeg1_ps.h" />
+    <ClInclude Include="src\libretro-common\include\formats\rmpeg1_video.h" />
+    <ClInclude Include="src\libretro-common\include\libretro.h" />
+    <ClInclude Include="src\libretro-common\include\lists\dir_list.h" />
+    <ClInclude Include="src\libretro-common\include\lists\string_list.h" />
+    <ClInclude Include="src\libretro-common\include\memalign.h" />
+    <ClInclude Include="src\libretro-common\include\memmap.h" />
+    <ClInclude Include="src\libretro-common\include\retro_assert.h" />
+    <ClInclude Include="src\libretro-common\include\retro_atomic.h" />
+    <ClInclude Include="src\libretro-common\include\retro_common.h" />
+    <ClInclude Include="src\libretro-common\include\retro_common_api.h" />
+    <ClInclude Include="src\libretro-common\include\retro_dirent.h" />
+    <ClInclude Include="src\libretro-common\include\retro_endianness.h" />
+    <ClInclude Include="src\libretro-common\include\retro_environment.h" />
+    <ClInclude Include="src\libretro-common\include\retro_horizon.h" />
+    <ClInclude Include="src\libretro-common\include\retro_inline.h" />
+    <ClInclude Include="src\libretro-common\include\retro_miscellaneous.h" />
+    <ClInclude Include="src\libretro-common\include\retro_posix_source.h" />
+    <ClInclude Include="src\libretro-common\include\retro_spsc.h" />
+    <ClInclude Include="src\libretro-common\include\retro_timers.h" />
+    <ClInclude Include="src\libretro-common\include\retro_waitable_spsc.h" />
+    <ClInclude Include="src\libretro-common\include\rthreads\retro_eventcount.h" />
+    <ClInclude Include="src\libretro-common\include\rthreads\rthreads.h" />
+    <ClInclude Include="src\libretro-common\include\streams\file_stream.h" />
+    <ClInclude Include="src\libretro-common\include\string\rstrtod.h" />
+    <ClInclude Include="src\libretro-common\include\string\stdstring.h" />
+    <ClInclude Include="src\libretro-common\include\time\rtime.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation_cdrom.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation_file.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation_saf.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_mtp.h" />
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_span.h" />
+    <ClInclude Include="src\libretro-common\queues\retro_waitable_spsc.c" />
+    <ClInclude Include="src\libretro-common\string\rstrtod_pow5.inc" />
+    <ClInclude Include="src\libretro-common\vfs\vfs_implementation_nfs.h" />
+    <ClInclude Include="src\libretro-common\vfs\vfs_implementation_smb.h" />
+    <ClInclude Include="src\libretro_settings.h" />
+    <ClInclude Include="src\link_sci.h" />
+    <ClInclude Include="src\mednafen\cdrom\audioreader.h" />
+    <ClInclude Include="src\mednafen\cdrom\CDAccess.h" />
+    <ClInclude Include="src\mednafen\cdrom\CDAccess_CCD.h" />
+    <ClInclude Include="src\mednafen\cdrom\CDAccess_CHD.h" />
+    <ClInclude Include="src\mednafen\cdrom\CDAccess_Image.h" />
+    <ClInclude Include="src\mednafen\cdrom\cdromif.h" />
+    <ClInclude Include="src\mednafen\cdrom\CDUtility.h" />
+    <ClInclude Include="src\mednafen\cdrom\dvdisaster.h" />
+    <ClInclude Include="src\mednafen\cdrom\galois-inlines.h" />
+    <ClInclude Include="src\mednafen\cdrom\lec.h" />
+    <ClInclude Include="src\mednafen\cdstream.h" />
+    <ClInclude Include="src\mednafen\emuspec.h" />
+    <ClInclude Include="src\mednafen\general.h" />
+    <ClInclude Include="src\mednafen\git.h" />
+    <ClInclude Include="src\mednafen\hash\crc.h" />
+    <ClInclude Include="src\mednafen\hash\md5.h" />
+    <ClInclude Include="src\mednafen\hash\sha256.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k.c" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_ham_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_ham_instances.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr.inc" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split0.c" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split0.inc" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split1.c" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split1.inc" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ABCD_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ADD_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ADDX_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_AND_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ASL_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ASR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BCHG_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BCLR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BSET_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BTST_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_CHK_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_CLR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_CMP_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_DIVS_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_DIVU_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_EOR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_EXT_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_instances.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_JMP_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_JSR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_LEA_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_LSL_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_LSR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_from_SR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_to_CCR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_to_SR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVEA_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVEM_to_MEM_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVEM_to_REGS_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MULS_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MULU_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NBCD_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NEG_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NEGX_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NOT_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_OR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_PEA_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROL_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_RotateBase_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROXL_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROXR_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_SBCD_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_Scc_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ShiftBase_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_SUB_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_Subtract_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_SUBX_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_TAS_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_TST_body.inc.h" />
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_private.h" />
+    <ClInclude Include="src\mednafen\jump.h" />
+    <ClInclude Include="src\mednafen\mapped_readahead.h" />
+    <ClInclude Include="src\mednafen\math_ops.h" />
+    <ClInclude Include="src\mednafen\mdfn_gameinfo.h" />
+    <ClInclude Include="src\mednafen\mednafen-types.h" />
+    <ClInclude Include="src\mednafen\mednafen.h" />
+    <ClInclude Include="src\mednafen\mempatcher.h" />
+    <ClInclude Include="src\mednafen\save_writer.h" />
+    <ClInclude Include="src\mednafen\settings-common.h" />
+    <ClInclude Include="src\mednafen\settings.h" />
+    <ClInclude Include="src\mednafen\ss\a64emit.h" />
+    <ClInclude Include="src\mednafen\ss\ak93c45.h" />
+    <ClInclude Include="src\mednafen\ss\cart.h" />
+    <ClInclude Include="src\mednafen\ss\cart\ar4mp.h" />
+    <ClInclude Include="src\mednafen\ss\cart\backup.h" />
+    <ClInclude Include="src\mednafen\ss\cart\bootrom.h" />
+    <ClInclude Include="src\mednafen\ss\cart\cs1ram.h" />
+    <ClInclude Include="src\mednafen\ss\cart\extram.h" />
+    <ClInclude Include="src\mednafen\ss\cart\rom.h" />
+    <ClInclude Include="src\mednafen\ss\cart\stv.h" />
+    <ClInclude Include="src\mednafen\ss\cart\stv_5881.h" />
+    <ClInclude Include="src\mednafen\ss\cdb.h" />
+    <ClInclude Include="src\mednafen\ss\db.h" />
+    <ClInclude Include="src\mednafen\ss\db_stv.h" />
+    <ClInclude Include="src\mednafen\ss\jitdump.h" />
+    <ClInclude Include="src\mednafen\ss\mpeg.h" />
+    <ClInclude Include="src\mednafen\ss\sci_link.h" />
+    <ClInclude Include="src\mednafen\ss\scsp.h" />
+    <ClInclude Include="src\mednafen\ss\scsp.inc" />
+    <ClInclude Include="src\mednafen\ss\scsp_dsp_jit.h" />
+    <ClInclude Include="src\mednafen\ss\scu.h" />
+    <ClInclude Include="src\mednafen\ss\scu.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_aciv1tab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_actab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_btab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_common.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_dmatab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_gentab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_jit.h" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_jmptab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_misctab.inc" />
+    <ClInclude Include="src\mednafen\ss\scu_dsp_mvitab.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095.h" />
+    <ClInclude Include="src\mednafen\ss\sh7095.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095_idecodetab2.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095_jit.h" />
+    <ClInclude Include="src\mednafen\ss\sh7095_mem_dispatch.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095_mem_dispatch_proto.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095_opdefs.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095_ops.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095_sci.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095s_cnorm.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095s_ctable.inc" />
+    <ClInclude Include="src\mednafen\ss\sh7095s_rsu.inc" />
+    <ClInclude Include="src\mednafen\ss\smpc.h" />
+    <ClInclude Include="src\mednafen\ss\smpc_iodevice.h" />
+    <ClInclude Include="src\mednafen\ss\sound.h" />
+    <ClInclude Include="src\mednafen\ss\ss.h" />
+    <ClInclude Include="src\mednafen\ss\ss_init.h" />
+    <ClInclude Include="src\mednafen\ss\ss_memory.h" />
+    <ClInclude Include="src\mednafen\ss\ss_state.h" />
+    <ClInclude Include="src\mednafen\ss\stvio.h" />
+    <ClInclude Include="src\mednafen\ss\vdp1.h" />
+    <ClInclude Include="src\mednafen\ss\vdp1_common.h" />
+    <ClInclude Include="src\mednafen\ss\vdp2.h" />
+    <ClInclude Include="src\mednafen\ss\vdp2_common.h" />
+    <ClInclude Include="src\mednafen\ss\vdp2_deinterlace.h" />
+    <ClInclude Include="src\mednafen\ss\vdp2_render.h" />
+    <ClInclude Include="src\mednafen\ss\x86emit.h" />
+    <ClInclude Include="src\mednafen\state.h" />
+    <ClInclude Include="src\mednafen\thread_eventcount.h" />
+    <ClInclude Include="src\mednafen\tremor\backends.h" />
+    <ClInclude Include="src\mednafen\tremor\block.h" />
+    <ClInclude Include="src\mednafen\tremor\codebook.h" />
+    <ClInclude Include="src\mednafen\tremor\codec_internal.h" />
+    <ClInclude Include="src\mednafen\tremor\ivorbiscodec.h" />
+    <ClInclude Include="src\mednafen\tremor\ivorbisfile.h" />
+    <ClInclude Include="src\mednafen\tremor\lsp_lookup.h" />
+    <ClInclude Include="src\mednafen\tremor\mdct.h" />
+    <ClInclude Include="src\mednafen\tremor\mdct_lookup.h" />
+    <ClInclude Include="src\mednafen\tremor\misc.h" />
+    <ClInclude Include="src\mednafen\tremor\ogg.h" />
+    <ClInclude Include="src\mednafen\tremor\os.h" />
+    <ClInclude Include="src\mednafen\tremor\registry.h" />
+    <ClInclude Include="src\mednafen\tremor\window.h" />
+    <ClInclude Include="src\mednafen\tremor\window_lookup.h" />
+    <ClInclude Include="src\mednafen\video\Deinterlacer.h" />
+    <ClInclude Include="src\mednafen\video\surface.h" />
+    <ClInclude Include="src\zip_reader.h" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7D1B6C0A-4E5F-4C39-A7F2-5B0E9C3D8A61}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>BeetleSaturn</RootNamespace>
+    <!-- Compiles several files at the same time -->
+    <UseMultiToolTask>true</UseMultiToolTask>
+    <EnforceProcessCountAcrossBuilds>true</EnforceProcessCountAcrossBuilds>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- Beetle Saturn needs Clang, like melonDS: its fastest parts use features that Microsoft's compiler doesn't have. The component is called "C++ Clang tools for Windows" in Visual Studio's installer. -->
+  <!-- Use the same version of Microsoft's C++ library as the other projects (v143): the newest one can need functions that they aren't linked with -->
+  <Import Project="$([MSBuild]::GetVsInstallRoot())\VC\Auxiliary\Build\Microsoft.VCToolsVersion.v143.default.props" Condition="Exists('$([MSBuild]::GetVsInstallRoot())\VC\Auxiliary\Build\Microsoft.VCToolsVersion.v143.default.props')" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Optimize|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Profile|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Optimize|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\PGO Profile\</OutDir>
+    <IntDir>obj\$(Platform)\PGO Profile\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='PGO Profile|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)\bin\win-$(PlatformTarget)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;WANT_THREADING;HAVE_THREADS;NEED_DEINTERLACER;WANT_32BPP;NEED_CD;HAVE_CHD;HAVE_RCHD_DEFLATE;HAVE_RCHD_LZMA;HAVE_RCHD_FLAC;HAVE_RCHD_ZSTD;NEED_TREMOR;STDC_HEADERS;__STDC_LIMIT_MACROS;__STDC_CONSTANT_MACROS;__LIBRETRO__;WANT_JIT;strcasecmp=_stricmp;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\mednafen;src\mednafen\hw_cpu;src\libretro-common\include;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fno-strict-aliasing /clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='PGO Optimize|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;WANT_THREADING;HAVE_THREADS;NEED_DEINTERLACER;WANT_32BPP;NEED_CD;HAVE_CHD;HAVE_RCHD_DEFLATE;HAVE_RCHD_LZMA;HAVE_RCHD_FLAC;HAVE_RCHD_ZSTD;NEED_TREMOR;STDC_HEADERS;__STDC_LIMIT_MACROS;__STDC_CONSTANT_MACROS;__LIBRETRO__;WANT_JIT;strcasecmp=_stricmp;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\mednafen;src\mednafen\hw_cpu;src\libretro-common\include;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fno-strict-aliasing /clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='PGO Profile|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;WANT_THREADING;HAVE_THREADS;NEED_DEINTERLACER;WANT_32BPP;NEED_CD;HAVE_CHD;HAVE_RCHD_DEFLATE;HAVE_RCHD_LZMA;HAVE_RCHD_FLAC;HAVE_RCHD_ZSTD;NEED_TREMOR;STDC_HEADERS;__STDC_LIMIT_MACROS;__STDC_CONSTANT_MACROS;__LIBRETRO__;WANT_JIT;strcasecmp=_stricmp;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\mednafen;src\mednafen\hw_cpu;src\libretro-common\include;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fno-strict-aliasing /clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;NOMINMAX;WANT_THREADING;HAVE_THREADS;NEED_DEINTERLACER;WANT_32BPP;NEED_CD;HAVE_CHD;HAVE_RCHD_DEFLATE;HAVE_RCHD_LZMA;HAVE_RCHD_FLAC;HAVE_RCHD_ZSTD;NEED_TREMOR;STDC_HEADERS;__STDC_LIMIT_MACROS;__STDC_CONSTANT_MACROS;__LIBRETRO__;WANT_JIT;strcasecmp=_stricmp;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>src;src\mednafen;src\mednafen\hw_cpu;src\libretro-common\include;Interface;Interface\windows;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/clang:-fno-strict-aliasing /clang:-fwrapv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

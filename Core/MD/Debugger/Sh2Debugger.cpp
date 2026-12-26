@@ -13,6 +13,7 @@
 #include "Debugger/BreakpointManager.h"
 #include "Debugger/Debugger.h"
 #include "Debugger/MemoryAccessCounter.h"
+#include "Debugger/CdlManager.h"
 #include "Debugger/CodeDataLogger.h"
 #include "Debugger/StepBackManager.h"
 #include "Utilities/HexUtilities.h"
@@ -35,8 +36,12 @@ Sh2Debugger::Sh2Debugger(Debugger* debugger, CpuType cpuType) : IDebugger(debugg
 	_unit = _console->GetM32x();
 	_cpu = &_unit->GetSh2(cpuType == CpuType::M32xMaster ? 0 : 1);
 
-	//The SH-2s run from SDRAM: code/data logging covers it (not saved to a file)
-	_codeDataLogger.reset(new CodeDataLogger(debugger, MemoryType::M32xSdram, M32xUnit::SdramSize, cpuType, 0));
+	//The SH-2s run from SDRAM: code/data logging covers it (not saved to a file). Both share the log, which is the one that the windows show.
+	_cdl = _debugger->GetCdlManager()->GetCodeDataLogger(MemoryType::M32xSdram);
+	if(!_cdl) {
+		_codeDataLogger.reset(new CodeDataLogger(debugger, MemoryType::M32xSdram, M32xUnit::SdramSize, cpuType, 0));
+		_cdl = _codeDataLogger.get();
+	}
 	_traceLogger.reset(new Sh2TraceLogger(debugger, this, _vdp, cpuType));
 	_stepBackManager.reset(new StepBackManager(_emu, this));
 	_eventManager.reset(new MdEventManager(debugger, _vdp, cpuType));
@@ -88,7 +93,7 @@ void Sh2Debugger::ProcessInstruction()
 
 	if(addressInfo.Address >= 0) {
 		if(addressInfo.Type == MemoryType::M32xSdram) {
-			_codeDataLogger->SetCode(addressInfo.Address, Sh2DisUtils::GetOpFlags(_prevOpCode, pc, _prevProgramCounter));
+			_cdl->SetCode(addressInfo.Address, Sh2DisUtils::GetOpFlags(_prevOpCode, pc, _prevProgramCounter));
 		}
 		_disassembler->BuildCache(addressInfo, 0, _cpuType);
 	}
@@ -142,7 +147,7 @@ void Sh2Debugger::ProcessRead(uint32_t addr, T value, MemoryOperationType type)
 	InstructionProgress.LastMemOperation = operation;
 
 	if(addressInfo.Address >= 0 && addressInfo.Type == MemoryType::M32xSdram) {
-		_codeDataLogger->SetData(addressInfo.Address);
+		_cdl->SetData(addressInfo.Address);
 	}
 	if(_traceLogger->IsEnabled()) {
 		_traceLogger->LogNonExec(operation, addressInfo);
@@ -178,7 +183,7 @@ void Sh2Debugger::ProcessInterrupt(uint32_t originalPc, uint32_t currentPc, bool
 	AddressInfo ret = GetAbsoluteAddress(originalPc);
 	AddressInfo dest = GetAbsoluteAddress(currentPc);
 	if(dest.Type == MemoryType::M32xSdram && dest.Address >= 0) {
-		_codeDataLogger->SetCode(dest.Address, CdlFlags::SubEntryPoint);
+		_cdl->SetCode(dest.Address, CdlFlags::SubEntryPoint);
 	}
 	//SR and PC were pushed
 	uint32_t originalSp = GetStackPointer() + 8;

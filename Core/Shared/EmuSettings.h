@@ -33,6 +33,11 @@ private:
 	GbaConfig _gba;
 	WsConfig _ws;
 	MdConfig _md;
+	Atari2600Config _atari2600;
+	Atari7800Config _atari7800;
+	LynxConfig _lynx;
+	NdsConfig _nds;
+	SaturnConfig _saturn;
 
 	atomic<uint32_t> _flags;
 	atomic<uint64_t> _debuggerFlags;
@@ -105,6 +110,21 @@ public:
 
 	void SetMdConfig(MdConfig& config);
 	MdConfig& GetMdConfig();
+
+	void SetAtari2600Config(Atari2600Config& config);
+	Atari2600Config& GetAtari2600Config();
+
+	void SetAtari7800Config(Atari7800Config& config);
+	Atari7800Config& GetAtari7800Config();
+
+	void SetLynxConfig(LynxConfig& config);
+	LynxConfig& GetLynxConfig();
+
+	void SetNdsConfig(NdsConfig& config);
+	NdsConfig& GetNdsConfig();
+
+	void SetSaturnConfig(SaturnConfig& config);
+	SaturnConfig& GetSaturnConfig();
 
 	void SetGameConfig(GameConfig& config);
 	GameConfig& GetGameConfig();

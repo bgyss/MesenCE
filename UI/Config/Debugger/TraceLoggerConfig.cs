@@ -39,6 +39,13 @@ namespace Mesen.Config
 		[ObservableProperty] public partial TraceLoggerCpuConfig McdM68kConfig { get; set; } = new();
 		[ObservableProperty] public partial TraceLoggerCpuConfig M32xMasterConfig { get; set; } = new();
 		[ObservableProperty] public partial TraceLoggerCpuConfig M32xSlaveConfig { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig AtariConfig { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig LynxConfig { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig NdsArm9Config { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig NdsArm7Config { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig SaturnMasterConfig { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig SaturnSlaveConfig { get; set; } = new();
+		[ObservableProperty] public partial TraceLoggerCpuConfig SaturnM68kConfig { get; set; } = new();
 
 		public TraceLoggerConfig()
 		{
@@ -65,6 +72,13 @@ namespace Mesen.Config
 				CpuType.McdM68k => McdM68kConfig,
 				CpuType.M32xMaster => M32xMasterConfig,
 				CpuType.M32xSlave => M32xSlaveConfig,
+				CpuType.Atari => AtariConfig,
+				CpuType.Lynx => LynxConfig,
+				CpuType.NdsArm9 => NdsArm9Config,
+				CpuType.NdsArm7 => NdsArm7Config,
+				CpuType.SaturnMaster => SaturnMasterConfig,
+				CpuType.SaturnSlave => SaturnSlaveConfig,
+				CpuType.SaturnM68k => SaturnM68kConfig,
 				_ => throw new NotImplementedException("Unsupport cpu type")
 			};
 		}

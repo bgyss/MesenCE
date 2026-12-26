@@ -18,6 +18,11 @@ namespace Mesen.Debugger.ViewModels
 	{
 		[ObservableProperty] public partial Breakpoint Breakpoint { get; set; }
 
+		//Addresses shown to the user (see MemoryTypeExtensions.GetBaseAddress), the breakpoint contains the positions in the memory
+		[ObservableProperty] public partial UInt32 StartAddress { get; set; }
+		[ObservableProperty] public partial UInt32 EndAddress { get; set; }
+		[ObservableProperty] public partial int AddressDigits { get; private set; }
+
 		public Control? HelpTooltip { get; } = null;
 		public string WindowTitle { get; } = "";
 		[ObservableProperty] public partial bool IsConditionValid { get; private set; }
@@ -53,12 +58,19 @@ namespace Mesen.Debugger.ViewModels
 				Breakpoint.MemoryType = (MemoryType)AvailableMemoryTypes[0];
 			}
 
-			UInt32 prevStart = Breakpoint.StartAddress;
-			AddDisposable(Breakpoint.ObserveProp(nameof(Breakpoint.StartAddress), () => {
-				if(prevStart == Breakpoint.EndAddress) {
-					Breakpoint.EndAddress = Breakpoint.StartAddress;
+			UInt32 baseAddress = (UInt32)Breakpoint.MemoryType.GetBaseAddress();
+			StartAddress = baseAddress + Breakpoint.StartAddress;
+			EndAddress = baseAddress + Breakpoint.EndAddress;
+
+			UInt32 prevStart = StartAddress;
+			AddDisposable(this.ObserveProp(nameof(StartAddress), () => {
+				if(prevStart == EndAddress) {
+					EndAddress = StartAddress;
 				}
-				prevStart = Breakpoint.StartAddress;
+				prevStart = StartAddress;
+			}));
+			AddDisposable(this.ObserveProp([nameof(StartAddress), nameof(EndAddress)], () => {
+				UpdatePositions();
 			}));
 
 			AddDisposable(Breakpoint.ObserveProp(nameof(Breakpoint.MemoryType), () => {
@@ -68,8 +80,15 @@ namespace Mesen.Debugger.ViewModels
 				if(maxAddress <= 0) {
 					MaxAddress = "(unavailable)";
 				} else {
-					MaxAddress = "(Max: $" + maxAddress.ToString("X4") + ")";
+					MaxAddress = "(Max: $" + Breakpoint.MemoryType.GetAddressText(maxAddress, "X4") + ")";
 				}
+
+				UInt32 start = Breakpoint.MemoryType.ConvertAddress(StartAddress, Breakpoint.StartAddress);
+				UInt32 end = Breakpoint.MemoryType.ConvertAddress(EndAddress, Breakpoint.EndAddress);
+				AddressDigits = Breakpoint.MemoryType.GetAddressDigits();
+				StartAddress = start;
+				EndAddress = end;
+				UpdatePositions();
 			}));
 
 			AddDisposable(Breakpoint.ObserveProp(nameof(Breakpoint.Condition), () => {
@@ -95,6 +114,12 @@ namespace Mesen.Debugger.ViewModels
 			], () => {
 				UpdateButtonState();
 			}));
+		}
+
+		private void UpdatePositions()
+		{
+			Breakpoint.StartAddress = Breakpoint.MemoryType.GetPosition(StartAddress);
+			Breakpoint.EndAddress = Breakpoint.MemoryType.GetPosition(EndAddress);
 		}
 
 		private void UpdateButtonState()

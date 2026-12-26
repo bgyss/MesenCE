@@ -30,6 +30,7 @@ namespace Mesen.Debugger.Windows
 			}
 
 			_model.Config.LoadWindowSettings(this);
+			_model.InitContextMenu(this.GetControl<DataBox>("AddressList"));
 		}
 
 		protected override void OnClosing(WindowClosingEventArgs e)
@@ -49,12 +50,12 @@ namespace Mesen.Debugger.Windows
 
 				case ConsoleNotificationType.PpuFrameDone:
 					if(!ToolRefreshHelper.LimitFps(this, 30)) {
-						_model.RefreshData(false);
+						_model.RefreshData();
 					}
 					break;
 
 				case ConsoleNotificationType.CodeBreak:
-					_model.RefreshData(true);
+					_model.RefreshData();
 					break;
 			}
 		}

@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Mesen.Debugger.Labels;
 using Mesen.Interop;
 using Mesen.Localization;
+using Mesen.Utilities;
 using Mesen.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -14,6 +15,10 @@ namespace Mesen.Debugger.ViewModels
 	public partial class LabelEditViewModel : DisposableViewModel
 	{
 		[ObservableProperty] public partial ReactiveCodeLabel Label { get; set; }
+
+		//Address shown to the user (see MemoryTypeExtensions.GetBaseAddress), the label contains the position in the memory
+		[ObservableProperty] public partial UInt32 Address { get; set; }
+		[ObservableProperty] public partial int AddressDigits { get; private set; }
 
 		[ObservableProperty] public partial bool OkEnabled { get; private set; } = false;
 		[ObservableProperty] public partial string MaxAddress { get; private set; } = "";
@@ -46,6 +51,16 @@ namespace Mesen.Debugger.ViewModels
 				Label.MemoryType = (MemoryType)AvailableMemoryTypes[0];
 			}
 
+			Address = (UInt32)Label.MemoryType.GetBaseAddress() + Label.Address;
+			AddDisposable(this.ObserveProp(nameof(Address), () => {
+				Label.Address = Label.MemoryType.GetPosition(Address);
+			}));
+			AddDisposable(Label.ObserveProp(nameof(Label.MemoryType), () => {
+				AddressDigits = Label.MemoryType.GetAddressDigits();
+				Address = Label.MemoryType.ConvertAddress(Address, Label.Address);
+				Label.Address = Label.MemoryType.GetPosition(Address);
+			}));
+
 			Label.PropertyChanged += (s, e) => {
 				ValidateLabel(originalLabel);
 			};
@@ -58,7 +73,7 @@ namespace Mesen.Debugger.ViewModels
 			if(maxAddress <= 0) {
 				MaxAddress = "(unavailable)";
 			} else {
-				MaxAddress = "(Max: $" + maxAddress.ToString("X4") + ")";
+				MaxAddress = "(Max: $" + Label.MemoryType.GetAddressText(maxAddress, "X4") + ")";
 			}
 
 			CodeLabel? sameLabel = LabelManager.GetLabel(Label.Label);

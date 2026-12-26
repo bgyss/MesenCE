@@ -30,6 +30,11 @@ namespace Mesen.Interop
 		[DllImport(DllPath)] public static extern void SetCvConfig(InteropCvConfig config);
 		[DllImport(DllPath)] public static extern void SetWsConfig(InteropWsConfig config);
 		[DllImport(DllPath)] public static extern void SetMdConfig(InteropMdConfig config);
+		[DllImport(DllPath)] public static extern void SetAtari2600Config(InteropAtari2600Config config);
+		[DllImport(DllPath)] public static extern void SetAtari7800Config(InteropAtari7800Config config);
+		[DllImport(DllPath)] public static extern void SetLynxConfig(InteropLynxConfig config);
+		[DllImport(DllPath)] public static extern void SetNdsConfig(InteropNdsConfig config);
+		[DllImport(DllPath)] public static extern void SetSaturnConfig(InteropSaturnConfig config);
 
 		[DllImport(DllPath)] public static extern void SetGameConfig(InteropGameConfig config);
 
@@ -113,6 +118,15 @@ namespace Mesen.Interop
 		McdM68kDebuggerEnabled = (1 << 15),
 		M32xMasterDebuggerEnabled = (1 << 16),
 		M32xSlaveDebuggerEnabled = (1 << 17),
+		AtariDebuggerEnabled = (1 << 18),
+		LynxDebuggerEnabled = (1 << 19),
+		NdsArm9DebuggerEnabled = (1 << 20),
+		NdsArm7DebuggerEnabled = (1 << 21),
+		ProcessorToolsEnabled = (1 << 22),
+		SaturnMasterDebuggerEnabled = (1 << 23),
+		SaturnSlaveDebuggerEnabled = (1 << 24),
+		SaturnM68kDebuggerEnabled = (1 << 25),
+		SaturnProcessorToolsEnabled = (1 << 26),
 	}
 
 	public struct InteropShortcutKeyInfo

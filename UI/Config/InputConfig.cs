@@ -424,6 +424,29 @@ namespace Mesen.Config
 		MdMouse,
 		MdMenacer,
 		MdJustifier,
+
+		//Atari
+		AtariJoystick,
+		AtariPaddles,
+		AtariDrivingController,
+		AtariKeypad,
+		AtariSwitches,
+
+		//Atari 7800
+		Atari7800Joystick,
+		Atari7800LightGun,
+		Atari7800Switches,
+
+		//Atari Lynx
+		LynxController,
+
+		//Nintendo DS
+		NdsController,
+
+		//Saturn
+		SaturnController,
+		SaturnLightGun,
+		SaturnMouse,
 	}
 
 	public static class ControllerTypeExtensions
@@ -453,6 +476,15 @@ namespace Mesen.Config
 				case ControllerType.FcnsController:
 				case ControllerType.MdController3Buttons:
 				case ControllerType.MdController6Buttons:
+				case ControllerType.AtariJoystick:
+				case ControllerType.AtariPaddles:
+				case ControllerType.AtariDrivingController:
+				case ControllerType.AtariSwitches:
+				case ControllerType.Atari7800Joystick:
+				case ControllerType.Atari7800Switches:
+				case ControllerType.LynxController:
+				case ControllerType.NdsController:
+				case ControllerType.SaturnController:
 					return true;
 			}
 
@@ -483,6 +515,11 @@ namespace Mesen.Config
 				case ControllerType.Pcv2Controller:
 				case ControllerType.MdController3Buttons:
 				case ControllerType.MdController6Buttons:
+				case ControllerType.AtariJoystick:
+				case ControllerType.Atari7800Joystick:
+				case ControllerType.LynxController:
+				case ControllerType.NdsController:
+				case ControllerType.SaturnController:
 					return true;
 			}
 
@@ -538,6 +575,19 @@ namespace Mesen.Config
 				case ControllerType.MdMouse:
 				case ControllerType.MdMenacer:
 				case ControllerType.MdJustifier:
+				case ControllerType.AtariJoystick:
+				case ControllerType.AtariPaddles:
+				case ControllerType.AtariDrivingController:
+				case ControllerType.AtariKeypad:
+				case ControllerType.AtariSwitches:
+				case ControllerType.Atari7800Joystick:
+				case ControllerType.Atari7800LightGun:
+				case ControllerType.Atari7800Switches:
+				case ControllerType.LynxController:
+				case ControllerType.NdsController:
+				case ControllerType.SaturnController:
+				case ControllerType.SaturnLightGun:
+				case ControllerType.SaturnMouse:
 					return true;
 			}
 

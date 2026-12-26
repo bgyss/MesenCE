@@ -158,6 +158,57 @@ namespace Mesen.Interop
 				case MemoryType.M32xSlaveMemory:
 					return CpuType.M32xSlave;
 
+				case MemoryType.AtariMemory:
+				case MemoryType.AtariPrgRom:
+				case MemoryType.AtariWorkRam:
+				case MemoryType.AtariCartRam:
+				case MemoryType.AtariRiotRam:
+					return CpuType.Atari;
+
+				case MemoryType.LynxMemory:
+				case MemoryType.LynxPrgRom:
+				case MemoryType.LynxWorkRam:
+				case MemoryType.LynxSaveRam:
+				case MemoryType.LynxBootRom:
+					return CpuType.Lynx;
+
+				case MemoryType.NdsArm9Memory:
+				case MemoryType.NdsPrgRom:
+				case MemoryType.NdsMainRam:
+				case MemoryType.NdsSharedWram:
+				case MemoryType.NdsItcm:
+				case MemoryType.NdsDtcm:
+				case MemoryType.NdsVideoRam:
+				case MemoryType.NdsPaletteRam:
+				case MemoryType.NdsSpriteRam:
+				case MemoryType.NdsSaveRam:
+				case MemoryType.NdsArm9BootRom:
+					return CpuType.NdsArm9;
+
+				case MemoryType.NdsArm7Memory:
+				case MemoryType.NdsArm7Wram:
+				case MemoryType.NdsArm7BootRom:
+					return CpuType.NdsArm7;
+
+				case MemoryType.SaturnMasterMemory:
+				case MemoryType.SaturnWorkRamHigh:
+				case MemoryType.SaturnWorkRamLow:
+				case MemoryType.SaturnVdp1Ram:
+				case MemoryType.SaturnVdp1FrameBuffer:
+				case MemoryType.SaturnVdp2Ram:
+				case MemoryType.SaturnColorRam:
+				case MemoryType.SaturnBackupRam:
+				case MemoryType.SaturnCartRam:
+				case MemoryType.SaturnBootRom:
+					return CpuType.SaturnMaster;
+
+				case MemoryType.SaturnSlaveMemory:
+					return CpuType.SaturnSlave;
+
+				case MemoryType.SaturnM68kMemory:
+				case MemoryType.SaturnSoundRam:
+					return CpuType.SaturnM68k;
+
 				default:
 					throw new NotImplementedException("Unsupported cpu type");
 			}
@@ -199,6 +250,17 @@ namespace Mesen.Interop
 					return true;
 
 				case MemoryType.GbaVideoRam:
+					return true;
+
+				case MemoryType.NdsVideoRam:
+				case MemoryType.NdsPaletteRam:
+				case MemoryType.NdsSpriteRam:
+					return true;
+
+				case MemoryType.SaturnVdp1Ram:
+				case MemoryType.SaturnVdp1FrameBuffer:
+				case MemoryType.SaturnVdp2Ram:
+				case MemoryType.SaturnColorRam:
 					return true;
 
 				default:
@@ -280,6 +342,13 @@ namespace Mesen.Interop
 				case MemoryType.McdMemory:
 				case MemoryType.M32xMasterMemory:
 				case MemoryType.M32xSlaveMemory:
+				case MemoryType.AtariMemory:
+				case MemoryType.LynxMemory:
+				case MemoryType.NdsArm9Memory:
+				case MemoryType.NdsArm7Memory:
+				case MemoryType.SaturnMasterMemory:
+				case MemoryType.SaturnSlaveMemory:
+				case MemoryType.SaturnM68kMemory:
 					return true;
 			}
 			return false;
@@ -310,6 +379,13 @@ namespace Mesen.Interop
 				case MemoryType.MdTmssRom:
 				case MemoryType.McdBios:
 				case MemoryType.M32xBootRom:
+				case MemoryType.AtariPrgRom:
+				case MemoryType.LynxPrgRom:
+				case MemoryType.LynxBootRom:
+				case MemoryType.NdsPrgRom:
+				case MemoryType.NdsArm9BootRom:
+				case MemoryType.NdsArm7BootRom:
+				case MemoryType.SaturnBootRom:
 					return true;
 			}
 			return false;
@@ -400,6 +476,50 @@ namespace Mesen.Interop
 				case MemoryType.M32xSlaveMemory:
 				case MemoryType.M32xSdram:
 					return true;
+
+				//Atari
+				case MemoryType.AtariMemory:
+				case MemoryType.AtariPrgRom:
+				case MemoryType.AtariWorkRam:
+				case MemoryType.AtariCartRam:
+				case MemoryType.AtariRiotRam:
+					return true;
+
+				//Lynx
+				case MemoryType.LynxMemory:
+				case MemoryType.LynxWorkRam:
+				case MemoryType.LynxBootRom:
+					return true;
+
+				//Nintendo DS
+				case MemoryType.NdsArm9Memory:
+				case MemoryType.NdsArm7Memory:
+				case MemoryType.NdsMainRam:
+				case MemoryType.NdsSharedWram:
+				case MemoryType.NdsArm7Wram:
+				case MemoryType.NdsItcm:
+				case MemoryType.NdsDtcm:
+				case MemoryType.NdsVideoRam:
+				case MemoryType.NdsPaletteRam:
+				case MemoryType.NdsSpriteRam:
+				case MemoryType.NdsArm9BootRom:
+				case MemoryType.NdsArm7BootRom:
+					return true;
+
+				//Saturn
+				case MemoryType.SaturnMasterMemory:
+				case MemoryType.SaturnSlaveMemory:
+				case MemoryType.SaturnM68kMemory:
+				case MemoryType.SaturnWorkRamHigh:
+				case MemoryType.SaturnWorkRamLow:
+				case MemoryType.SaturnVdp1Ram:
+				case MemoryType.SaturnVdp2Ram:
+				case MemoryType.SaturnColorRam:
+				case MemoryType.SaturnSoundRam:
+				case MemoryType.SaturnBackupRam:
+				case MemoryType.SaturnCartRam:
+				case MemoryType.SaturnBootRom:
+					return true;
 			}
 
 			return false;
@@ -426,6 +546,13 @@ namespace Mesen.Interop
 				case MemoryType.McdMemory:
 				case MemoryType.M32xMasterMemory:
 				case MemoryType.M32xSlaveMemory:
+				case MemoryType.AtariMemory:
+				case MemoryType.LynxMemory:
+				case MemoryType.NdsArm9Memory:
+				case MemoryType.NdsArm7Memory:
+				case MemoryType.SaturnMasterMemory:
+				case MemoryType.SaturnSlaveMemory:
+				case MemoryType.SaturnM68kMemory:
 					return true;
 			}
 
@@ -461,6 +588,9 @@ namespace Mesen.Interop
 				case MemoryType.WsPrgRom:
 				case MemoryType.MdMemory:
 				case MemoryType.MdPrgRom:
+				case MemoryType.AtariMemory:
+				case MemoryType.AtariPrgRom:
+				case MemoryType.LynxPrgRom:
 					return true;
 
 				case MemoryType.NesPpuMemory:
@@ -471,11 +601,91 @@ namespace Mesen.Interop
 			return false;
 		}
 
+		/// <summary>Order of the bytes of the 16 and 32-bit values (same as DebugUtilities::IsBigEndian in the core)</summary>
+		public static bool IsBigEndian(this MemoryType memType)
+		{
+			switch(memType) {
+				case MemoryType.MdPaletteRam:
+				case MemoryType.MdVScrollRam:
+				case MemoryType.M32xPalette:
+					//Arrays of 16-bit values in the emulator's own order
+					return false;
+			}
+
+			return memType.ToCpuType() is (
+				CpuType.MdM68k or CpuType.McdM68k or CpuType.M32xMaster or CpuType.M32xSlave or
+				CpuType.SaturnMaster or CpuType.SaturnSlave or CpuType.SaturnM68k
+			);
+		}
+
+		/// <summary>The Saturn's memories are shown with their addresses in the console's memory map, like the other Saturn emulators do</summary>
+		public static bool HasMemoryMapAddresses(this MemoryType memType)
+		{
+			return memType.ToCpuType().GetConsoleType() == ConsoleType.Saturn;
+		}
+
+		/// <summary>
+		/// Returns the address of the first byte (see HasMemoryMapAddresses), or 0 when the addresses are the positions in the memory:
+		/// the other consoles, and the memories whose bytes don't follow each other in the memory map
+		/// </summary>
+		public static int GetBaseAddress(this MemoryType memType)
+		{
+			return memType switch {
+				MemoryType.SaturnWorkRamHigh => 0x06000000,
+				MemoryType.SaturnWorkRamLow => 0x00200000,
+				MemoryType.SaturnVdp1Ram => 0x05C00000,
+				MemoryType.SaturnVdp2Ram => 0x05E00000,
+				MemoryType.SaturnSoundRam => 0x05A00000,
+
+				//Not for the cartridges that contain saved games: they only use one byte of each pair of addresses
+				MemoryType.SaturnCartRam => DebugApi.GetMemorySize(memType) > 0x100000 ? 0x02400000 : 0,
+				_ => 0
+			};
+		}
+
+		/// <summary>Returns the address shown to the user for this position in the memory (see GetBaseAddress)</summary>
+		public static string GetAddressText(this MemoryType memType, int position, string format = "X2")
+		{
+			int baseAddress = memType.GetBaseAddress();
+			bool isFullAddress = baseAddress > 0 || memType is MemoryType.SaturnMasterMemory or MemoryType.SaturnSlaveMemory;
+			return (baseAddress + position).ToString(isFullAddress ? "X8" : format);
+		}
+
+		/// <summary>Returns the position in the memory of an address typed by the user, which can also be the position (see GetBaseAddress)</summary>
+		public static UInt32 GetPosition(this MemoryType memType, UInt32 address)
+		{
+			UInt32 baseAddress = (UInt32)memType.GetBaseAddress();
+			return address >= baseAddress ? address - baseAddress : address;
+		}
+
+		/// <summary>
+		/// Returns the address to show after the user selects this type of memory: the same address if the memory contains it,
+		/// or the same position as in the previous memory
+		/// </summary>
+		public static UInt32 ConvertAddress(this MemoryType memType, UInt32 address, UInt32 position)
+		{
+			int size = DebugApi.GetMemorySize(memType);
+			UInt32 newPosition = memType.GetPosition(address);
+			if(newPosition >= size && position < size) {
+				newPosition = position;
+			}
+			return (UInt32)memType.GetBaseAddress() + newPosition;
+		}
+
+		/// <summary>Number of digits of the addresses that the user types, or 0 to only show the necessary ones</summary>
+		public static int GetAddressDigits(this MemoryType memType)
+		{
+			return memType.HasMemoryMapAddresses() ? memType.GetAddressText(0, memType.GetFormatString()).Length : 0;
+		}
+
 		public static bool SupportsBreakpoints(this MemoryType memType)
 		{
 			switch(memType) {
 				case MemoryType.NesSecondarySpriteRam:
 				case MemoryType.SpcDspRegisters:
+				case MemoryType.NdsPrgRom:
+				case MemoryType.NdsSaveRam:
+				case MemoryType.SaturnVdp1FrameBuffer:
 					return false;
 			}
 
@@ -493,6 +703,7 @@ namespace Mesen.Interop
 				case MemoryType.GbaVideoRam:
 				case MemoryType.GbaSpriteRam:
 				case MemoryType.GbaPaletteRam:
+				case MemoryType.NdsVideoRam:
 					return true;
 
 				default:
@@ -503,7 +714,40 @@ namespace Mesen.Interop
 
 		public static bool SupportsFreezeAddress(this MemoryType memType)
 		{
-			return memType.IsRelativeMemory() && !memType.IsPpuMemory();
+			return memType == MemoryType.MdWorkRam || memType == MemoryType.AtariWorkRam || memType == MemoryType.AtariRiotRam || memType == MemoryType.LynxWorkRam || (memType.GetFreezeId() != 0) || (memType.IsRelativeMemory() && !memType.IsPpuMemory());
+		}
+
+		//Addresses are frozen by CPU address: returns the CPU address of the memory type's first byte
+		public static uint GetFreezeAddressOffset(this MemoryType memType)
+		{
+			return memType switch {
+				MemoryType.MdWorkRam => 0xFF0000u,
+				MemoryType.AtariWorkRam => EmuApi.GetRomInfo().Format == RomFormat.Atari7800 ? 0x1800u : 0x80,
+				MemoryType.AtariRiotRam => 0x480,
+				_ => memType.GetFreezeId()
+			};
+		}
+
+		//The processors of the DS and of the Saturn can use the same memory at other addresses: these values, which aren't
+		//addresses, say which memory is frozen (see GetFrozenRange in NdsDebugger and SaturnDebugger, in the core)
+		private static uint GetFreezeId(this MemoryType memType)
+		{
+			return memType switch {
+				MemoryType.NdsMainRam => 0xC0000000,
+				MemoryType.NdsSharedWram => 0xC1000000,
+				MemoryType.NdsArm7Wram => 0xC2000000,
+				MemoryType.NdsItcm => 0xC3000000,
+				MemoryType.NdsDtcm => 0xC4000000,
+				MemoryType.SaturnWorkRamHigh => 0xD0000000,
+				MemoryType.SaturnWorkRamLow => 0xD1000000,
+				MemoryType.SaturnVdp1Ram => 0xD2000000,
+				MemoryType.SaturnVdp2Ram => 0xD3000000,
+				MemoryType.SaturnColorRam => 0xD4000000,
+				MemoryType.SaturnSoundRam => 0xD5000000,
+				MemoryType.SaturnBackupRam => 0xD6000000,
+				MemoryType.SaturnCartRam => 0xD7000000,
+				_ => 0
+			};
 		}
 
 		public static string GetShortName(this MemoryType memType)
@@ -642,6 +886,47 @@ namespace Mesen.Interop
 				MemoryType.M32xPalette => "PAL",
 				MemoryType.M32xBootRom => "BOOT",
 
+				MemoryType.AtariMemory => "CPU",
+				MemoryType.AtariPrgRom => "ROM",
+				MemoryType.AtariWorkRam => "RAM",
+				MemoryType.AtariCartRam => "CRAM",
+				MemoryType.AtariRiotRam => "RIOT",
+
+				MemoryType.LynxMemory => "CPU",
+				MemoryType.LynxPrgRom => "ROM",
+				MemoryType.LynxWorkRam => "RAM",
+				MemoryType.LynxSaveRam => "SRAM",
+				MemoryType.LynxBootRom => "BOOT",
+
+				MemoryType.NdsArm9Memory => "ARM9",
+				MemoryType.NdsArm7Memory => "ARM7",
+				MemoryType.NdsPrgRom => "ROM",
+				MemoryType.NdsMainRam => "RAM",
+				MemoryType.NdsSharedWram => "WRAM",
+				MemoryType.NdsArm7Wram => "WRAM7",
+				MemoryType.NdsItcm => "ITCM",
+				MemoryType.NdsDtcm => "DTCM",
+				MemoryType.NdsVideoRam => "VRAM",
+				MemoryType.NdsPaletteRam => "PAL",
+				MemoryType.NdsSpriteRam => "OAM",
+				MemoryType.NdsSaveRam => "SRAM",
+				MemoryType.NdsArm9BootRom => "BIOS9",
+				MemoryType.NdsArm7BootRom => "BIOS7",
+
+				MemoryType.SaturnMasterMemory => "SH2M",
+				MemoryType.SaturnSlaveMemory => "SH2S",
+				MemoryType.SaturnM68kMemory => "68K",
+				MemoryType.SaturnWorkRamHigh => "WRAMH",
+				MemoryType.SaturnWorkRamLow => "WRAML",
+				MemoryType.SaturnVdp1Ram => "VRAM1",
+				MemoryType.SaturnVdp1FrameBuffer => "FB",
+				MemoryType.SaturnVdp2Ram => "VRAM2",
+				MemoryType.SaturnColorRam => "CRAM",
+				MemoryType.SaturnSoundRam => "SRAM",
+				MemoryType.SaturnBackupRam => "BKUP",
+				MemoryType.SaturnCartRam => "CART",
+				MemoryType.SaturnBootRom => "BIOS",
+
 				MemoryType.None => "n/a",
 
 				_ => throw new Exception("invalid type"),
@@ -655,6 +940,10 @@ namespace Mesen.Interop
 				case MemoryType.WsPort:
 				case MemoryType.WsCartEeprom:
 				case MemoryType.WsInternalEeprom:
+				case MemoryType.NdsPrgRom:
+				case MemoryType.NdsSaveRam:
+				case MemoryType.SaturnVdp1FrameBuffer:
+				case MemoryType.SaturnBackupRam:
 					return true;
 			}
 

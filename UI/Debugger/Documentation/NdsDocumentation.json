@@ -1,0 +1,209 @@
+{
+	"instructions": [
+		{
+			"op": "bkpt",
+			"name": "BKPT - Breakpoint",
+			"description": "Causes a prefetch abort."
+		},
+		{
+			"op": "blx",
+			"name": "BLX - Branch with Link and Exchange",
+			"description": "Calls a function. With an address, the function uses the other type of code (ARM or Thumb). With a register, bit 0 selects the type (1 = Thumb)."
+		},
+		{
+			"op": "cdp",
+			"name": "CDP - Coprocessor Data Processing",
+			"description": ""
+		},
+		{
+			"op": "clz",
+			"name": "CLZ - Count Leading Zeros",
+			"description": "Number of 0 bits before the first 1 bit (32 when the value is 0)."
+		},
+		{
+			"op": "ldc",
+			"name": "LDC - Load Coprocessor",
+			"description": ""
+		},
+		{
+			"op": "ldrbt",
+			"name": "LDRBT - Load Register (byte, user rights)",
+			"description": "The memory protection is checked as if the program was in user mode."
+		},
+		{
+			"op": "ldrd",
+			"name": "LDRD - Load Register Pair",
+			"description": "Reads 64 bits into two registers that follow each other."
+		},
+		{
+			"op": "ldrt",
+			"name": "LDRT - Load Register (user rights)",
+			"description": "The memory protection is checked as if the program was in user mode."
+		},
+		{
+			"op": "mcr",
+			"name": "MCR - Move Register to Coprocessor",
+			"description": "CP15 controls the ARM9's caches, its own memory (ITCM, DTCM), the memory protection and the wait for an interrupt."
+		},
+		{
+			"op": "mcrr",
+			"name": "MCRR - Move Two Registers to Coprocessor",
+			"description": ""
+		},
+		{
+			"op": "mrc",
+			"name": "MRC - Move Coprocessor to Register",
+			"description": "CP15 controls the ARM9's caches, its own memory (ITCM, DTCM), the memory protection and the wait for an interrupt."
+		},
+		{
+			"op": "mrrc",
+			"name": "MRRC - Move Coprocessor to Two Registers",
+			"description": ""
+		},
+		{
+			"op": "pld",
+			"name": "PLD - Preload Data",
+			"description": "Tells the processor that the address will be read soon."
+		},
+		{
+			"op": "qadd",
+			"name": "QADD - Saturating Add",
+			"description": "The result is limited to the range of signed 32-bit values. The Q flag is set when the limit is used."
+		},
+		{
+			"op": "qdadd",
+			"name": "QDADD - Saturating Double and Add",
+			"description": "Adds twice the last register. The result is limited to the range of signed 32-bit values. The Q flag is set when the limit is used."
+		},
+		{
+			"op": "qdsub",
+			"name": "QDSUB - Saturating Double and Subtract",
+			"description": "Subtracts twice the last register. The result is limited to the range of signed 32-bit values. The Q flag is set when the limit is used."
+		},
+		{
+			"op": "qsub",
+			"name": "QSUB - Saturating Subtract",
+			"description": "The result is limited to the range of signed 32-bit values. The Q flag is set when the limit is used."
+		},
+		{
+			"op": "smlabb",
+			"name": "SMLABB - Signed Multiply Accumulate (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 32-bit value."
+		},
+		{
+			"op": "smlabt",
+			"name": "SMLABT - Signed Multiply Accumulate (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 32-bit value."
+		},
+		{
+			"op": "smlatb",
+			"name": "SMLATB - Signed Multiply Accumulate (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 32-bit value."
+		},
+		{
+			"op": "smlatt",
+			"name": "SMLATT - Signed Multiply Accumulate (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 32-bit value."
+		},
+		{
+			"op": "smlal",
+			"name": "SMLAL - Signed Multiply Accumulate Long",
+			"description": "The 64-bit product is added to a 64-bit value in two registers (low, high)."
+		},
+		{
+			"op": "smlalbb",
+			"name": "SMLALBB - Signed Multiply Accumulate Long (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 64-bit value in two registers (low, high)."
+		},
+		{
+			"op": "smlalbt",
+			"name": "SMLALBT - Signed Multiply Accumulate Long (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 64-bit value in two registers (low, high)."
+		},
+		{
+			"op": "smlaltb",
+			"name": "SMLALTB - Signed Multiply Accumulate Long (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 64-bit value in two registers (low, high)."
+		},
+		{
+			"op": "smlaltt",
+			"name": "SMLALTT - Signed Multiply Accumulate Long (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The product is added to a 64-bit value in two registers (low, high)."
+		},
+		{
+			"op": "smlawb",
+			"name": "SMLAWB - Signed Multiply Accumulate (32 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The upper 32 bits of the 48-bit product are added to a 32-bit value."
+		},
+		{
+			"op": "smlawt",
+			"name": "SMLAWT - Signed Multiply Accumulate (32 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The upper 32 bits of the 48-bit product are added to a 32-bit value."
+		},
+		{
+			"op": "smulbb",
+			"name": "SMULBB - Signed Multiply (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values)."
+		},
+		{
+			"op": "smulbt",
+			"name": "SMULBT - Signed Multiply (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values)."
+		},
+		{
+			"op": "smultb",
+			"name": "SMULTB - Signed Multiply (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values)."
+		},
+		{
+			"op": "smultt",
+			"name": "SMULTT - Signed Multiply (16 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values)."
+		},
+		{
+			"op": "smull",
+			"name": "SMULL - Signed Multiply Long",
+			"description": "The 64-bit product is written in two registers (low, high)."
+		},
+		{
+			"op": "smulwb",
+			"name": "SMULWB - Signed Multiply (32 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The result is the upper 32 bits of the 48-bit product."
+		},
+		{
+			"op": "smulwt",
+			"name": "SMULWT - Signed Multiply (32 x 16)",
+			"description": "B is the lower half of a register, T is its upper half (signed 16-bit values). The result is the upper 32 bits of the 48-bit product."
+		},
+		{
+			"op": "stc",
+			"name": "STC - Store Coprocessor",
+			"description": ""
+		},
+		{
+			"op": "strbt",
+			"name": "STRBT - Store Register (byte, user rights)",
+			"description": "The memory protection is checked as if the program was in user mode."
+		},
+		{
+			"op": "strd",
+			"name": "STRD - Store Register Pair",
+			"description": "Writes 64 bits from two registers that follow each other."
+		},
+		{
+			"op": "strt",
+			"name": "STRT - Store Register (user rights)",
+			"description": "The memory protection is checked as if the program was in user mode."
+		},
+		{
+			"op": "umlal",
+			"name": "UMLAL - Unsigned Multiply Accumulate Long",
+			"description": "The 64-bit product is added to a 64-bit value in two registers (low, high)."
+		},
+		{
+			"op": "umull",
+			"name": "UMULL - Unsigned Multiply Long",
+			"description": "The 64-bit product is written in two registers (low, high)."
+		}
+	]
+}

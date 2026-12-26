@@ -7,7 +7,7 @@
 #include "PCE/Debugger/PceDisUtils.h"
 #include "Debugger/LabelManager.h"
 
-PceAssembler::PceAssembler(LabelManager* labelManager) : Base6502Assembler<PceAddrMode>(labelManager, CpuType::Pce)
+PceAssembler::PceAssembler(LabelManager* labelManager, CpuType cpuType) : Base6502Assembler<PceAddrMode>(labelManager, cpuType)
 {
 }
 

@@ -2,6 +2,18 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <None Include="Core.ruleset" />
+    <None Include="Atari\Carts\Atari2600GameDatabase.inc">
+      <Filter>Atari\Carts</Filter>
+    </None>
+    <None Include="Shared\Processors\M6502\M6502Engine.inl">
+      <Filter>Shared\Processors\M6502</Filter>
+    </None>
+    <None Include="Atari\Carts\Atari7800GameDatabase.inc">
+      <Filter>Atari\Carts</Filter>
+    </None>
+    <None Include="Shared\Processors\M65C02\M65C02Engine.inl">
+      <Filter>Shared\Processors\M65C02</Filter>
+    </None>
     <ClCompile Include="pch.cpp" />
     <ClInclude Include="pch.h" />
     <ClCompile Include="Debugger\BaseEventManager.cpp">
@@ -3021,6 +3033,246 @@
     <ClInclude Include="Shared\Video\DrawPixelsCommand.h">
       <Filter>Shared\Video</Filter>
     </ClInclude>
+    <ClInclude Include="Atari\Atari2600MemoryManager.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariConsole.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariControlManager.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariCpu.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariDefaultVideoFilter.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariFormatDetector.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariMemoryManager.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariPalettes.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariRiot.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariTia.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariTiaObjects.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariTypes.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari2600BankedCarts.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari2600Cart.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari2600CartAr.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari2600CartDpc.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari2600GameInfo.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari2600RomSearch.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\AtariAssembler.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\AtariDebugger.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\AtariDisUtils.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\AtariEventManager.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\AtariPpuTools.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\AtariTraceLogger.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Debugger\DummyAtariCpu.h">
+      <Filter>Atari\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\AtariControlDevice.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\AtariDrivingController.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\AtariJoystick.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\AtariKeypad.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\AtariPaddles.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\AtariSwitches.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Shared\Processors\M6502\M6502Engine.h">
+      <Filter>Shared\Processors\M6502</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Atari7800MemoryManager.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariMaria.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariPokey.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\AtariVideo.h">
+      <Filter>Atari</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari7800Cart.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Carts\Atari7800GameInfo.h">
+      <Filter>Atari\Carts</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\Atari7800Joystick.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Atari\Input\Atari7800LightGun.h">
+      <Filter>Atari\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\DummyLynxCpu.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\LynxAssembler.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\LynxDebugger.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\LynxDisUtils.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\LynxEventManager.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\LynxPpuTools.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Debugger\LynxTraceLogger.h">
+      <Filter>Lynx\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\Input\LynxController.h">
+      <Filter>Lynx\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxApu.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxBootRom.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxCart.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxConsole.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxControlManager.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxCpu.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxDefaultVideoFilter.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxEeprom.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxGameInfo.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxMemoryManager.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxMikey.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxSuzy.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Lynx\LynxTypes.h">
+      <Filter>Lynx</Filter>
+    </ClInclude>
+    <ClInclude Include="Shared\Processors\M65C02\M65C02Engine.h">
+      <Filter>Shared\Processors\M65C02</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\Debugger\NdsDebugger.h">
+      <Filter>NDS\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\Debugger\NdsDisUtils.h">
+      <Filter>NDS\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\Debugger\NdsTraceLogger.h">
+      <Filter>NDS\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\Input\NdsController.h">
+      <Filter>NDS\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\NdsConsole.h">
+      <Filter>NDS</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\NdsControlManager.h">
+      <Filter>NDS</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\NdsDefaultVideoFilter.h">
+      <Filter>NDS</Filter>
+    </ClInclude>
+    <ClInclude Include="NDS\NdsTypes.h">
+      <Filter>NDS</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\Debugger\SaturnDebugger.h">
+      <Filter>Saturn\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\Debugger\SaturnTraceLogger.h">
+      <Filter>Saturn\Debugger</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\Input\ISaturnDevice.h">
+      <Filter>Saturn\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\Input\SaturnController.h">
+      <Filter>Saturn\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\Input\SaturnLightGun.h">
+      <Filter>Saturn\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\Input\SaturnMouse.h">
+      <Filter>Saturn\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\SaturnConsole.h">
+      <Filter>Saturn</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\SaturnControlManager.h">
+      <Filter>Saturn</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\SaturnDefaultVideoFilter.h">
+      <Filter>Saturn</Filter>
+    </ClInclude>
+    <ClInclude Include="Saturn\SaturnTypes.h">
+      <Filter>Saturn</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Shared\Video\RotateFilter.cpp">
@@ -3410,6 +3662,165 @@
     <ClCompile Include="Shared\Movies\BizHawkMovie.cpp">
       <Filter>Shared\Movies</Filter>
     </ClCompile>
+    <ClCompile Include="Atari\Atari2600MemoryManager.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariConsole.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariControlManager.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariCpu.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariMemoryManager.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariRiot.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariTia.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Carts\Atari2600Cart.cpp">
+      <Filter>Atari\Carts</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Carts\Atari2600CartAr.cpp">
+      <Filter>Atari\Carts</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Carts\Atari2600CartDetector.cpp">
+      <Filter>Atari\Carts</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Carts\Atari2600GameInfo.cpp">
+      <Filter>Atari\Carts</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Debugger\AtariDebugger.cpp">
+      <Filter>Atari\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Debugger\AtariDisUtils.cpp">
+      <Filter>Atari\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Debugger\AtariEventManager.cpp">
+      <Filter>Atari\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Debugger\AtariPpuTools.cpp">
+      <Filter>Atari\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Debugger\AtariTraceLogger.cpp">
+      <Filter>Atari\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Debugger\DummyAtariCpu.cpp">
+      <Filter>Atari\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Debugger\ExpressionEvaluator.Atari.cpp">
+      <Filter>Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Atari7800MemoryManager.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariMaria.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\AtariPokey.cpp">
+      <Filter>Atari</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Carts\Atari7800Cart.cpp">
+      <Filter>Atari\Carts</Filter>
+    </ClCompile>
+    <ClCompile Include="Atari\Carts\Atari7800GameInfo.cpp">
+      <Filter>Atari\Carts</Filter>
+    </ClCompile>
+    <ClCompile Include="Debugger\ExpressionEvaluator.Lynx.cpp">
+      <Filter>Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\Debugger\DummyLynxCpu.cpp">
+      <Filter>Lynx\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\Debugger\LynxDebugger.cpp">
+      <Filter>Lynx\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\Debugger\LynxDisUtils.cpp">
+      <Filter>Lynx\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\Debugger\LynxEventManager.cpp">
+      <Filter>Lynx\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\Debugger\LynxPpuTools.cpp">
+      <Filter>Lynx\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\Debugger\LynxTraceLogger.cpp">
+      <Filter>Lynx\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxApu.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxBootRom.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxCart.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxConsole.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxControlManager.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxCpu.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxEeprom.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxGameInfo.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxMemoryManager.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxMikey.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxSuzy.Sprites.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Lynx\LynxSuzy.cpp">
+      <Filter>Lynx</Filter>
+    </ClCompile>
+    <ClCompile Include="Debugger\ExpressionEvaluator.Nds.cpp">
+      <Filter>Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Debugger\ExpressionEvaluator.Saturn.cpp">
+      <Filter>Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="NDS\Debugger\NdsDebugger.cpp">
+      <Filter>NDS\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="NDS\Debugger\NdsDisUtils.cpp">
+      <Filter>NDS\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="NDS\Debugger\NdsTraceLogger.cpp">
+      <Filter>NDS\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="NDS\NdsConsole.cpp">
+      <Filter>NDS</Filter>
+    </ClCompile>
+    <ClCompile Include="NDS\NdsControlManager.cpp">
+      <Filter>NDS</Filter>
+    </ClCompile>
+    <ClCompile Include="Saturn\Debugger\SaturnDebugger.cpp">
+      <Filter>Saturn\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Saturn\Debugger\SaturnTraceLogger.cpp">
+      <Filter>Saturn\Debugger</Filter>
+    </ClCompile>
+    <ClCompile Include="Saturn\SaturnConsole.cpp">
+      <Filter>Saturn</Filter>
+    </ClCompile>
+    <ClCompile Include="Saturn\SaturnControlManager.cpp">
+      <Filter>Saturn</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="PCE">
@@ -3540,6 +3951,54 @@
     </Filter>
     <Filter Include="WS\Input">
       <UniqueIdentifier>{5077d508-bbdf-4bab-9d03-9b3d2b05edfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Atari">
+      <UniqueIdentifier>{dd3ee699-d489-5594-a46f-d412b5b39789}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Atari\Carts">
+      <UniqueIdentifier>{4e085bac-ea95-53ae-ab17-959471d98062}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Atari\Debugger">
+      <UniqueIdentifier>{9d5ccc70-675a-5309-ba61-315449ad8a4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Atari\Input">
+      <UniqueIdentifier>{37e24a7a-caf4-5019-a5a7-f6ddfc086e0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared\Processors">
+      <UniqueIdentifier>{f1e869a0-f1a2-53ff-8fba-93616d818365}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared\Processors\M6502">
+      <UniqueIdentifier>{70d312fe-beca-5754-9015-5a5fce29019b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Lynx">
+      <UniqueIdentifier>{f44afc7b-c8e6-514f-8a5c-1d9b0e35519a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Lynx\Debugger">
+      <UniqueIdentifier>{487b5ba0-d278-53cc-a391-79f2b38966ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Lynx\Input">
+      <UniqueIdentifier>{0dc0416c-8a39-568e-996c-a7e1db50c656}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared\Processors\M65C02">
+      <UniqueIdentifier>{2403e1a9-ee8a-5301-9b41-331f47bbb865}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Saturn">
+      <UniqueIdentifier>{da910c7a-14e9-54fa-ae22-9b26972602bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Saturn\Debugger">
+      <UniqueIdentifier>{3f38e390-dce2-5bc2-bfc3-cf88578dbe63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Saturn\Input">
+      <UniqueIdentifier>{2dbc59bd-d2fe-5ec3-a3b0-b1a718096696}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NDS">
+      <UniqueIdentifier>{b7af642d-150a-5ab1-ba1f-0901f49b970c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NDS\Debugger">
+      <UniqueIdentifier>{e9babe24-2e63-5cf4-aff9-942b8761a796}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NDS\Input">
+      <UniqueIdentifier>{d8920ad7-f651-5e8f-a334-29732fc7a4a7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

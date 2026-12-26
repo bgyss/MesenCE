@@ -8,8 +8,9 @@
     <AssemblyName>Mesen</AssemblyName>
     <RootNamespace>Mesen</RootNamespace>
     <StartupObject>Mesen.Program</StartupObject>
-    <Version>2.2.1</Version>
-    <FileVersion>2.2.1</FileVersion>
+    <!-- The version of MesenCE that this project is based on, followed by the number of this project's release (see release.yml) -->
+    <Version>2.2.1.2</Version>
+    <FileVersion>2.2.1.2</FileVersion>
     <Copyright>(C) 2014-2026 Sour</Copyright>
   </PropertyGroup>
 	<PropertyGroup>
@@ -65,6 +66,7 @@
 	  <None Remove="Assets\MsgBoxInfo.png" />
 	  <None Remove="Debugger\Documentation\GbaDocumentation.json" />
 	  <None Remove="Debugger\Documentation\GbDocumentation.json" />
+	  <None Remove="Debugger\Documentation\NdsDocumentation.json" />
 	  <None Remove="Debugger\Documentation\NesDocumentation.json" />
 	  <None Remove="Debugger\Documentation\PceDocumentation.json" />
 	  <None Remove="Debugger\Documentation\SmsDocumentation.json" />
@@ -629,6 +631,7 @@
     <EmbeddedResource Include="Debugger\Documentation\WsDocumentation.json" />
     <EmbeddedResource Include="Debugger\Documentation\SmsDocumentation.json" />
     <EmbeddedResource Include="Debugger\Documentation\GbaDocumentation.json" />
+    <EmbeddedResource Include="Debugger\Documentation\NdsDocumentation.json" />
     <EmbeddedResource Include="Debugger\Documentation\SpcDocumentation.json" />
     <EmbeddedResource Include="Debugger\Documentation\PceDocumentation.json" />
     <EmbeddedResource Include="Debugger\Documentation\GbDocumentation.json" />

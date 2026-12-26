@@ -143,7 +143,7 @@ namespace Mesen.Debugger.Controls
 
 		private double RowHeight => HighDensityMode ? LetterSize.Height * 0.8 : LetterSize.Height;
 
-		private int HeaderCharLength => DataProvider.Length > 0 ? (DataProvider.Length - 1).ToString(HexFormat).Length : 0;
+		private int HeaderCharLength => DataProvider.Length > 0 ? DataProvider.GetAddressText(DataProvider.Length - 1).Length : 0;
 		private double RowHeaderWidth => HeaderCharLength * LetterSize.Width + 10;
 		private double ContentLeftPadding => 5;
 		private double RowWidth => LetterSize.Width * (3 * BytesPerRow - 1);
@@ -842,6 +842,7 @@ namespace Mesen.Debugger.Controls
 		byte GetRawByte(int byteIndex);
 		int Length { get; }
 
+		string GetAddressText(int byteIndex);
 		byte[] GetRawBytes(int start, int length);
 
 		string ConvertValueToString(UInt64 val, out int keyLength);

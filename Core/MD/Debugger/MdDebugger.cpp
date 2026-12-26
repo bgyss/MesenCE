@@ -18,6 +18,7 @@
 #include "Debugger/Debugger.h"
 #include "Debugger/MemoryAccessCounter.h"
 #include "Debugger/MemoryDumper.h"
+#include "Debugger/CdlManager.h"
 #include "Debugger/CodeDataLogger.h"
 #include "Debugger/StepBackManager.h"
 #include "Utilities/HexUtilities.h"
@@ -45,16 +46,23 @@ MdDebugger::MdDebugger(Debugger* debugger, CpuType cpuType) : IDebugger(debugger
 	if(cpuType == CpuType::McdM68k) {
 		//The sub CPU runs from program RAM: code/data logging covers program RAM (not saved to a file)
 		_codeDataLogger.reset(new CodeDataLogger(debugger, MemoryType::McdPrgRam, McdUnit::PrgRamSize, cpuType, 0));
+		_cdl = _codeDataLogger.get();
 		_m68kTraceLogger.reset(new MdM68kTraceLogger(debugger, this, _vdp, CpuType::McdM68k));
 		_traceLogger = _m68kTraceLogger.get();
 	} else {
-		_codeDataLogger.reset(new CodeDataLogger(debugger, MemoryType::MdPrgRom, _emu->GetMemory(MemoryType::MdPrgRom).Size, cpuType, _emu->GetCrc32()));
+		//The 68000 and the Z80 use the same ROM: they share the log, which is the one that the windows show
+		_cdl = _debugger->GetCdlManager()->GetCodeDataLogger(MemoryType::MdPrgRom);
+		if(!_cdl) {
+			_codeDataLogger.reset(new CodeDataLogger(debugger, MemoryType::MdPrgRom, _emu->GetMemory(MemoryType::MdPrgRom).Size, cpuType, _emu->GetCrc32()));
+			_cdl = _codeDataLogger.get();
+		}
 	}
 	if(cpuType == CpuType::MdM68k) {
 		_cdlFile = _codeDataLogger->GetCdlFilePath(_emu->GetRomInfo().RomFile.GetFileName());
 		_codeDataLogger->LoadCdlFile(_cdlFile, _settings->GetDebugConfig().AutoResetCdl);
 		_m68kTraceLogger.reset(new MdM68kTraceLogger(debugger, this, _vdp));
 		_traceLogger = _m68kTraceLogger.get();
+		_frozenAddressManager.AddMirror(0xE00000, 0xE00000, 0xFFFF, 0xFF0000);
 	} else if(cpuType == CpuType::MdZ80) {
 		_z80TraceLogger.reset(new MdZ80TraceLogger(debugger, this, _vdp));
 		_traceLogger = _z80TraceLogger.get();
@@ -147,7 +155,7 @@ void MdDebugger::ProcessInstruction()
 	if(addressInfo.Address >= 0) {
 		if(addressInfo.Type == MemoryType::MdPrgRom || (_cpuType == CpuType::McdM68k && addressInfo.Type == MemoryType::McdPrgRam)) {
 			CdlFlags::CdlFlags flags = Is68k() ? MdDisUtils::GetOpFlags(_prevOpCode, pc, _prevProgramCounter, _prevOpSize) : SmsDisUtils::GetOpFlags((uint8_t)_prevOpCode, (uint16_t)pc, (uint16_t)_prevProgramCounter);
-			_codeDataLogger->SetCode(addressInfo.Address, flags);
+			_cdl->SetCode(addressInfo.Address, flags);
 		}
 		_disassembler->BuildCache(addressInfo, 0, _cpuType);
 	}
@@ -183,9 +191,9 @@ void MdDebugger::ProcessRead(uint32_t addr, T value, MemoryOperationType type)
 
 	if(addressInfo.Address >= 0 && (addressInfo.Type == MemoryType::MdPrgRom || (_cpuType == CpuType::McdM68k && addressInfo.Type == MemoryType::McdPrgRam))) {
 		if(type == MemoryOperationType::ExecOperand) {
-			_codeDataLogger->SetCode(addressInfo.Address);
+			_cdl->SetCode(addressInfo.Address);
 		} else {
-			_codeDataLogger->SetData(addressInfo.Address);
+			_cdl->SetData(addressInfo.Address);
 		}
 	}
 	if(_traceLogger->IsEnabled()) {
@@ -257,7 +265,7 @@ void MdDebugger::ProcessInterrupt(uint32_t originalPc, uint32_t currentPc, bool 
 	AddressInfo ret = GetAbsoluteAddress(originalPc);
 	AddressInfo dest = GetAbsoluteAddress(currentPc);
 	if((dest.Type == MemoryType::MdPrgRom || dest.Type == MemoryType::McdPrgRam) && dest.Address >= 0) {
-		_codeDataLogger->SetCode(dest.Address, CdlFlags::SubEntryPoint);
+		_cdl->SetCode(dest.Address, CdlFlags::SubEntryPoint);
 	}
 	uint32_t sp = GetStackPointer();
 	uint32_t originalSp = Is68k() ? sp + 6 : sp + 2;

@@ -1,6 +1,10 @@
 name: Build Mesen
 
-on: [push, pull_request]
+# By hand or for pull requests only: this project only publishes the Windows version (windows.yml, release.yml), and GitHub
+# pauses the workflows of forks that use too much time
+on:
+  pull_request:
+  workflow_dispatch:
 
 # MesenCE: a new push to a branch cancels that branch's older runs, which otherwise keep their
 # runners (GitHub runs at most 5 macOS jobs at a time). master and tags get a group of their own
@@ -15,7 +19,7 @@ env:
 
 jobs:
   windows:
-    if: ${{ (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
     strategy:
       matrix:
         platform: [
@@ -71,7 +75,7 @@ jobs:
 
 
   linux:
-    if: ${{ (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
     strategy:
       matrix:
         compiler: [gcc, clang, clang_aot]
@@ -131,7 +135,7 @@ jobs:
           path: bin/linux-${{ matrix.platform.path }}/Release/linux-${{ matrix.platform.path }}/publish/Mesen
 
   appimage:
-    if: ${{ (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
     strategy:
       matrix:
         compiler: [clang_appimage]
@@ -185,7 +189,7 @@ jobs:
 
 
   macos:
-    if: ${{ (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) }}
     strategy:
       matrix:
         compiler: [clang, clang_aot]

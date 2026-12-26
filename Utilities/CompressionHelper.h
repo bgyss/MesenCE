@@ -5,7 +5,7 @@
 class CompressionHelper
 {
 public:
-	static void Compress(string data, int compressionLevel, vector<uint8_t>& output)
+	static void Compress(const string& data, int compressionLevel, vector<uint8_t>& output)
 	{
 		unsigned long compressedSize = compressBound((unsigned long)data.size());
 		uint8_t* compressedData = new uint8_t[compressedSize];
@@ -19,7 +19,7 @@ public:
 		delete[] compressedData;
 	}
 
-	static bool Decompress(vector<uint8_t>& input, vector<uint8_t>& output)
+	static bool Decompress(const vector<uint8_t>& input, vector<uint8_t>& output)
 	{
 		uint32_t decompressedSize;
 		uint32_t compressedSize;
@@ -27,8 +27,8 @@ public:
 		memcpy(&decompressedSize, input.data(), sizeof(uint32_t));
 		memcpy(&compressedSize, input.data() + sizeof(uint32_t), sizeof(uint32_t));
 
-		if(decompressedSize >= 1024 * 1024 * 10 || compressedSize >= 1024 * 1024 * 10) {
-			//Limit to 10mb the data's size
+		if(decompressedSize >= 1024 * 1024 * 100 || compressedSize >= 1024 * 1024 * 100) {
+			//Limit to 100mb the data's size
 			return false;
 		}
 

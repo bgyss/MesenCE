@@ -37,6 +37,8 @@ private:
 public:
 	LabelManager(Debugger* debugger);
 
+	Debugger* GetDebugger() { return _debugger; }
+
 	void SetLabel(uint32_t address, MemoryType memType, string label, string comment);
 	void ClearLabels();
 

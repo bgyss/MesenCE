@@ -20,6 +20,7 @@ public:
 	bool GetStream(string filename, std::stringstream& stream);
 
 	vector<string> GetFileList(std::initializer_list<string> extensions = {});
+	vector<string> GetRomFileList();
 	bool CheckFile(string filename);
 
 	virtual bool ExtractFile(string filename, vector<uint8_t>& output) = 0;

@@ -1,0 +1,95 @@
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:vm="using:Mesen.ViewModels"
+	xmlns:c="using:Mesen.Controls"
+	xmlns:v="using:Mesen.Views"
+	xmlns:l="using:Mesen.Localization"
+	mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="350"
+	VerticalAlignment="Stretch"
+	HorizontalAlignment="Stretch"
+	x:DataType="vm:SaturnConfigViewModel"
+	x:Class="Mesen.Views.SaturnConfigView"
+>
+	<Design.DataContext>
+		<vm:SaturnConfigViewModel />
+	</Design.DataContext>
+
+	<TabControl TabStripPlacement="Top" SelectedIndex="{Binding SelectedTab}">
+		<TabItem Header="{l:Translate tpgGeneral}">
+			<ScrollViewer AllowAutoHide="False" HorizontalScrollBarVisibility="Disabled" Padding="0 0 2 0">
+				<StackPanel>
+					<Grid ColumnDefinitions="Auto,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+						<TextBlock Text="{l:Translate lblSaturnRegion}" />
+						<c:EnumComboBox SelectedItem="{Binding Config.Region}" Grid.Column="1" MinWidth="260" />
+						<TextBlock Grid.Row="1" Text="{l:Translate lblSaturnLanguage}" />
+						<c:EnumComboBox SelectedItem="{Binding Config.Language}" Grid.Row="1" Grid.Column="1" MinWidth="260" />
+						<TextBlock Grid.Row="2" Text="{l:Translate lblSaturnCartridge}" />
+						<c:EnumComboBox SelectedItem="{Binding Config.Cartridge}" Grid.Row="2" Grid.Column="1" MinWidth="260" />
+						<TextBlock Grid.Row="3" Text="{l:Translate lblSaturnCacheMode}" />
+						<c:EnumComboBox SelectedItem="{Binding Config.CacheMode}" Grid.Row="3" Grid.Column="1" MinWidth="260" />
+					</Grid>
+					<TextBlock Margin="0 10 0 0" TextWrapping="Wrap" Text="{l:Translate lblSaturnPowerCycleNote}" />
+
+					<c:OptionSection Header="{l:Translate grpSaturnBios}">
+						<TextBlock TextWrapping="Wrap" Text="{l:Translate lblSaturnBiosNote}" />
+						<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0 5 0 0">
+							<TextBlock Text="{l:Translate lblSaturnBiosJapan}" />
+							<c:FirmwareSelect Grid.Column="1" FirmwareType="SaturnJapan" />
+							<TextBlock Grid.Row="1" Text="{l:Translate lblSaturnBiosUsaEurope}" />
+							<c:FirmwareSelect Grid.Row="1" Grid.Column="1" FirmwareType="SaturnUsaEurope" />
+						</Grid>
+					</c:OptionSection>
+				</StackPanel>
+			</ScrollViewer>
+		</TabItem>
+
+		<TabItem Header="{l:Translate tpgInput}">
+			<ScrollViewer AllowAutoHide="False" HorizontalScrollBarVisibility="Disabled" Padding="0 0 2 0">
+				<StackPanel>
+					<c:OptionSection Header="{l:Translate grpControllers}" Margin="0">
+						<Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" HorizontalAlignment="Left">
+							<TextBlock Grid.Row="0" Grid.Column="0" Text="{l:Translate lblController1}" />
+							<c:InputComboBox
+								Grid.Row="0" Grid.Column="1"
+								Port="0"
+								Config="{Binding Config.Port1}"
+								ControllerType="{Binding Config.Port1.Type}"
+								AvailableValues="{Binding AvailableControllerTypes}"
+							/>
+
+							<TextBlock Grid.Row="1" Grid.Column="0" Text="{l:Translate lblController2}" />
+							<c:InputComboBox
+								Grid.Row="1" Grid.Column="1"
+								Port="1"
+								Config="{Binding Config.Port2}"
+								ControllerType="{Binding Config.Port2.Type}"
+								AvailableValues="{Binding AvailableControllerTypes}"
+							/>
+						</Grid>
+					</c:OptionSection>
+					<TextBlock Margin="0 10 0 0" TextWrapping="Wrap" Text="{l:Translate lblSaturnInputNote}" />
+				</StackPanel>
+			</ScrollViewer>
+		</TabItem>
+
+		<TabItem Header="{l:Translate tpgVideo}">
+			<ScrollViewer AllowAutoHide="False" HorizontalScrollBarVisibility="Auto" Padding="0 0 2 0">
+				<StackPanel>
+					<v:VideoConfigOverrideView DataContext="{Binding Config.ConfigOverrides}" Header="{l:Translate lblSaturnOverrides}" />
+					<c:OptionSection Header="{l:Translate lblMiscSettings}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="{l:Translate lblSaturnDeinterlaceMode}" />
+							<c:EnumComboBox SelectedItem="{Binding Config.DeinterlaceMode}" MinWidth="260" />
+						</StackPanel>
+						<CheckBox IsChecked="{Binding Config.TransparentMeshes}" Content="{l:Translate chkSaturnTransparentMeshes}" />
+						<CheckBox IsChecked="{Binding Config.BlendPixels}" Content="{l:Translate chkSaturnBlendPixels}" />
+						<CheckBox IsChecked="{Binding Config.BlendFrames}" Content="{l:Translate chkBlendFrames}" />
+					</c:OptionSection>
+				</StackPanel>
+			</ScrollViewer>
+		</TabItem>
+	</TabControl>
+</UserControl>

@@ -185,7 +185,7 @@ namespace Mesen.Debugger.Utilities
 				if(!string.IsNullOrEmpty(addressField)) {
 					addressField += Environment.NewLine;
 				}
-				addressField += "$" + absAddr.Address.ToString("X" + cpuType.GetAddressSize()) + " (" + absAddr.Type.GetShortName() + ")";
+				addressField += "$" + absAddr.Type.GetAddressText(absAddr.Address, "X" + cpuType.GetAddressSize()) + " (" + absAddr.Type.GetShortName() + ")";
 			}
 
 			items.AddEntry("Address", addressField, true);
@@ -232,29 +232,15 @@ namespace Mesen.Debugger.Utilities
 				}
 
 				int byteValue = DebugApi.GetMemoryValue(valueMemType, valueAddress);
-				int wordValue;
-				int dwordValue;
-				if(useAbsAddress && absAddress != null) {
-					wordValue = (DebugApi.GetMemoryValue(absAddress.Value.Type, (uint)absAddress.Value.Address + 1) << 8) | byteValue;
-					dwordValue = (
-						(DebugApi.GetMemoryValue(absAddress.Value.Type, (uint)absAddress.Value.Address + 3) << 24) |
-						(DebugApi.GetMemoryValue(absAddress.Value.Type, (uint)absAddress.Value.Address + 2) << 16) |
-						wordValue
-					);
-				} else {
-					wordValue = (DebugApi.GetMemoryValue(cpuMemType, (uint)relAddress + 1) << 8) | byteValue;
-					dwordValue = (
-						(DebugApi.GetMemoryValue(cpuMemType, (uint)relAddress + 3) << 24) |
-						(DebugApi.GetMemoryValue(cpuMemType, (uint)relAddress + 2) << 16) |
-						wordValue
-					);
-				}
+				bool useAbsValue = useAbsAddress && absAddress != null;
+				int wordValue = GetMemoryValue(useAbsValue ? absAddress!.Value.Type : cpuMemType, useAbsValue ? absAddress!.Value.Address : relAddress, 2);
+				int dwordValue = GetMemoryValue(useAbsValue ? absAddress!.Value.Type : cpuMemType, useAbsValue ? absAddress!.Value.Address : relAddress, 4);
 
 				StackPanel mainPanel = new StackPanel() { Spacing = -4, Margin = new Avalonia.Thickness(0, -1, 0, 0) };
 				mainPanel.Children.Add(GetHexDecPanel(byteValue, "X2", monoFont, fontSize));
 				mainPanel.Children.Add(GetHexDecPanel(wordValue, "X4", monoFont, fontSize));
-				if(cpuType.GetConsoleType() == ConsoleType.Gba || cpuType.GetConsoleType() == ConsoleType.Snes) {
-					//Only show 32-bit values for GBA/SNES since these are the 2 systems that are most likely to be using 32-bit values in memory
+				if(cpuType.GetConsoleType() is ConsoleType.Gba or ConsoleType.Nds or ConsoleType.Snes or ConsoleType.Md or ConsoleType.Saturn) {
+					//Only show 32-bit values for these systems since they are the most likely to be using 32-bit values in memory
 					mainPanel.Children.Add(GetHexDecPanel(dwordValue, "X8", monoFont, fontSize));
 				}
 
@@ -279,12 +265,12 @@ namespace Mesen.Debugger.Utilities
 					items.AddEntry("Constant", "$" + codeLoc.Symbol.Value.Address.Value.ToString("X" + cpuType.GetAddressSize()));
 				} else {
 					int byteValue = DebugApi.GetMemoryValue(symbolAddr.Value.Type, (uint)symbolAddr.Value.Address);
-					int wordValue = (DebugApi.GetMemoryValue(symbolAddr.Value.Type, (uint)symbolAddr.Value.Address + 1) << 8) | byteValue;
+					int wordValue = GetMemoryValue(symbolAddr.Value.Type, symbolAddr.Value.Address, 2);
 
 					StackPanel mainPanel = new StackPanel() { Spacing = -4 };
 					mainPanel.Children.Add(GetHexDecPanel(byteValue, "X2", monoFont, ConfigManager.Config.Debug.Fonts.OtherMonoFont.FontSize));
 					mainPanel.Children.Add(GetHexDecPanel(wordValue, "X4", monoFont, ConfigManager.Config.Debug.Fonts.OtherMonoFont.FontSize));
-					items.AddEntry("Address", "$" + symbolAddr.Value.Address.ToString("X" + cpuType.GetAddressSize()) + " (" + symbolAddr.Value.Type.GetShortName() + ")", true);
+					items.AddEntry("Address", "$" + symbolAddr.Value.Type.GetAddressText(symbolAddr.Value.Address, "X" + cpuType.GetAddressSize()) + " (" + symbolAddr.Value.Type.GetShortName() + ")", true);
 					items.AddEntry("Value", mainPanel);
 				}
 			}
@@ -338,9 +324,19 @@ namespace Mesen.Debugger.Utilities
 				panel.Children.Add(new TextBlock() { Text = "$" + relAddress.ToString("X" + cpuType.GetAddressSize()) + " (CPU)", FontFamily = font, FontSize = fontSize });
 			}
 			if(absAddr?.Address >= 0) {
-				panel.Children.Add(new TextBlock() { Text = "$" + absAddr.Value.Address.ToString("X" + cpuType.GetAddressSize()) + " (" + absAddr.Value.Type.GetShortName() + ")", FontFamily = font, FontSize = fontSize });
+				panel.Children.Add(new TextBlock() { Text = "$" + absAddr.Value.Type.GetAddressText(absAddr.Value.Address, "X" + cpuType.GetAddressSize()) + " (" + absAddr.Value.Type.GetShortName() + ")", FontFamily = font, FontSize = fontSize });
 			}
 			return panel;
+		}
+
+		private static int GetMemoryValue(MemoryType memType, int address, int size)
+		{
+			int value = 0;
+			for(int i = 0; i < size; i++) {
+				int byteIndex = memType.IsBigEndian() ? size - 1 - i : i;
+				value |= DebugApi.GetMemoryValue(memType, (uint)(address + i)) << (byteIndex * 8);
+			}
+			return value;
 		}
 
 		private static StackPanel GetHexDecPanel(int value, string format, FontFamily font, double fontSize)

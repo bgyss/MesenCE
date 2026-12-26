@@ -15,7 +15,7 @@ MemoryAccessCounter::MemoryAccessCounter(Debugger* debugger)
 
 	for(int i = (int)DebugUtilities::GetLastCpuMemoryType() + 1; i < DebugUtilities::GetMemoryTypeCount(); i++) {
 		uint32_t memSize = _debugger->GetMemoryDumper()->GetMemorySize((MemoryType)i);
-		if(memSize > 0) {
+		if(memSize > 0 && DebugUtilities::SupportsAccessInfo((MemoryType)i)) {
 			_counters[i] = vector<AddressCounters>(memSize);
 		}
 	}

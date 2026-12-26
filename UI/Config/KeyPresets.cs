@@ -6,6 +6,14 @@ namespace Mesen.Config
 {
 	public static class KeyPresets
 	{
+		//The DS's touch screen, microphone and lid
+		private static void ApplyNdsKeys(KeyMapping m)
+		{
+			m.U = InputApi.GetKeyCode("Mouse Left");
+			m.GenericKey1 = InputApi.GetKeyCode("B");
+			m.D = InputApi.GetKeyCode("N");
+		}
+
 		public static void ApplyWasdLayout(KeyMapping m, ControllerType type)
 		{
 			m.ClearKeys(type);
@@ -17,7 +25,11 @@ namespace Mesen.Config
 			m.Left = InputApi.GetKeyCode("A");
 			m.Right = InputApi.GetKeyCode("D");
 
-			if(type == ControllerType.SnesController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
+			if(type == ControllerType.NdsController) {
+				ApplyNdsKeys(m);
+			}
+
+			if(type == ControllerType.SnesController || type == ControllerType.NdsController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
 				m.X = InputApi.GetKeyCode(";");
 				m.Y = InputApi.GetKeyCode("M");
 				m.L = InputApi.GetKeyCode("U");
@@ -74,6 +86,32 @@ namespace Mesen.Config
 				m.R = InputApi.GetKeyCode("O");
 				m.Select = InputApi.GetKeyCode("N");
 				m.Start = InputApi.GetKeyCode("M");
+			} else if(type == ControllerType.SaturnController) {
+				//Like the Mega Drive's pad. The buttons on top of the pad are KeyMapping U and D.
+				m.A = InputApi.GetKeyCode("J");
+				m.B = InputApi.GetKeyCode("K");
+				m.X = InputApi.GetKeyCode("L");
+				m.Y = InputApi.GetKeyCode("U");
+				m.L = InputApi.GetKeyCode("I");
+				m.R = InputApi.GetKeyCode("O");
+				m.U = InputApi.GetKeyCode("Q");
+				m.D = InputApi.GetKeyCode("P");
+				m.Select = 0;
+				m.Start = InputApi.GetKeyCode("M");
+			} else if(type == ControllerType.AtariJoystick) {
+				m.B = 0;
+				m.TurboA = InputApi.GetKeyCode("J");
+			} else if(type == ControllerType.Atari7800Joystick) {
+				//The left button is KeyMapping A, the right button is KeyMapping B
+				m.A = InputApi.GetKeyCode("J");
+				m.B = InputApi.GetKeyCode("K");
+				m.TurboA = InputApi.GetKeyCode("N");
+				m.TurboB = InputApi.GetKeyCode("M");
+			} else if(type == ControllerType.LynxController) {
+				//Option 1 and 2 are KeyMapping L and R, and Pause is KeyMapping Start
+				m.L = InputApi.GetKeyCode("U");
+				m.R = InputApi.GetKeyCode("I");
+				m.Start = InputApi.GetKeyCode("L");
 			} else {
 				m.TurboA = InputApi.GetKeyCode(";");
 				m.TurboB = InputApi.GetKeyCode("M");
@@ -93,7 +131,11 @@ namespace Mesen.Config
 			m.Left = InputApi.GetKeyCode("Left Arrow");
 			m.Right = InputApi.GetKeyCode("Right Arrow");
 
-			if(type == ControllerType.SnesController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
+			if(type == ControllerType.NdsController) {
+				ApplyNdsKeys(m);
+			}
+
+			if(type == ControllerType.SnesController || type == ControllerType.NdsController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
 				m.X = InputApi.GetKeyCode("X");
 				m.Y = InputApi.GetKeyCode("Z");
 				m.L = InputApi.GetKeyCode("Q");
@@ -152,6 +194,29 @@ namespace Mesen.Config
 				m.R = InputApi.GetKeyCode("E");
 				m.Select = InputApi.GetKeyCode("R");
 				m.Start = InputApi.GetKeyCode("F");
+			} else if(type == ControllerType.SaturnController) {
+				m.A = InputApi.GetKeyCode("A");
+				m.B = InputApi.GetKeyCode("S");
+				m.X = InputApi.GetKeyCode("D");
+				m.Y = InputApi.GetKeyCode("Q");
+				m.L = InputApi.GetKeyCode("W");
+				m.R = InputApi.GetKeyCode("E");
+				m.U = InputApi.GetKeyCode("1");
+				m.D = InputApi.GetKeyCode("3");
+				m.Select = 0;
+				m.Start = InputApi.GetKeyCode("F");
+			} else if(type == ControllerType.AtariJoystick) {
+				m.B = 0;
+				m.TurboA = InputApi.GetKeyCode("A");
+			} else if(type == ControllerType.Atari7800Joystick) {
+				m.A = InputApi.GetKeyCode("A");
+				m.B = InputApi.GetKeyCode("S");
+				m.TurboA = InputApi.GetKeyCode("Z");
+				m.TurboB = InputApi.GetKeyCode("X");
+			} else if(type == ControllerType.LynxController) {
+				m.L = InputApi.GetKeyCode("Q");
+				m.R = InputApi.GetKeyCode("W");
+				m.Start = InputApi.GetKeyCode("D");
 			} else {
 				m.TurboA = InputApi.GetKeyCode("X");
 				m.TurboB = InputApi.GetKeyCode("Z");
@@ -174,11 +239,14 @@ namespace Mesen.Config
 			m.Left = InputApi.GetKeyCode(prefix + "Left");
 			m.Right = InputApi.GetKeyCode(prefix + "Right");
 
-			if(type == ControllerType.SnesController || type == ControllerType.PceAvenuePad6 || type == ControllerType.GbaController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
+			if(type == ControllerType.SnesController || type == ControllerType.PceAvenuePad6 || type == ControllerType.GbaController || type == ControllerType.NdsController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
 				m.X = InputApi.GetKeyCode(prefix + "Y");
 				m.Y = InputApi.GetKeyCode(prefix + "X");
 				m.L = InputApi.GetKeyCode(prefix + "L1");
 				m.R = InputApi.GetKeyCode(prefix + "R1");
+				if(type == ControllerType.NdsController) {
+					ApplyNdsKeys(m);
+				}
 			} else if(type == ControllerType.WsController) {
 				m.GenericKey1 = InputApi.GetKeyCode(prefix + "Back");
 				m.U = InputApi.GetKeyCode(prefix + "RT Up");
@@ -209,6 +277,33 @@ namespace Mesen.Config
 				m.Y = InputApi.GetKeyCode(prefix + "L1");
 				m.L = InputApi.GetKeyCode(prefix + "Y");
 				m.R = InputApi.GetKeyCode(prefix + "R1");
+			} else if(type == ControllerType.SaturnController) {
+				m.A = InputApi.GetKeyCode(prefix + "A");
+				m.B = InputApi.GetKeyCode(prefix + "B");
+				m.X = InputApi.GetKeyCode(prefix + "R1");
+				m.Y = InputApi.GetKeyCode(prefix + "X");
+				m.L = InputApi.GetKeyCode(prefix + "Y");
+				m.R = InputApi.GetKeyCode(prefix + "L1");
+				m.U = InputApi.GetKeyCode(prefix + "L2");
+				m.D = InputApi.GetKeyCode(prefix + "R2");
+				m.Select = 0;
+			} else if(type == ControllerType.AtariJoystick) {
+				m.A = InputApi.GetKeyCode(prefix + "A");
+				m.B = 0;
+				m.TurboA = InputApi.GetKeyCode(prefix + "X");
+				m.Select = 0;
+				m.Start = 0;
+			} else if(type == ControllerType.Atari7800Joystick) {
+				m.A = InputApi.GetKeyCode(prefix + "A");
+				m.B = InputApi.GetKeyCode(prefix + "B");
+				m.TurboA = InputApi.GetKeyCode(prefix + "X");
+				m.TurboB = InputApi.GetKeyCode(prefix + "Y");
+				m.Select = 0;
+				m.Start = 0;
+			} else if(type == ControllerType.LynxController) {
+				m.L = InputApi.GetKeyCode(prefix + "L1");
+				m.R = InputApi.GetKeyCode(prefix + "R1");
+				m.Select = 0;
 			} else {
 				m.TurboA = InputApi.GetKeyCode(prefix + (altLayout ? "B" : "Y"));
 				m.TurboB = InputApi.GetKeyCode(prefix + (altLayout ? "Y" : "X"));
@@ -228,11 +323,14 @@ namespace Mesen.Config
 			m.Down = InputApi.GetKeyCode(prefix + "DPad Down");
 			m.Left = InputApi.GetKeyCode(prefix + "DPad Left");
 			m.Right = InputApi.GetKeyCode(prefix + "DPad Right");
-			if(type == ControllerType.SnesController || type == ControllerType.PceAvenuePad6 || type == ControllerType.GbaController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
+			if(type == ControllerType.SnesController || type == ControllerType.PceAvenuePad6 || type == ControllerType.GbaController || type == ControllerType.NdsController || type == ControllerType.SnesRumbleController || type == ControllerType.SnesBlueRetroController || type == ControllerType.SnesNttDataKeypad) {
 				m.X = InputApi.GetKeyCode(prefix + "But4");
 				m.Y = InputApi.GetKeyCode(prefix + "But1");
 				m.L = InputApi.GetKeyCode(prefix + "But5");
 				m.R = InputApi.GetKeyCode(prefix + "But6");
+				if(type == ControllerType.NdsController) {
+					ApplyNdsKeys(m);
+				}
 			} else if(type == ControllerType.Pcv2Controller) {
 				m.X = InputApi.GetKeyCode(prefix + "But4");
 			} else if(type == ControllerType.WsController) {
@@ -263,6 +361,33 @@ namespace Mesen.Config
 				m.Y = InputApi.GetKeyCode(prefix + "But5");
 				m.L = InputApi.GetKeyCode(prefix + "But4");
 				m.R = InputApi.GetKeyCode(prefix + "But6");
+			} else if(type == ControllerType.SaturnController) {
+				m.A = InputApi.GetKeyCode(prefix + "But2");
+				m.B = InputApi.GetKeyCode(prefix + "But3");
+				m.X = InputApi.GetKeyCode(prefix + "But6");
+				m.Y = InputApi.GetKeyCode(prefix + "But1");
+				m.L = InputApi.GetKeyCode(prefix + "But4");
+				m.R = InputApi.GetKeyCode(prefix + "But5");
+				m.U = InputApi.GetKeyCode(prefix + "But7");
+				m.D = InputApi.GetKeyCode(prefix + "But8");
+				m.Select = 0;
+			} else if(type == ControllerType.AtariJoystick) {
+				m.A = InputApi.GetKeyCode(prefix + "But2");
+				m.B = 0;
+				m.TurboA = InputApi.GetKeyCode(prefix + "But1");
+				m.Select = 0;
+				m.Start = 0;
+			} else if(type == ControllerType.Atari7800Joystick) {
+				m.A = InputApi.GetKeyCode(prefix + "But2");
+				m.B = InputApi.GetKeyCode(prefix + "But3");
+				m.TurboA = InputApi.GetKeyCode(prefix + "But1");
+				m.TurboB = InputApi.GetKeyCode(prefix + "But4");
+				m.Select = 0;
+				m.Start = 0;
+			} else if(type == ControllerType.LynxController) {
+				m.L = InputApi.GetKeyCode(prefix + "But5");
+				m.R = InputApi.GetKeyCode(prefix + "But6");
+				m.Select = 0;
 			} else {
 				m.TurboA = InputApi.GetKeyCode(prefix + (altLayout ? "But3" : "But4"));
 				m.TurboB = InputApi.GetKeyCode(prefix + (altLayout ? "But4" : "But1"));

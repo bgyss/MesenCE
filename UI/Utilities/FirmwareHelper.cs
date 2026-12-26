@@ -7,9 +7,10 @@ using Mesen.Windows;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Mesen.Utilities
@@ -18,21 +19,37 @@ namespace Mesen.Utilities
 	{
 		public static string GetFileHash(string filename)
 		{
-			using(SHA256 sha256Hash = SHA256.Create()) {
-				// ComputeHash - returns byte array  
-				byte[]? fileData = FileHelper.ReadAllBytes(filename);
-				if(fileData == null) {
-					return "";
-				}
-				byte[] bytes = sha256Hash.ComputeHash(fileData);
+			byte[]? fileData = FileHelper.ReadAllBytes(filename);
+			return fileData != null ? GetHash(fileData) : "";
+		}
 
-				// Convert byte array to a string   
-				StringBuilder builder = new StringBuilder();
-				for(int i = 0; i < bytes.Length; i++) {
-					builder.Append(bytes[i].ToString("X2"));
+		private static string GetHash(byte[] data)
+		{
+			return Convert.ToHexString(SHA256.HashData(data));
+		}
+
+		/// <summary>Finds the firmware in a zip file: returns null when no file has the correct size</summary>
+		private static byte[]? ReadFromZip(string zipFile, FirmwareFiles knownFirmwares)
+		{
+			byte[]? result = null;
+			try {
+				using ZipArchive zip = ZipFile.OpenRead(zipFile);
+				foreach(ZipArchiveEntry entry in zip.Entries.Where(entry => knownFirmwares.Any(f => f.Size == entry.Length))) {
+					byte[] data = new byte[entry.Length];
+					using(Stream stream = entry.Open()) {
+						stream.ReadExactly(data);
+					}
+
+					string hash = GetHash(data);
+					if(knownFirmwares.Any(f => f.Hashes.Contains(hash))) {
+						return data;
+					}
+					result ??= data;
 				}
-				return builder.ToString();
+			} catch(Exception) {
+				//Not a valid zip file
 			}
+			return result;
 		}
 
 		public static async Task RequestFirmwareFile(MissingFirmwareMessage msg)
@@ -63,23 +80,26 @@ namespace Mesen.Utilities
 			FirmwareFiles knownFirmwares = type.GetFirmwareInfo();
 
 			long fileSize = new FileInfo(selectedFile).Length;
-
-			bool foundSizeMatch = false;
-			foreach(FirmwareFileInfo knownFirmware in knownFirmwares) {
-				if(knownFirmware.Size == fileSize) {
-					foundSizeMatch = true;
+			byte[]? zipData = null;
+			if(!knownFirmwares.Any(f => f.Size == fileSize)) {
+				string requiredSize = knownFirmwares[0].Size.ToString();
+				if(Path.GetExtension(selectedFile).Equals("." + FileDialogHelper.ZipExt, StringComparison.OrdinalIgnoreCase)) {
+					zipData = ReadFromZip(selectedFile, knownFirmwares);
+					if(zipData == null) {
+						await MesenMsgBox.Show(wnd, "FirmwareNotInZip", MessageBoxButtons.OK, MessageBoxIcon.Error, requiredSize);
+						return false;
+					}
+					fileSize = zipData.Length;
+				} else {
+					await MesenMsgBox.Show(wnd, "FirmwareFileWrongSize", MessageBoxButtons.OK, MessageBoxIcon.Error, requiredSize, fileSize.ToString());
+					return false;
 				}
 			}
 
-			if(!foundSizeMatch) {
-				await MesenMsgBox.Show(wnd, "FirmwareFileWrongSize", MessageBoxButtons.OK, MessageBoxIcon.Error, knownFirmwares[0].Size.ToString());
-				return false;
-			}
-
-			string fileHash = GetFileHash(selectedFile);
+			string fileHash = zipData != null ? GetHash(zipData) : GetFileHash(selectedFile);
 			bool hashMatches = false;
 			foreach(FirmwareFileInfo knownFirmware in knownFirmwares) {
-				if(Array.IndexOf(knownFirmware.Hashes, fileHash) >= 0) {
+				if(Array.IndexOf(knownFirmware.Hashes, fileHash) >= 0 || (knownFirmware.Hashes.Length == 0 && knownFirmware.Size == fileSize)) {
 					hashMatches = true;
 					break;
 				}
@@ -100,7 +120,11 @@ namespace Mesen.Utilities
 						return true;
 					}
 				}
-				File.Copy(selectedFile, destination, true);
+				if(zipData != null) {
+					File.WriteAllBytes(destination, zipData);
+				} else {
+					File.Copy(selectedFile, destination, true);
+				}
 			}
 			return true;
 		}

@@ -135,7 +135,7 @@ int64_t ExpressionEvaluator::GetMdZ80TokenValue(int64_t token, EvalResultType& r
 	}
 }
 
-//32X SH-2: r0-r15, sp (= r15), sr, pc, plus the VDP position
+//32X SH-2: r0-r15, sp (= r15), sr, pc, pr, gbr, vbr, mach, macl, plus the VDP position
 unordered_map<string, int64_t>& ExpressionEvaluator::GetSh2Tokens()
 {
 	static unordered_map<string, int64_t> supportedTokens = {
@@ -158,6 +158,11 @@ unordered_map<string, int64_t>& ExpressionEvaluator::GetSh2Tokens()
 		{ "sp", EvalValues::RegSP },
 		{ "sr", EvalValues::RegSR },
 		{ "pc", EvalValues::RegPC },
+		{ "pr", EvalValues::RegPR },
+		{ "gbr", EvalValues::RegGBR },
+		{ "vbr", EvalValues::RegVBR },
+		{ "mach", EvalValues::RegMACH },
+		{ "macl", EvalValues::RegMACL },
 		{ "frame", EvalValues::PpuFrameCount },
 		{ "cycle", EvalValues::PpuCycle },
 		{ "scanline", EvalValues::PpuScanline },
@@ -181,6 +186,11 @@ int64_t ExpressionEvaluator::GetSh2TokenValue(int64_t token, EvalResultType& res
 		case EvalValues::RegSP: return s.R[15];
 		case EvalValues::RegSR: return s.SR;
 		case EvalValues::RegPC: return s.PC;
+		case EvalValues::RegPR: return s.PR;
+		case EvalValues::RegGBR: return s.GBR;
+		case EvalValues::RegVBR: return s.VBR;
+		case EvalValues::RegMACH: return s.MACH;
+		case EvalValues::RegMACL: return s.MACL;
 		case EvalValues::PpuFrameCount: return vdp().FrameCount;
 		case EvalValues::PpuCycle: return vdp().HClock;
 		case EvalValues::PpuScanline: return vdp().Scanline;

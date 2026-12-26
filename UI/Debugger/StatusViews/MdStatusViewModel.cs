@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Mesen.Debugger.StatusViews
 {
-	//Mega Drive 68000. A7 is the active stack pointer (SSP in supervisor mode, USP otherwise).
+	//68000 (Mega Drive, Saturn). A7 is the active stack pointer (SSP in supervisor mode, USP otherwise).
 	public partial class MdStatusViewModel : BaseConsoleStatusViewModel
 	{
 		[ObservableProperty] public partial UInt32 RegD0 { get; set; }
@@ -45,7 +45,7 @@ namespace Mesen.Debugger.StatusViews
 		[ObservableProperty] public partial UInt16 Cycle { get; set; }
 		[ObservableProperty] public partial string StackPreview { get; private set; } = "";
 
-		//The main 68000 (CpuType.MdM68k) or the Sega CD's sub CPU (CpuType.McdM68k)
+		//The main 68000 (CpuType.MdM68k), the Sega CD's sub CPU (CpuType.McdM68k) or the Saturn's sound processor (CpuType.SaturnM68k)
 		private CpuType _cpuType = CpuType.MdM68k;
 
 		public MdStatusViewModel(CpuType cpuType = CpuType.MdM68k) : this()
@@ -78,7 +78,6 @@ namespace Mesen.Debugger.StatusViews
 		protected override void InternalUpdateUiState()
 		{
 			MdM68kState cpu = DebugApi.GetCpuState<MdM68kState>(_cpuType);
-			MdVdpState vdp = DebugApi.GetPpuState<MdVdpState>(CpuType.MdM68k);
 			UpdateCycleCount(cpu.CycleCount);
 
 			RegD0 = cpu.D[0];
@@ -104,13 +103,21 @@ namespace Mesen.Debugger.StatusViews
 			IrqLevel = cpu.IrqLevel;
 			Stopped = cpu.Stopped;
 
-			Scanline = vdp.Scanline;
-			Cycle = vdp.HClock;
+			if(_cpuType == CpuType.SaturnM68k) {
+				SaturnPpuState ppu = DebugApi.GetPpuState<SaturnPpuState>(_cpuType);
+				Scanline = (UInt16)ppu.Scanline;
+				Cycle = (UInt16)ppu.Cycle;
+			} else {
+				MdVdpState vdp = DebugApi.GetPpuState<MdVdpState>(CpuType.MdM68k);
+				Scanline = vdp.Scanline;
+				Cycle = vdp.HClock;
+			}
 
+			MemoryType memType = _cpuType.ToMemoryType();
 			StringBuilder sb = new StringBuilder();
 			for(UInt32 i = 0; i < 32; i += 2) {
 				UInt32 addr = (cpu.A[7] + i) & 0xFFFFFF;
-				sb.Append($"${DebugApi.GetMemoryValue(MemoryType.MdMemory, addr):X2}{DebugApi.GetMemoryValue(MemoryType.MdMemory, addr + 1):X2} ");
+				sb.Append($"${DebugApi.GetMemoryValue(memType, addr):X2}{DebugApi.GetMemoryValue(memType, addr + 1):X2} ");
 			}
 			StackPreview = sb.ToString();
 		}

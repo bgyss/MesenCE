@@ -19,7 +19,11 @@ const std::initializer_list<string> VirtualFile::RomExtensions = {
 	".pce", ".sgx", ".cue", ".hes",
 	".sms", ".gg", ".sg", ".col",
 	".gba",
-	".ws", ".wsc", ".pc2"
+	".ws", ".wsc", ".pc2",
+	".md", ".gen", ".smd", ".32x",
+	".a26", ".a78",
+	".lnx", ".lyx",
+	".nds", ".srl", ".dsi", ".ids"
 };
 // clang-format on
 
@@ -94,7 +98,7 @@ void VirtualFile::LoadFile()
 			unique_ptr<ArchiveReader> reader = ArchiveReader::GetReader(_path);
 			if(reader) {
 				if(_innerFileIndex >= 0) {
-					vector<string> filelist = reader->GetFileList(VirtualFile::RomExtensions);
+					vector<string> filelist = reader->GetRomFileList();
 					if((int32_t)filelist.size() > _innerFileIndex) {
 						reader->ExtractFile(filelist[_innerFileIndex], _data);
 					}

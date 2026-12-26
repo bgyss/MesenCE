@@ -200,3 +200,6 @@ tests/MesenHomeFolder/
 
 # Python bytecode (tools/*)
 __pycache__/
+
+# melonDS's sources (this folder isn't a build folder)
+!MelonDS/src/debug/

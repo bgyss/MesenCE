@@ -31,8 +31,8 @@ public:
 
 	void GetSaveStateHeader(ostream& stream);
 
-	void SaveState(ostream& stream);
-	bool SaveState(string filepath, bool showSuccessMessage = true);
+	void SaveState(ostream& stream, bool compress = true);
+	bool SaveState(string filepath, bool showSuccessMessage = true, bool compress = true);
 	void SaveState(int stateIndex, bool displayMessage = true);
 	bool LoadState(istream& stream);
 	bool LoadState(string filepath, bool showSuccessMessage = true);

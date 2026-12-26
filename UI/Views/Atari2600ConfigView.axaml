@@ -1,0 +1,113 @@
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:vm="using:Mesen.ViewModels"
+	xmlns:c="using:Mesen.Controls"
+	xmlns:v="using:Mesen.Views"
+	xmlns:l="using:Mesen.Localization"
+	mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="350"
+	VerticalAlignment="Stretch"
+	HorizontalAlignment="Stretch"
+	x:DataType="vm:Atari2600ConfigViewModel"
+	x:Class="Mesen.Views.Atari2600ConfigView"
+>
+	<Design.DataContext>
+		<vm:Atari2600ConfigViewModel />
+	</Design.DataContext>
+
+	<ScrollViewer AllowAutoHide="False" HorizontalScrollBarVisibility="Auto" Padding="0 0 2 0">
+		<StackPanel>
+			<c:OptionSection Header="{l:Translate tpgInput}" Margin="0">
+				<CheckBox IsChecked="{Binding Config.AutoDetectControllers}" Content="{l:Translate chkAutoDetectControllers}" />
+				<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" HorizontalAlignment="Left" Margin="0 5 0 0">
+					<TextBlock Grid.Row="0" Grid.Column="0" Text="{l:Translate lblController1}" />
+					<c:InputComboBox
+						Grid.Row="0" Grid.Column="1"
+						Port="0"
+						Config="{Binding Config.Port1}"
+						ControllerType="{Binding Config.Port1.Type}"
+						AvailableValues="{Binding AvailableControllerTypes}"
+					/>
+
+					<TextBlock Grid.Row="1" Grid.Column="0" Text="{l:Translate lblController2}" />
+					<c:InputComboBox
+						Grid.Row="1" Grid.Column="1"
+						Port="1"
+						Config="{Binding Config.Port2}"
+						ControllerType="{Binding Config.Port2.Type}"
+						AvailableValues="{Binding AvailableControllerTypes}"
+					/>
+				</Grid>
+				<TextBlock Margin="0 5 0 5" MaxWidth="440" HorizontalAlignment="Left" TextWrapping="Wrap" Text="{l:Translate lblControllerNote}" />
+				<c:CheckBoxWarning IsChecked="{Binding Config.AllowInvalidInput}" Text="{l:Translate chkAllowInvalidInput}" />
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate lblConsoleSwitches}">
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="{l:Translate lblSwitchesKeys}" />
+					<Button
+						Margin="10 0 0 0"
+						Command="{Binding SetupSwitches}"
+						CommandParameter="{Binding $self}"
+						Content="{l:Translate btnSetup}"
+					/>
+				</StackPanel>
+				<TextBlock Margin="0 5 0 0" Text="{l:Translate lblSwitchesPosition}" />
+				<CheckBox IsChecked="{Binding Config.BlackAndWhite}" Content="{l:Translate chkBlackAndWhite}" />
+				<CheckBox IsChecked="{Binding Config.LeftDifficultyA}" Content="{l:Translate chkLeftDifficultyA}" />
+				<CheckBox IsChecked="{Binding Config.RightDifficultyA}" Content="{l:Translate chkRightDifficultyA}" />
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate tpgVideo}">
+				<Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto" HorizontalAlignment="Left">
+					<TextBlock Text="{l:Translate lblTvFormat}" />
+					<c:EnumComboBox Grid.Column="1" SelectedItem="{Binding Config.TvFormat}" MinWidth="200" />
+					<TextBlock Grid.Row="1" Text="{l:Translate lblBlendFrames}" />
+					<c:EnumComboBox Grid.Row="1" Grid.Column="1" SelectedItem="{Binding Config.BlendFrames}" MinWidth="200" />
+				</Grid>
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate lblOverscan}" HorizontalAlignment="Left">
+				<Border BorderBrush="{StaticResource MesenGrayBorderColor}" BorderThickness="1" Margin="0 0 0 5">
+					<TabControl>
+						<TabItem Header="{l:Translate lblOverscanNtsc}">
+							<c:OverscanInput Overscan="{Binding Config.NtscOverscan}" Margin="5" />
+						</TabItem>
+						<TabItem Header="{l:Translate lblOverscanPal}">
+							<c:OverscanInput Overscan="{Binding Config.PalOverscan}" Margin="5" />
+						</TabItem>
+					</TabControl>
+				</Border>
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate tpgAudio}">
+				<c:GroupBox Header="{l:Translate grpVolume}" HorizontalAlignment="Left">
+					<StackPanel Orientation="Horizontal" Height="120">
+						<StackPanel.Styles>
+							<Style Selector="c|MesenSlider">
+								<Setter Property="Minimum" Value="0" />
+								<Setter Property="Maximum" Value="100" />
+								<Setter Property="Orientation" Value="Vertical" />
+								<Setter Property="Margin" Value="5 0" />
+							</Style>
+						</StackPanel.Styles>
+
+						<c:MesenSlider Text="{l:Translate lblChannel1}" Value="{Binding Config.Channel1Vol}" />
+						<c:MesenSlider Text="{l:Translate lblChannel2}" Value="{Binding Config.Channel2Vol}" />
+					</StackPanel>
+				</c:GroupBox>
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate tpgEmulation}">
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="{l:Translate lblRamPowerOnState}" />
+					<c:EnumComboBox SelectedItem="{Binding Config.RamPowerOnState}" Width="200" />
+				</StackPanel>
+			</c:OptionSection>
+
+			<v:VideoConfigOverrideView DataContext="{Binding Config.ConfigOverrides}" Margin="0 10 0 0" />
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

@@ -44,6 +44,12 @@
 		<DataTemplate DataType="{x:Type vm:GbaConfigViewModel}">
 			<v:GbaConfigView />
 		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:NdsConfigViewModel}">
+			<v:NdsConfigView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:SaturnConfigViewModel}">
+			<v:SaturnConfigView />
+		</DataTemplate>
 		<DataTemplate DataType="{x:Type vm:PceConfigViewModel}">
 			<v:PceConfigView />
 		</DataTemplate>
@@ -55,6 +61,9 @@
 		</DataTemplate>
 		<DataTemplate DataType="{x:Type vm:MdConfigViewModel}">
 			<v:MdConfigView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:AtariConfigViewModel}">
+			<v:AtariConfigView />
 		</DataTemplate>
 		<DataTemplate DataType="{x:Type vm:OtherConsolesConfigViewModel}">
 			<v:OtherConsolesConfigView />
@@ -151,6 +160,24 @@
 				</TabItem.Header>
 			</TabItem>
 
+			<TabItem Content="{Binding Nds}">
+				<TabItem.Header>
+					<StackPanel Orientation="Horizontal">
+						<Image Source="/Assets/NdsIcon.png" Margin="0 0 10 0" />
+						<TextBlock VerticalAlignment="Center" Text="{l:Translate tabNds}" />
+					</StackPanel>
+				</TabItem.Header>
+			</TabItem>
+
+			<TabItem Content="{Binding Saturn}">
+				<TabItem.Header>
+					<StackPanel Orientation="Horizontal">
+						<Image Source="/Assets/SaturnIcon.png" Margin="0 0 10 0" />
+						<TextBlock VerticalAlignment="Center" Text="{l:Translate tabSaturn}" />
+					</StackPanel>
+				</TabItem.Header>
+			</TabItem>
+
 			<TabItem Content="{Binding PcEngine}">
 				<TabItem.Header>
 					<StackPanel Orientation="Horizontal">
@@ -183,6 +210,15 @@
 					<StackPanel Orientation="Horizontal">
 						<Image Source="/Assets/MdIcon.png" Margin="0 0 10 0" />
 						<TextBlock VerticalAlignment="Center" Text="{l:Translate tabMd}" />
+					</StackPanel>
+				</TabItem.Header>
+			</TabItem>
+
+			<TabItem Content="{Binding Atari}">
+				<TabItem.Header>
+					<StackPanel Orientation="Horizontal">
+						<Image Source="/Assets/AtariIcon.png" Margin="0 0 10 0" />
+						<TextBlock VerticalAlignment="Center" Text="{l:Translate tabAtari}" />
 					</StackPanel>
 				</TabItem.Header>
 			</TabItem>

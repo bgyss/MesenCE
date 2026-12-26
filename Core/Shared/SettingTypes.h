@@ -284,7 +284,28 @@ enum class ControllerType
 	MdTeamPlayer,
 	MdMouse,
 	MdMenacer,
-	MdJustifier
+	MdJustifier,
+
+	//Atari 2600
+	AtariJoystick,
+	AtariPaddles,
+	AtariDrivingController,
+	AtariKeypad,
+	AtariSwitches,
+
+	//Atari 7800
+	Atari7800Joystick,
+	Atari7800LightGun,
+	Atari7800Switches,
+
+	LynxController,
+
+	NdsController,
+
+	//Saturn
+	SaturnController,
+	SaturnLightGun,
+	SaturnMouse
 };
 
 struct KeyMapping
@@ -409,7 +430,11 @@ enum class ConsoleType
 	Sms = 4,
 	Gba = 5,
 	Ws = 6,
-	Md = 7
+	Md = 7,
+	Atari = 8,
+	Lynx = 9,
+	Nds = 10,
+	Saturn = 11
 };
 
 enum class GameboyModel
@@ -903,6 +928,187 @@ struct MdConfig
 	ControllerConfig Port2SubPorts[4];
 };
 
+enum class Atari2600TvFormat
+{
+	Auto,
+	Ntsc,
+	Pal,
+	Secam,
+	Pal60 //PAL colors, 60 frames per second
+};
+
+enum class Atari2600BlendMode
+{
+	Auto, //Only the games that are known to need it
+	Always,
+	Never
+};
+
+struct Atari2600Config
+{
+	ControllerConfig Port1;
+	ControllerConfig Port2;
+	ControllerConfig Switches;
+
+	//Use the controllers that each game was made for
+	bool AutoDetectControllers = true;
+	bool AllowInvalidInput = false;
+
+	//Position of the console's switches at power on
+	bool BlackAndWhite = false;
+	bool LeftDifficultyA = false;
+	bool RightDifficultyA = false;
+
+	Atari2600TvFormat TvFormat = Atari2600TvFormat::Auto;
+	RamState RamPowerOnState = RamState::Random;
+	Atari2600BlendMode BlendFrames = Atari2600BlendMode::Auto;
+
+	uint32_t ChannelVolumes[2] = { 100, 100 };
+
+	OverscanDimensions NtscOverscan = {};
+	OverscanDimensions PalOverscan = {};
+};
+
+struct Atari7800Config
+{
+	ControllerConfig Port1;
+	ControllerConfig Port2;
+	ControllerConfig Switches;
+
+	//Use the controllers that each game was made for
+	bool AutoDetectControllers = true;
+	bool AllowInvalidInput = false;
+
+	//Position of the console's switches at power on
+	bool LeftDifficultyA = false;
+	bool RightDifficultyA = false;
+
+	ConsoleRegion Region = ConsoleRegion::Auto;
+	RamState RamPowerOnState = RamState::AllZeros;
+
+	uint32_t ChannelVolumes[2] = { 100, 100 };
+	uint32_t PokeyVolume = 100;
+
+	OverscanDimensions NtscOverscan = {};
+	OverscanDimensions PalOverscan = {};
+};
+
+struct LynxConfig
+{
+	ControllerConfig Controller;
+
+	bool UseBootRom = false;
+	RamState RamPowerOnState = RamState::Random;
+
+	//Some games are played with the console held on its side
+	bool AutoRotate = true;
+	bool BlendFrames = false;
+
+	bool EnableLowPassFilter = true;
+	uint32_t ChannelVolumes[4] = { 100, 100, 100, 100 };
+};
+
+enum class NdsScreenLayout
+{
+	Vertical = 0,
+	Horizontal = 1
+};
+
+//Same values as NdsLanguage in MelonDS/Interface/NdsCore.h
+enum class NdsConfigLanguage
+{
+	Japanese = 0,
+	English = 1,
+	French = 2,
+	German = 3,
+	Italian = 4,
+	Spanish = 5
+};
+
+struct NdsConfig
+{
+	ControllerConfig Controller;
+
+	NdsScreenLayout ScreenLayout = NdsScreenLayout::Vertical;
+	bool BlendFrames = false;
+	bool EnableThreaded3D = true;
+	bool AllowInvalidInput = false;
+
+	//The settings of the console's owner, used by the games
+	NdsConfigLanguage Language = NdsConfigLanguage::English;
+	uint8_t FavoriteColor = 0;
+	uint8_t BirthdayMonth = 1;
+	uint8_t BirthdayDay = 1;
+};
+
+//Same values as SaturnRegion in BeetleSaturn/Interface/SaturnCore.h
+enum class SaturnConfigRegion
+{
+	Auto = 0,
+	Japan = 1,
+	AsiaNtsc = 2,
+	NorthAmerica = 4,
+	LatinAmericaNtsc = 5,
+	Korea = 6,
+	AsiaPal = 10,
+	Europe = 12,
+	LatinAmericaPal = 13
+};
+
+//Same values as SaturnCartridgeType in BeetleSaturn/Interface/SaturnCore.h
+enum class SaturnConfigCartridge
+{
+	Auto = 0,
+	None = 1,
+	BackupRam = 2,
+	Ram1M = 3,
+	Ram4M = 4
+};
+
+//Same values as SaturnCacheMode in BeetleSaturn/Interface/SaturnCore.h
+enum class SaturnConfigCacheMode
+{
+	Auto = 0,
+	Fast = 1,
+	Accurate = 2
+};
+
+//Same values as SaturnLanguage in BeetleSaturn/Interface/SaturnCore.h
+enum class SaturnConfigLanguage
+{
+	English = 0,
+	German = 1,
+	French = 2,
+	Spanish = 3,
+	Italian = 4,
+	Japanese = 5
+};
+
+//Same values as SaturnDeinterlaceMode in BeetleSaturn/Interface/SaturnCore.h
+enum class SaturnConfigDeinterlaceMode
+{
+	Weave = 0,
+	Bob = 1,
+	Blend = 2,
+	Progressive = 3
+};
+
+struct SaturnConfig
+{
+	ControllerConfig Port1;
+	ControllerConfig Port2;
+
+	SaturnConfigRegion Region = SaturnConfigRegion::Auto;
+	SaturnConfigCartridge Cartridge = SaturnConfigCartridge::Auto;
+	SaturnConfigCacheMode CacheMode = SaturnConfigCacheMode::Auto;
+	SaturnConfigLanguage Language = SaturnConfigLanguage::English;
+	SaturnConfigDeinterlaceMode DeinterlaceMode = SaturnConfigDeinterlaceMode::Weave;
+
+	bool TransparentMeshes = false;
+	bool BlendPixels = false;
+	bool BlendFrames = false;
+};
+
 struct AudioPlayerConfig
 {
 	uint32_t Volume = 100;
@@ -981,6 +1187,12 @@ struct DebugConfig
 	GbaDisassemblyMode GbaDisMode = {};
 
 	bool WsBreakOnInvalidOpCode = false;
+
+	bool AtariBreakOnBrk = false;
+	bool AtariBreakOnUnofficialOpCode = false;
+
+	bool LynxBreakOnBrk = false;
+	bool LynxBreakOnUnofficialOpCode = false;
 
 	bool ScriptAllowIoOsAccess = false;
 	bool ScriptAllowNetworkAccess = false;
@@ -1232,4 +1444,13 @@ enum class DebuggerFlags
 	McdM68kDebuggerEnabled = (1 << 15),
 	M32xMasterDebuggerEnabled = (1 << 16),
 	M32xSlaveDebuggerEnabled = (1 << 17),
+	AtariDebuggerEnabled = (1 << 18),
+	LynxDebuggerEnabled = (1 << 19),
+	NdsArm9DebuggerEnabled = (1 << 20),
+	NdsArm7DebuggerEnabled = (1 << 21),
+	ProcessorToolsEnabled = (1 << 22), //DS, Saturn: another window needs to know each instruction (profiler, etc.)
+	SaturnMasterDebuggerEnabled = (1 << 23),
+	SaturnSlaveDebuggerEnabled = (1 << 24),
+	SaturnM68kDebuggerEnabled = (1 << 25),
+	SaturnProcessorToolsEnabled = (1 << 26), //Another window needs to know each instruction (profiler, etc.)
 };

@@ -79,6 +79,10 @@ Frame numbers are 1-based (entry `"1"` applies to the first emulated frame); por
 | SMS | UP DOWN LEFT RIGHT 1 2 PAUSE |
 | PC Engine | UP DOWN LEFT RIGHT RUN SELECT I II |
 | Mega Drive | UP DOWN LEFT RIGHT START A B C X Y Z MODE |
+| Atari 2600 | UP DOWN LEFT RIGHT FIRE (ports 1-2: joysticks), SELECT RESET BW LEFTA RIGHTA (port 7: the console's switches) |
+| Atari 7800 | UP DOWN LEFT RIGHT 1 2 (ports 1-2), SELECT RESET PAUSE LEFTA RIGHTA (port 7: the console's switches) |
+| Atari Lynx | UP DOWN LEFT RIGHT A B OPTION1 OPTION2 PAUSE |
+| Nintendo DS | UP DOWN LEFT RIGHT A B X Y L R START SELECT, TOUCH:x,y (position on the touch screen, e.g. `TOUCH:128,96`), MIC (noise), LID (closed console) |
 
 `#n` sets controller bit `n` directly for any device.
 

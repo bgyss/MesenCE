@@ -250,6 +250,8 @@ namespace Mesen.Debugger.ViewModels
 				CpuType.Gba => Config.GbaConfig,
 				CpuType.Ws => Config.WsConfig,
 				CpuType.MdM68k => Config.MdConfig,
+				CpuType.Atari => Config.AtariConfig,
+				CpuType.Lynx => Config.LynxConfig,
 				_ => throw new Exception("Invalid cpu type")
 			};
 		}
@@ -311,6 +313,9 @@ namespace Mesen.Debugger.ViewModels
 			}
 		}
 
+		//Width of a clock of the video chip: the 7800's clock is twice as fast as the 2600's
+		private static int AtariCycleWidth => MainWindowViewModel.Instance.RomInfo.Format == RomFormat.Atari7800 ? 1 : 2;
+
 		private PixelPoint GetEventLocation(DebugEventInfo evt)
 		{
 			return CpuType switch {
@@ -322,6 +327,8 @@ namespace Mesen.Debugger.ViewModels
 				CpuType.Gba => new PixelPoint(evt.Cycle, evt.Scanline * 4),
 				CpuType.Ws => new PixelPoint(evt.Cycle * 2, evt.Scanline * 2),
 				CpuType.MdM68k => new PixelPoint(evt.Cycle / 4, evt.Scanline * 2),
+				CpuType.Atari => new PixelPoint(evt.Cycle * AtariCycleWidth, evt.Scanline * 2),
+				CpuType.Lynx => new PixelPoint(evt.Cycle * 2, evt.Scanline * 2),
 				_ => throw new Exception("Invalid cpu type")
 			};
 		}
@@ -379,8 +386,15 @@ namespace Mesen.Debugger.ViewModels
 					break;
 
 				case CpuType.Ws:
+				case CpuType.Lynx:
 					result.X = p.X / 2 * 2;
 					xPos = result.X / 2;
+					yPos = result.Y / 2;
+					break;
+
+				case CpuType.Atari:
+					xPos = p.X / AtariCycleWidth;
+					result.X = xPos * AtariCycleWidth;
 					yPos = result.Y / 2;
 					break;
 
@@ -418,6 +432,10 @@ namespace Mesen.Debugger.ViewModels
 				DebugApi.SetEventViewerConfig(CpuType, wsCfg.ToInterop());
 			} else if(ConsoleConfig is MdEventViewerConfig mdCfg) {
 				DebugApi.SetEventViewerConfig(CpuType, mdCfg.ToInterop());
+			} else if(ConsoleConfig is AtariEventViewerConfig atariCfg) {
+				DebugApi.SetEventViewerConfig(CpuType, atariCfg.ToInterop());
+			} else if(ConsoleConfig is LynxEventViewerConfig lynxCfg) {
+				DebugApi.SetEventViewerConfig(CpuType, lynxCfg.ToInterop());
 			}
 		}
 

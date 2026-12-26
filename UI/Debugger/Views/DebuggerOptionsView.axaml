@@ -254,6 +254,26 @@
 					Content="{l:Translate chkBreakOnUndefinedOpCode}"
 				/>
 			</StackPanel>
+			<StackPanel IsVisible="{Binding IsAtari}">
+				<CheckBox
+					IsChecked="{Binding Config.Atari.BreakOnBrk}"
+					Content="{l:Translate chkBreakOnBrk}"
+				/>
+				<CheckBox
+					IsChecked="{Binding Config.Atari.BreakOnUnofficialOpCode}"
+					Content="{l:Translate chkBreakOnUnofficialOpCode}"
+				/>
+			</StackPanel>
+			<StackPanel IsVisible="{Binding IsLynx}">
+				<CheckBox
+					IsChecked="{Binding Config.Lynx.BreakOnBrk}"
+					Content="{l:Translate chkBreakOnBrk}"
+				/>
+				<CheckBox
+					IsChecked="{Binding Config.Lynx.BreakOnUnofficialOpCode}"
+					Content="{l:Translate chkBreakOnUnofficialOpCode}"
+				/>
+			</StackPanel>
 			<Rectangle  IsVisible="{Binding HasSpecificBreakOptions}" Stroke="#AAA" Height="1" StrokeThickness="1" HorizontalAlignment="Stretch" Margin="0 2" />
 			<CheckBox
 				IsChecked="{Binding Config.BreakOnUninitRead}"

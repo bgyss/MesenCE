@@ -30,6 +30,18 @@ namespace Mesen.Debugger.Labels
 				SetGbaDefaultLabels();
 			} else if(cpuTypes.Contains(CpuType.Ws)) {
 				SetWsDefaultLabels();
+			} else if(cpuTypes.Contains(CpuType.Atari)) {
+				if(EmuApi.GetRomInfo().Format == RomFormat.Atari7800) {
+					SetAtari7800DefaultLabels();
+				} else {
+					SetAtari2600DefaultLabels();
+				}
+			} else if(cpuTypes.Contains(CpuType.Lynx)) {
+				SetLynxDefaultLabels();
+			} else if(cpuTypes.Contains(CpuType.NdsArm9)) {
+				SetNdsDefaultLabels();
+			} else if(cpuTypes.Contains(CpuType.SaturnMaster)) {
+				SetSaturnDefaultLabels();
 			}
 		}
 
@@ -674,6 +686,770 @@ namespace Mesen.Debugger.Labels
 			addLabel(0x3A, 2, "WS_SCR_PAL_13_PORT", "Palette 13 (sprite palette 5).");
 			addLabel(0x3C, 2, "WS_SCR_PAL_14_PORT", "Palette 14 (sprite palette 6).");
 			addLabel(0x3E, 2, "WS_SCR_PAL_15_PORT", "Palette 15 (sprite palette 7).");
+		}
+
+		private static void SetNdsDefaultLabels()
+		{
+			Action<MemoryType, uint, uint, string, string> addLabel = (memType, addr, length, label, desc) => {
+				LabelManager.SetLabel(new CodeLabel() {
+					Address = 0x4000000 | addr,
+					Length = length,
+					MemoryType = memType,
+					Label = label,
+					Comment = desc
+				}, false);
+			};
+			Action<uint, uint, string, string> addArm9Label = (addr, length, label, desc) => addLabel(MemoryType.NdsArm9Memory, addr, length, label, desc);
+
+			//The names must be different for each processor
+			Action<uint, uint, string, string> addArm7Label = (addr, length, label, desc) => addLabel(MemoryType.NdsArm7Memory, addr, length, label, desc);
+
+			//Both 2D engines
+			foreach((uint start, string suffix, string engine) in new[] { (0x0000u, "", "Engine A"), (0x1000u, "_SUB", "Engine B") }) {
+				addArm9Label(start | 0x000, 4, "DISPCNT" + suffix, $"{engine}: Display Control");
+				for(uint i = 0; i < 4; i++) {
+					addArm9Label(start | (0x008 + i * 2), 2, $"BG{i}CNT{suffix}", $"{engine}: BG{i} Control");
+					addArm9Label(start | (0x010 + i * 4), 2, $"BG{i}HOFS{suffix}", $"{engine}: BG{i} X Scroll Offset");
+					addArm9Label(start | (0x012 + i * 4), 2, $"BG{i}VOFS{suffix}", $"{engine}: BG{i} Y Scroll Offset");
+				}
+				for(uint i = 2; i < 4; i++) {
+					uint bg = start | (i * 0x10);
+					addArm9Label(bg | 0x00, 2, $"BG{i}PA{suffix}", $"{engine}: BG{i} Rotation/Scaling A");
+					addArm9Label(bg | 0x02, 2, $"BG{i}PB{suffix}", $"{engine}: BG{i} Rotation/Scaling B");
+					addArm9Label(bg | 0x04, 2, $"BG{i}PC{suffix}", $"{engine}: BG{i} Rotation/Scaling C");
+					addArm9Label(bg | 0x06, 2, $"BG{i}PD{suffix}", $"{engine}: BG{i} Rotation/Scaling D");
+					addArm9Label(bg | 0x08, 4, $"BG{i}X{suffix}", $"{engine}: BG{i} Rotation/Scaling X Reference");
+					addArm9Label(bg | 0x0C, 4, $"BG{i}Y{suffix}", $"{engine}: BG{i} Rotation/Scaling Y Reference");
+				}
+				addArm9Label(start | 0x040, 2, "WIN0H" + suffix, $"{engine}: Window 0 X Range");
+				addArm9Label(start | 0x042, 2, "WIN1H" + suffix, $"{engine}: Window 1 X Range");
+				addArm9Label(start | 0x044, 2, "WIN0V" + suffix, $"{engine}: Window 0 Y Range");
+				addArm9Label(start | 0x046, 2, "WIN1V" + suffix, $"{engine}: Window 1 Y Range");
+				addArm9Label(start | 0x048, 2, "WININ" + suffix, $"{engine}: Inside of Windows 0 and 1");
+				addArm9Label(start | 0x04A, 2, "WINOUT" + suffix, $"{engine}: Outside of Windows and Object Window");
+				addArm9Label(start | 0x04C, 2, "MOSAIC" + suffix, $"{engine}: Mosaic Size");
+				addArm9Label(start | 0x050, 2, "BLDCNT" + suffix, $"{engine}: Color Special Effects");
+				addArm9Label(start | 0x052, 2, "BLDALPHA" + suffix, $"{engine}: Alpha Blending Coefficients");
+				addArm9Label(start | 0x054, 2, "BLDY" + suffix, $"{engine}: Brightness Coefficient");
+				addArm9Label(start | 0x06C, 2, "MASTER_BRIGHT" + suffix, $"{engine}: Master Brightness");
+			}
+
+			addArm9Label(0x060, 2, "DISP3DCNT", "3D Display Control");
+			addArm9Label(0x064, 4, "DISPCAPCNT", "Display Capture Control");
+			addArm9Label(0x068, 4, "DISP_MMEM_FIFO", "Main Memory Display FIFO");
+
+			//Registers of both processors
+			foreach((Action<uint, uint, string, string> add, string suffix) in new[] { (addArm9Label, ""), (addArm7Label, "_ARM7") }) {
+				add(0x004, 2, "DISPSTAT" + suffix, "Display Status and Interrupts");
+				add(0x006, 2, "VCOUNT" + suffix, "Current Line");
+				for(uint i = 0; i < 4; i++) {
+					add(0x0B0 + i * 12, 4, $"DMA{i}SAD{suffix}", $"DMA {i} Source Address");
+					add(0x0B4 + i * 12, 4, $"DMA{i}DAD{suffix}", $"DMA {i} Destination Address");
+					add(0x0B8 + i * 12, 4, $"DMA{i}CNT{suffix}", $"DMA {i} Word Count and Control");
+					add(0x100 + i * 4, 2, $"TM{i}CNT_L{suffix}", $"Timer {i} Counter/Reload");
+					add(0x102 + i * 4, 2, $"TM{i}CNT_H{suffix}", $"Timer {i} Control");
+				}
+				add(0x130, 2, "KEYINPUT" + suffix, "Key Status (0 = pressed)");
+				add(0x132, 2, "KEYCNT" + suffix, "Key Interrupt Control");
+				add(0x180, 2, "IPCSYNC" + suffix, "Communication Between the Processors: Synchronization");
+				add(0x184, 2, "IPCFIFOCNT" + suffix, "Communication Between the Processors: FIFO Control");
+				add(0x188, 4, "IPCFIFOSEND" + suffix, "Communication Between the Processors: Send");
+				add(0x1A0, 2, "AUXSPICNT" + suffix, "Save Memory (SPI) Control");
+				add(0x1A2, 2, "AUXSPIDATA" + suffix, "Save Memory (SPI) Data");
+				add(0x1A4, 4, "ROMCTRL" + suffix, "Game Card Control");
+				add(0x1A8, 8, "CARD_COMMAND" + suffix, "Game Card Command");
+				add(0x208, 4, "IME" + suffix, "Interrupt Master Enable");
+				add(0x210, 4, "IE" + suffix, "Interrupt Enable");
+				add(0x214, 4, "IF" + suffix, "Interrupt Flags (write 1 to clear)");
+				add(0x300, 1, "POSTFLG" + suffix, "Start Flag");
+				add(0x100000, 4, "IPCFIFORECV" + suffix, "Communication Between the Processors: Receive");
+				add(0x100010, 4, "CARD_DATA" + suffix, "Game Card Data");
+			}
+
+			//ARM9: memory control, division and square root
+			for(uint i = 0; i < 4; i++) {
+				addArm9Label(0x0E0 + i * 4, 4, $"DMA{i}FILL", $"DMA {i} Filling Data");
+			}
+			addArm9Label(0x204, 2, "EXMEMCNT", "External Memory Control");
+			addArm9Label(0x240, 1, "VRAMCNT_A", "VRAM Bank A Control");
+			addArm9Label(0x241, 1, "VRAMCNT_B", "VRAM Bank B Control");
+			addArm9Label(0x242, 1, "VRAMCNT_C", "VRAM Bank C Control");
+			addArm9Label(0x243, 1, "VRAMCNT_D", "VRAM Bank D Control");
+			addArm9Label(0x244, 1, "VRAMCNT_E", "VRAM Bank E Control");
+			addArm9Label(0x245, 1, "VRAMCNT_F", "VRAM Bank F Control");
+			addArm9Label(0x246, 1, "VRAMCNT_G", "VRAM Bank G Control");
+			addArm9Label(0x247, 1, "WRAMCNT", "Shared Work RAM Control");
+			addArm9Label(0x248, 1, "VRAMCNT_H", "VRAM Bank H Control");
+			addArm9Label(0x249, 1, "VRAMCNT_I", "VRAM Bank I Control");
+			addArm9Label(0x280, 2, "DIVCNT", "Division Control");
+			addArm9Label(0x290, 8, "DIV_NUMER", "Division Numerator");
+			addArm9Label(0x298, 8, "DIV_DENOM", "Division Denominator");
+			addArm9Label(0x2A0, 8, "DIV_RESULT", "Division Quotient");
+			addArm9Label(0x2A8, 8, "DIVREM_RESULT", "Division Remainder");
+			addArm9Label(0x2B0, 2, "SQRTCNT", "Square Root Control");
+			addArm9Label(0x2B4, 4, "SQRT_RESULT", "Square Root Result");
+			addArm9Label(0x2B8, 8, "SQRT_PARAM", "Square Root Parameter");
+			addArm9Label(0x304, 2, "POWCNT1", "Graphics Power Control");
+
+			//ARM9: 3D engine
+			addArm9Label(0x320, 1, "RDLINES_COUNT", "Rendered Line Count");
+			addArm9Label(0x330, 16, "EDGE_COLOR", "Edge Colors");
+			addArm9Label(0x340, 1, "ALPHA_TEST_REF", "Alpha Test Reference");
+			addArm9Label(0x350, 4, "CLEAR_COLOR", "Clear Color and Attributes");
+			addArm9Label(0x354, 2, "CLEAR_DEPTH", "Clear Depth");
+			addArm9Label(0x356, 2, "CLRIMAGE_OFFSET", "Rear Plane Bitmap Scroll Offsets");
+			addArm9Label(0x358, 4, "FOG_COLOR", "Fog Color");
+			addArm9Label(0x35C, 2, "FOG_OFFSET", "Fog Depth Offset");
+			addArm9Label(0x360, 32, "FOG_TABLE", "Fog Density Table");
+			addArm9Label(0x380, 64, "TOON_TABLE", "Toon Color Table");
+			addArm9Label(0x400, 64, "GXFIFO", "3D Commands (FIFO)");
+			addArm9Label(0x440, 4, "MTX_MODE", "3D Command: Set Matrix Mode");
+			addArm9Label(0x444, 4, "MTX_PUSH", "3D Command: Push Matrix");
+			addArm9Label(0x448, 4, "MTX_POP", "3D Command: Pop Matrix");
+			addArm9Label(0x44C, 4, "MTX_STORE", "3D Command: Store Matrix");
+			addArm9Label(0x450, 4, "MTX_RESTORE", "3D Command: Restore Matrix");
+			addArm9Label(0x454, 4, "MTX_IDENTITY", "3D Command: Load Unit Matrix");
+			addArm9Label(0x458, 4, "MTX_LOAD_4X4", "3D Command: Load 4x4 Matrix");
+			addArm9Label(0x45C, 4, "MTX_LOAD_4X3", "3D Command: Load 4x3 Matrix");
+			addArm9Label(0x460, 4, "MTX_MULT_4X4", "3D Command: Multiply by 4x4 Matrix");
+			addArm9Label(0x464, 4, "MTX_MULT_4X3", "3D Command: Multiply by 4x3 Matrix");
+			addArm9Label(0x468, 4, "MTX_MULT_3X3", "3D Command: Multiply by 3x3 Matrix");
+			addArm9Label(0x46C, 4, "MTX_SCALE", "3D Command: Multiply by Scale Matrix");
+			addArm9Label(0x470, 4, "MTX_TRANS", "3D Command: Multiply by Translation Matrix");
+			addArm9Label(0x480, 4, "COLOR", "3D Command: Vertex Color");
+			addArm9Label(0x484, 4, "NORMAL", "3D Command: Normal Vector");
+			addArm9Label(0x488, 4, "TEXCOORD", "3D Command: Texture Coordinates");
+			addArm9Label(0x48C, 4, "VTX_16", "3D Command: Vertex (16-bit)");
+			addArm9Label(0x490, 4, "VTX_10", "3D Command: Vertex (10-bit)");
+			addArm9Label(0x494, 4, "VTX_XY", "3D Command: Vertex X, Y");
+			addArm9Label(0x498, 4, "VTX_XZ", "3D Command: Vertex X, Z");
+			addArm9Label(0x49C, 4, "VTX_YZ", "3D Command: Vertex Y, Z");
+			addArm9Label(0x4A0, 4, "VTX_DIFF", "3D Command: Vertex (difference)");
+			addArm9Label(0x4A4, 4, "POLYGON_ATTR", "3D Command: Polygon Attributes");
+			addArm9Label(0x4A8, 4, "TEXIMAGE_PARAM", "3D Command: Texture Parameters");
+			addArm9Label(0x4AC, 4, "PLTT_BASE", "3D Command: Texture Palette Address");
+			addArm9Label(0x4C0, 4, "DIF_AMB", "3D Command: Diffuse/Ambient Reflection");
+			addArm9Label(0x4C4, 4, "SPE_EMI", "3D Command: Specular Reflection and Emission");
+			addArm9Label(0x4C8, 4, "LIGHT_VECTOR", "3D Command: Light Direction");
+			addArm9Label(0x4CC, 4, "LIGHT_COLOR", "3D Command: Light Color");
+			addArm9Label(0x4D0, 4, "SHININESS", "3D Command: Specular Reflection Table");
+			addArm9Label(0x500, 4, "BEGIN_VTXS", "3D Command: Start of Vertex List");
+			addArm9Label(0x504, 4, "END_VTXS", "3D Command: End of Vertex List");
+			addArm9Label(0x540, 4, "SWAP_BUFFERS", "3D Command: Swap the Rendering Engine's Buffers");
+			addArm9Label(0x580, 4, "VIEWPORT", "3D Command: Viewport");
+			addArm9Label(0x5C0, 4, "BOX_TEST", "3D Command: Box Culling Test");
+			addArm9Label(0x5C4, 4, "POS_TEST", "3D Command: Position Test");
+			addArm9Label(0x5C8, 4, "VEC_TEST", "3D Command: Vector Test");
+			addArm9Label(0x600, 4, "GXSTAT", "3D Engine Status");
+			addArm9Label(0x604, 4, "RAM_COUNT", "Polygon and Vertex Counts");
+			addArm9Label(0x610, 2, "DISP_1DOT_DEPTH", "1-Dot Polygon Display Depth");
+			addArm9Label(0x620, 16, "POS_RESULT", "Position Test Result");
+			addArm9Label(0x630, 6, "VEC_RESULT", "Vector Test Result");
+			addArm9Label(0x640, 64, "CLIPMTX_RESULT", "Clip Matrix");
+			addArm9Label(0x680, 36, "VECMTX_RESULT", "Directional Vector Matrix");
+
+			//ARM7
+			addArm7Label(0x134, 2, "RCNT", "Debug Port Control");
+			addArm7Label(0x136, 1, "EXTKEYIN", "Keys X, Y, Pen and Lid (0 = pressed)");
+			addArm7Label(0x138, 1, "RTC", "Clock");
+			addArm7Label(0x1C0, 2, "SPICNT", "Power Management, Firmware and Touch Screen (SPI) Control");
+			addArm7Label(0x1C2, 2, "SPIDATA", "Power Management, Firmware and Touch Screen (SPI) Data");
+			addArm7Label(0x204, 2, "EXMEMSTAT", "External Memory Status");
+			addArm7Label(0x206, 2, "WIFIWAITCNT", "Wi-Fi Wait Control");
+			addArm7Label(0x240, 1, "VRAMSTAT", "VRAM Banks of the ARM7");
+			addArm7Label(0x241, 1, "WRAMSTAT", "Shared Work RAM Status");
+			addArm7Label(0x301, 1, "HALTCNT", "Halt Control");
+			addArm7Label(0x304, 2, "POWCNT2", "Sound and Wi-Fi Power Control");
+			addArm7Label(0x308, 4, "BIOSPROT", "BIOS Protection Address");
+			for(uint i = 0; i < 16; i++) {
+				addArm7Label(0x400 + i * 16, 4, $"SOUND{i}CNT", $"Sound Channel {i} Control");
+				addArm7Label(0x404 + i * 16, 4, $"SOUND{i}SAD", $"Sound Channel {i} Source Address");
+				addArm7Label(0x408 + i * 16, 2, $"SOUND{i}TMR", $"Sound Channel {i} Timer");
+				addArm7Label(0x40A + i * 16, 2, $"SOUND{i}PNT", $"Sound Channel {i} Loop Start");
+				addArm7Label(0x40C + i * 16, 4, $"SOUND{i}LEN", $"Sound Channel {i} Length");
+			}
+			addArm7Label(0x500, 2, "SOUNDCNT", "Sound Control");
+			addArm7Label(0x504, 2, "SOUNDBIAS", "Sound Bias");
+			addArm7Label(0x508, 1, "SNDCAP0CNT", "Sound Capture 0 Control");
+			addArm7Label(0x509, 1, "SNDCAP1CNT", "Sound Capture 1 Control");
+			addArm7Label(0x510, 4, "SNDCAP0DAD", "Sound Capture 0 Destination Address");
+			addArm7Label(0x514, 2, "SNDCAP0LEN", "Sound Capture 0 Length");
+			addArm7Label(0x518, 4, "SNDCAP1DAD", "Sound Capture 1 Destination Address");
+			addArm7Label(0x51C, 2, "SNDCAP1LEN", "Sound Capture 1 Length");
+		}
+
+		private static void SetSaturnDefaultLabels()
+		{
+			//The names must be different for each processor
+			SetSaturnSh2Labels(MemoryType.SaturnMasterMemory, "");
+			SetSaturnSh2Labels(MemoryType.SaturnSlaveMemory, "_SLAVE");
+			SetSaturnSoundLabels(MemoryType.SaturnM68kMemory, 0x100000, "_68K");
+		}
+
+		private static void AddSaturnLabel(MemoryType memType, uint addr, uint length, string label, string desc)
+		{
+			LabelManager.SetLabel(new CodeLabel() {
+				Address = addr,
+				Length = length,
+				MemoryType = memType,
+				Label = label,
+				Comment = desc
+			}, false);
+		}
+
+		private static void SetSaturnSh2Labels(MemoryType memType, string suffix)
+		{
+			Action<uint, uint, string, string> addLabel = (addr, length, label, desc) => AddSaturnLabel(memType, addr, length, label + suffix, desc);
+
+			//SMPC: 8-bit registers at odd addresses
+			for(uint i = 0; i < 7; i++) {
+				addLabel(0x00100001 + i * 2, 1, $"SMPC_IREG{i}", $"System Manager: Input Register {i}");
+			}
+			addLabel(0x0010001F, 1, "SMPC_COMREG", "System Manager: Command");
+			for(uint i = 0; i < 32; i++) {
+				addLabel(0x00100021 + i * 2, 1, $"SMPC_OREG{i}", $"System Manager: Output Register {i}");
+			}
+			addLabel(0x00100061, 1, "SMPC_SR", "System Manager: Status");
+			addLabel(0x00100063, 1, "SMPC_SF", "System Manager: Status Flag (1 = busy)");
+			addLabel(0x00100075, 1, "SMPC_PDR1", "Port Data (port 1)");
+			addLabel(0x00100077, 1, "SMPC_PDR2", "Port Data (port 2)");
+			addLabel(0x00100079, 1, "SMPC_DDR1", "Port Direction (port 1)");
+			addLabel(0x0010007B, 1, "SMPC_DDR2", "Port Direction (port 2)");
+			addLabel(0x0010007D, 1, "SMPC_IOSEL", "Ports: Direct or System Manager Mode");
+			addLabel(0x0010007F, 1, "SMPC_EXLE", "Ports: External Latch Enable (light gun)");
+
+			//A write starts the input capture of a processor's timer
+			addLabel(0x01000000, 2, "SLAVE_FTI", "Input Capture of the Slave SH-2's Timer");
+			addLabel(0x01800000, 2, "MASTER_FTI", "Input Capture of the Master SH-2's Timer");
+
+			//CD block
+			addLabel(0x05890000, 4, "CD_DATA", "CD Block: Data Transfer");
+			addLabel(0x05890008, 2, "CD_HIRQ", "CD Block: Interrupt Request");
+			addLabel(0x0589000C, 2, "CD_HIRQMASK", "CD Block: Interrupt Mask");
+			for(uint i = 0; i < 4; i++) {
+				addLabel(0x05890018 + i * 4, 2, $"CD_CR{i + 1}", $"CD Block: Command/Response {i + 1}");
+			}
+
+			SetSaturnSoundLabels(memType, 0x05B00000, suffix);
+
+			//VDP1
+			(uint offset, string label, string desc)[] vdp1 = [
+				(0x00, "TVMR", "TV Mode"),
+				(0x02, "FBCR", "Frame Buffer Switch Mode"),
+				(0x04, "PTMR", "Drawing Start"),
+				(0x06, "EWDR", "Erase/Write Data"),
+				(0x08, "EWLR", "Erase/Write Upper Left Corner"),
+				(0x0A, "EWRR", "Erase/Write Lower Right Corner"),
+				(0x0C, "ENDR", "Drawing Stop"),
+				(0x10, "EDSR", "Drawing End Status"),
+				(0x12, "LOPR", "Last Command Address"),
+				(0x14, "COPR", "Current Command Address"),
+				(0x16, "MODR", "Mode Status")
+			];
+			foreach((uint offset, string label, string desc) in vdp1) {
+				addLabel(0x05D00000 + offset, 2, "VDP1_" + label, "VDP1: " + desc);
+			}
+
+			//VDP2
+			(uint offset, string label, string desc)[] vdp2 = [
+				(0x000, "TVMD", "TV Screen Mode"),
+				(0x002, "EXTEN", "External Signal Enable"),
+				(0x004, "TVSTAT", "Screen Status"),
+				(0x006, "VRSIZE", "VRAM Size"),
+				(0x008, "HCNT", "H Counter"),
+				(0x00A, "VCNT", "V Counter"),
+				(0x00E, "RAMCTL", "RAM Control"),
+				(0x010, "CYCA0L", "VRAM Cycle Pattern (bank A0, T0-T3)"),
+				(0x012, "CYCA0U", "VRAM Cycle Pattern (bank A0, T4-T7)"),
+				(0x014, "CYCA1L", "VRAM Cycle Pattern (bank A1, T0-T3)"),
+				(0x016, "CYCA1U", "VRAM Cycle Pattern (bank A1, T4-T7)"),
+				(0x018, "CYCB0L", "VRAM Cycle Pattern (bank B0, T0-T3)"),
+				(0x01A, "CYCB0U", "VRAM Cycle Pattern (bank B0, T4-T7)"),
+				(0x01C, "CYCB1L", "VRAM Cycle Pattern (bank B1, T0-T3)"),
+				(0x01E, "CYCB1U", "VRAM Cycle Pattern (bank B1, T4-T7)"),
+				(0x020, "BGON", "Screen Display Enable"),
+				(0x022, "MZCTL", "Mosaic Control"),
+				(0x024, "SFSEL", "Special Function Code Select"),
+				(0x026, "SFCODE", "Special Function Code"),
+				(0x028, "CHCTLA", "Character Control (NBG0, NBG1)"),
+				(0x02A, "CHCTLB", "Character Control (NBG2, NBG3, RBG0)"),
+				(0x02C, "BMPNA", "Bitmap Palette Number (NBG0, NBG1)"),
+				(0x02E, "BMPNB", "Bitmap Palette Number (RBG0)"),
+				(0x030, "PNCN0", "Pattern Name Control (NBG0)"),
+				(0x032, "PNCN1", "Pattern Name Control (NBG1)"),
+				(0x034, "PNCN2", "Pattern Name Control (NBG2)"),
+				(0x036, "PNCN3", "Pattern Name Control (NBG3)"),
+				(0x038, "PNCR", "Pattern Name Control (RBG0)"),
+				(0x03A, "PLSZ", "Plane Size"),
+				(0x03C, "MPOFN", "Map Offset (NBG0-NBG3)"),
+				(0x03E, "MPOFR", "Map Offset (rotation parameters A and B)"),
+				(0x040, "MPABN0", "Map (NBG0, planes A and B)"),
+				(0x042, "MPCDN0", "Map (NBG0, planes C and D)"),
+				(0x044, "MPABN1", "Map (NBG1, planes A and B)"),
+				(0x046, "MPCDN1", "Map (NBG1, planes C and D)"),
+				(0x048, "MPABN2", "Map (NBG2, planes A and B)"),
+				(0x04A, "MPCDN2", "Map (NBG2, planes C and D)"),
+				(0x04C, "MPABN3", "Map (NBG3, planes A and B)"),
+				(0x04E, "MPCDN3", "Map (NBG3, planes C and D)"),
+				(0x090, "SCXN2", "Scroll X (NBG2)"),
+				(0x092, "SCYN2", "Scroll Y (NBG2)"),
+				(0x094, "SCXN3", "Scroll X (NBG3)"),
+				(0x096, "SCYN3", "Scroll Y (NBG3)"),
+				(0x098, "ZMCTL", "Reduction Enable"),
+				(0x09A, "SCRCTL", "Line and Vertical Cell Scroll Control"),
+				(0x09C, "VCSTAU", "Vertical Cell Scroll Table Address (upper)"),
+				(0x09E, "VCSTAL", "Vertical Cell Scroll Table Address (lower)"),
+				(0x0A0, "LSTA0U", "Line Scroll Table Address (NBG0, upper)"),
+				(0x0A2, "LSTA0L", "Line Scroll Table Address (NBG0, lower)"),
+				(0x0A4, "LSTA1U", "Line Scroll Table Address (NBG1, upper)"),
+				(0x0A6, "LSTA1L", "Line Scroll Table Address (NBG1, lower)"),
+				(0x0A8, "LCTAU", "Line Color Screen Table Address (upper)"),
+				(0x0AA, "LCTAL", "Line Color Screen Table Address (lower)"),
+				(0x0AC, "BKTAU", "Back Screen Table Address (upper)"),
+				(0x0AE, "BKTAL", "Back Screen Table Address (lower)"),
+				(0x0B0, "RPMD", "Rotation Parameter Mode"),
+				(0x0B2, "RPRCTL", "Rotation Parameter Read Control"),
+				(0x0B4, "KTCTL", "Coefficient Table Control"),
+				(0x0B6, "KTAOF", "Coefficient Table Address Offset"),
+				(0x0B8, "OVPNRA", "Screen-Over Pattern Name (rotation parameter A)"),
+				(0x0BA, "OVPNRB", "Screen-Over Pattern Name (rotation parameter B)"),
+				(0x0BC, "RPTAU", "Rotation Parameter Table Address (upper)"),
+				(0x0BE, "RPTAL", "Rotation Parameter Table Address (lower)"),
+				(0x0C0, "WPSX0", "Window 0 Start X"),
+				(0x0C2, "WPSY0", "Window 0 Start Y"),
+				(0x0C4, "WPEX0", "Window 0 End X"),
+				(0x0C6, "WPEY0", "Window 0 End Y"),
+				(0x0C8, "WPSX1", "Window 1 Start X"),
+				(0x0CA, "WPSY1", "Window 1 Start Y"),
+				(0x0CC, "WPEX1", "Window 1 End X"),
+				(0x0CE, "WPEY1", "Window 1 End Y"),
+				(0x0D0, "WCTLA", "Window Control (NBG0, NBG1)"),
+				(0x0D2, "WCTLB", "Window Control (NBG2, NBG3)"),
+				(0x0D4, "WCTLC", "Window Control (RBG0, sprites)"),
+				(0x0D6, "WCTLD", "Window Control (rotation parameters, color calculation)"),
+				(0x0D8, "LWTA0U", "Line Window Table Address (window 0, upper)"),
+				(0x0DA, "LWTA0L", "Line Window Table Address (window 0, lower)"),
+				(0x0DC, "LWTA1U", "Line Window Table Address (window 1, upper)"),
+				(0x0DE, "LWTA1L", "Line Window Table Address (window 1, lower)"),
+				(0x0E0, "SPCTL", "Sprite Control"),
+				(0x0E2, "SDCTL", "Shadow Control"),
+				(0x0E4, "CRAOFA", "Color RAM Address Offset (NBG0-NBG3)"),
+				(0x0E6, "CRAOFB", "Color RAM Address Offset (RBG0, sprites)"),
+				(0x0E8, "LNCLEN", "Line Color Screen Enable"),
+				(0x0EA, "SFPRMD", "Special Priority Mode"),
+				(0x0EC, "CCCTL", "Color Calculation Control"),
+				(0x0EE, "SFCCMD", "Special Color Calculation Mode"),
+				(0x0F0, "PRISA", "Priority (sprites 0 and 1)"),
+				(0x0F2, "PRISB", "Priority (sprites 2 and 3)"),
+				(0x0F4, "PRISC", "Priority (sprites 4 and 5)"),
+				(0x0F6, "PRISD", "Priority (sprites 6 and 7)"),
+				(0x0F8, "PRINA", "Priority (NBG0, NBG1)"),
+				(0x0FA, "PRINB", "Priority (NBG2, NBG3)"),
+				(0x0FC, "PRIR", "Priority (RBG0)"),
+				(0x100, "CCRSA", "Color Calculation Ratio (sprites 0 and 1)"),
+				(0x102, "CCRSB", "Color Calculation Ratio (sprites 2 and 3)"),
+				(0x104, "CCRSC", "Color Calculation Ratio (sprites 4 and 5)"),
+				(0x106, "CCRSD", "Color Calculation Ratio (sprites 6 and 7)"),
+				(0x108, "CCRNA", "Color Calculation Ratio (NBG0, NBG1)"),
+				(0x10A, "CCRNB", "Color Calculation Ratio (NBG2, NBG3)"),
+				(0x10C, "CCRR", "Color Calculation Ratio (RBG0)"),
+				(0x10E, "CCRLB", "Color Calculation Ratio (line color screen, back screen)"),
+				(0x110, "CLOFEN", "Color Offset Enable"),
+				(0x112, "CLOFSL", "Color Offset Select"),
+				(0x114, "COAR", "Color Offset A (red)"),
+				(0x116, "COAG", "Color Offset A (green)"),
+				(0x118, "COAB", "Color Offset A (blue)"),
+				(0x11A, "COBR", "Color Offset B (red)"),
+				(0x11C, "COBG", "Color Offset B (green)"),
+				(0x11E, "COBB", "Color Offset B (blue)")
+			];
+			foreach((uint offset, string label, string desc) in vdp2) {
+				addLabel(0x05F80000 + offset, 2, "VDP2_" + label, "VDP2: " + desc);
+			}
+			foreach((uint start, string name) in new[] { (0x050u, "A"), (0x060u, "B") }) {
+				string planes = "ABCDEFGHIJKLMNOP";
+				for(int i = 0; i < 8; i++) {
+					string plane = planes.Substring(i * 2, 2);
+					addLabel(0x05F80000 + start + (uint)i * 2, 2, $"VDP2_MP{plane}R{name}", $"VDP2: Map (rotation parameter {name}, planes {plane[0]} and {plane[1]})");
+				}
+			}
+			for(uint i = 0; i < 2; i++) {
+				uint start = 0x05F80070 + i * 0x10;
+				addLabel(start | 0x00, 2, $"VDP2_SCXIN{i}", $"VDP2: Scroll X (NBG{i}, integer part)");
+				addLabel(start | 0x02, 2, $"VDP2_SCXDN{i}", $"VDP2: Scroll X (NBG{i}, fraction)");
+				addLabel(start | 0x04, 2, $"VDP2_SCYIN{i}", $"VDP2: Scroll Y (NBG{i}, integer part)");
+				addLabel(start | 0x06, 2, $"VDP2_SCYDN{i}", $"VDP2: Scroll Y (NBG{i}, fraction)");
+				addLabel(start | 0x08, 2, $"VDP2_ZMXIN{i}", $"VDP2: Coordinate Increment X (NBG{i}, integer part)");
+				addLabel(start | 0x0A, 2, $"VDP2_ZMXDN{i}", $"VDP2: Coordinate Increment X (NBG{i}, fraction)");
+				addLabel(start | 0x0C, 2, $"VDP2_ZMYIN{i}", $"VDP2: Coordinate Increment Y (NBG{i}, integer part)");
+				addLabel(start | 0x0E, 2, $"VDP2_ZMYDN{i}", $"VDP2: Coordinate Increment Y (NBG{i}, fraction)");
+			}
+
+			//SCU
+			for(uint i = 0; i < 3; i++) {
+				uint start = 0x05FE0000 + i * 0x20;
+				addLabel(start | 0x00, 4, $"SCU_D{i}R", $"SCU: DMA {i} Read Address");
+				addLabel(start | 0x04, 4, $"SCU_D{i}W", $"SCU: DMA {i} Write Address");
+				addLabel(start | 0x08, 4, $"SCU_D{i}C", $"SCU: DMA {i} Number of Bytes");
+				addLabel(start | 0x0C, 4, $"SCU_D{i}AD", $"SCU: DMA {i} Address Increments");
+				addLabel(start | 0x10, 4, $"SCU_D{i}EN", $"SCU: DMA {i} Enable");
+				addLabel(start | 0x14, 4, $"SCU_D{i}MD", $"SCU: DMA {i} Mode");
+			}
+			addLabel(0x05FE0060, 4, "SCU_DSTP", "SCU: DMA Stop");
+			addLabel(0x05FE007C, 4, "SCU_DSTA", "SCU: DMA Status");
+			addLabel(0x05FE0080, 4, "SCU_PPAF", "SCU: DSP Control");
+			addLabel(0x05FE0084, 4, "SCU_PPD", "SCU: DSP Program Data");
+			addLabel(0x05FE0088, 4, "SCU_PDA", "SCU: DSP Data Address");
+			addLabel(0x05FE008C, 4, "SCU_PDD", "SCU: DSP Data");
+			addLabel(0x05FE0090, 4, "SCU_T0C", "SCU: Timer 0 Compare");
+			addLabel(0x05FE0094, 4, "SCU_T1S", "SCU: Timer 1 Set Data");
+			addLabel(0x05FE0098, 4, "SCU_T1MD", "SCU: Timer 1 Mode");
+			addLabel(0x05FE00A0, 4, "SCU_IMS", "SCU: Interrupt Mask");
+			addLabel(0x05FE00A4, 4, "SCU_IST", "SCU: Interrupt Status");
+			addLabel(0x05FE00A8, 4, "SCU_AIACK", "SCU: A-Bus Interrupt Acknowledge");
+			addLabel(0x05FE00B0, 4, "SCU_ASR0", "SCU: A-Bus Settings (CS0, CS1)");
+			addLabel(0x05FE00B4, 4, "SCU_ASR1", "SCU: A-Bus Settings (CS2, spare area)");
+			addLabel(0x05FE00B8, 4, "SCU_AREF", "SCU: A-Bus Refresh");
+			addLabel(0x05FE00C4, 4, "SCU_RSEL", "SCU: SDRAM Size");
+			addLabel(0x05FE00C8, 4, "SCU_VER", "SCU: Version");
+		}
+
+		private static void SetSaturnSoundLabels(MemoryType memType, uint start, string suffix)
+		{
+			Action<uint, uint, string, string> addLabel = (offset, length, label, desc) => AddSaturnLabel(memType, start + offset, length, "SCSP_" + label + suffix, "Sound: " + desc);
+
+			for(uint i = 0; i < 32; i++) {
+				addLabel(i * 0x20, 0x18, $"SLOT{i}", $"Slot {i}");
+			}
+			addLabel(0x400, 2, "MVOL", "Master Volume, Memory Size");
+			addLabel(0x402, 2, "RBP", "Ring Buffer Address and Length");
+			addLabel(0x404, 2, "MIBUF", "MIDI Status and Input");
+			addLabel(0x406, 2, "MOBUF", "MIDI Output");
+			addLabel(0x408, 2, "MSLC", "Slot Monitor");
+			addLabel(0x412, 2, "DMEA", "DMA Memory Address");
+			addLabel(0x414, 2, "DRGA", "DMA Register Address");
+			addLabel(0x416, 2, "DTLG", "DMA Length and Control");
+			addLabel(0x418, 2, "TIMA", "Timer A");
+			addLabel(0x41A, 2, "TIMB", "Timer B");
+			addLabel(0x41C, 2, "TIMC", "Timer C");
+			addLabel(0x41E, 2, "SCIEB", "68000 Interrupt Enable");
+			addLabel(0x420, 2, "SCIPD", "68000 Interrupt Request");
+			addLabel(0x422, 2, "SCIRE", "68000 Interrupt Reset");
+			addLabel(0x424, 2, "SCILV0", "68000 Interrupt Level (bit 0)");
+			addLabel(0x426, 2, "SCILV1", "68000 Interrupt Level (bit 1)");
+			addLabel(0x428, 2, "SCILV2", "68000 Interrupt Level (bit 2)");
+			addLabel(0x42A, 2, "MCIEB", "SH-2 Interrupt Enable");
+			addLabel(0x42C, 2, "MCIPD", "SH-2 Interrupt Request");
+			addLabel(0x42E, 2, "MCIRE", "SH-2 Interrupt Reset");
+		}
+
+		private static void SetAtari2600DefaultLabels()
+		{
+			//TIA registers. Reads and writes use different registers: the core looks up the ones that are read at $30-$3D.
+			LabelManager.SetLabel(0x00, MemoryType.AtariMemory, "VSYNC", "Vertical sync set-clear");
+			LabelManager.SetLabel(0x01, MemoryType.AtariMemory, "VBLANK", "Vertical blank set-clear");
+			LabelManager.SetLabel(0x02, MemoryType.AtariMemory, "WSYNC", "Wait for leading edge of horizontal blank");
+			LabelManager.SetLabel(0x03, MemoryType.AtariMemory, "RSYNC", "Reset horizontal sync counter");
+			LabelManager.SetLabel(0x04, MemoryType.AtariMemory, "NUSIZ0", "Number-size player-missile 0");
+			LabelManager.SetLabel(0x05, MemoryType.AtariMemory, "NUSIZ1", "Number-size player-missile 1");
+			LabelManager.SetLabel(0x06, MemoryType.AtariMemory, "COLUP0", "Color-lum player 0 and missile 0");
+			LabelManager.SetLabel(0x07, MemoryType.AtariMemory, "COLUP1", "Color-lum player 1 and missile 1");
+			LabelManager.SetLabel(0x08, MemoryType.AtariMemory, "COLUPF", "Color-lum playfield and ball");
+			LabelManager.SetLabel(0x09, MemoryType.AtariMemory, "COLUBK", "Color-lum background");
+			LabelManager.SetLabel(0x0A, MemoryType.AtariMemory, "CTRLPF", "Control playfield, ball size and collisions");
+			LabelManager.SetLabel(0x0B, MemoryType.AtariMemory, "REFP0", "Reflect player 0");
+			LabelManager.SetLabel(0x0C, MemoryType.AtariMemory, "REFP1", "Reflect player 1");
+			LabelManager.SetLabel(0x0D, MemoryType.AtariMemory, "PF0", "Playfield register byte 0");
+			LabelManager.SetLabel(0x0E, MemoryType.AtariMemory, "PF1", "Playfield register byte 1");
+			LabelManager.SetLabel(0x0F, MemoryType.AtariMemory, "PF2", "Playfield register byte 2");
+			LabelManager.SetLabel(0x10, MemoryType.AtariMemory, "RESP0", "Reset player 0");
+			LabelManager.SetLabel(0x11, MemoryType.AtariMemory, "RESP1", "Reset player 1");
+			LabelManager.SetLabel(0x12, MemoryType.AtariMemory, "RESM0", "Reset missile 0");
+			LabelManager.SetLabel(0x13, MemoryType.AtariMemory, "RESM1", "Reset missile 1");
+			LabelManager.SetLabel(0x14, MemoryType.AtariMemory, "RESBL", "Reset ball");
+			LabelManager.SetLabel(0x15, MemoryType.AtariMemory, "AUDC0", "Audio control 0");
+			LabelManager.SetLabel(0x16, MemoryType.AtariMemory, "AUDC1", "Audio control 1");
+			LabelManager.SetLabel(0x17, MemoryType.AtariMemory, "AUDF0", "Audio frequency 0");
+			LabelManager.SetLabel(0x18, MemoryType.AtariMemory, "AUDF1", "Audio frequency 1");
+			LabelManager.SetLabel(0x19, MemoryType.AtariMemory, "AUDV0", "Audio volume 0");
+			LabelManager.SetLabel(0x1A, MemoryType.AtariMemory, "AUDV1", "Audio volume 1");
+			LabelManager.SetLabel(0x1B, MemoryType.AtariMemory, "GRP0", "Graphics player 0");
+			LabelManager.SetLabel(0x1C, MemoryType.AtariMemory, "GRP1", "Graphics player 1");
+			LabelManager.SetLabel(0x1D, MemoryType.AtariMemory, "ENAM0", "Graphics (enable) missile 0");
+			LabelManager.SetLabel(0x1E, MemoryType.AtariMemory, "ENAM1", "Graphics (enable) missile 1");
+			LabelManager.SetLabel(0x1F, MemoryType.AtariMemory, "ENABL", "Graphics (enable) ball");
+			LabelManager.SetLabel(0x20, MemoryType.AtariMemory, "HMP0", "Horizontal motion player 0");
+			LabelManager.SetLabel(0x21, MemoryType.AtariMemory, "HMP1", "Horizontal motion player 1");
+			LabelManager.SetLabel(0x22, MemoryType.AtariMemory, "HMM0", "Horizontal motion missile 0");
+			LabelManager.SetLabel(0x23, MemoryType.AtariMemory, "HMM1", "Horizontal motion missile 1");
+			LabelManager.SetLabel(0x24, MemoryType.AtariMemory, "HMBL", "Horizontal motion ball");
+			LabelManager.SetLabel(0x25, MemoryType.AtariMemory, "VDELP0", "Vertical delay player 0");
+			LabelManager.SetLabel(0x26, MemoryType.AtariMemory, "VDELP1", "Vertical delay player 1");
+			LabelManager.SetLabel(0x27, MemoryType.AtariMemory, "VDELBL", "Vertical delay ball");
+			LabelManager.SetLabel(0x28, MemoryType.AtariMemory, "RESMP0", "Reset missile 0 to player 0");
+			LabelManager.SetLabel(0x29, MemoryType.AtariMemory, "RESMP1", "Reset missile 1 to player 1");
+			LabelManager.SetLabel(0x2A, MemoryType.AtariMemory, "HMOVE", "Apply horizontal motion");
+			LabelManager.SetLabel(0x2B, MemoryType.AtariMemory, "HMCLR", "Clear horizontal motion registers");
+			LabelManager.SetLabel(0x2C, MemoryType.AtariMemory, "CXCLR", "Clear collision latches");
+
+			LabelManager.SetLabel(0x30, MemoryType.AtariMemory, "CXM0P", "Read collision: M0-P1 (bit 7), M0-P0 (bit 6)");
+			LabelManager.SetLabel(0x31, MemoryType.AtariMemory, "CXM1P", "Read collision: M1-P0 (bit 7), M1-P1 (bit 6)");
+			LabelManager.SetLabel(0x32, MemoryType.AtariMemory, "CXP0FB", "Read collision: P0-PF (bit 7), P0-BL (bit 6)");
+			LabelManager.SetLabel(0x33, MemoryType.AtariMemory, "CXP1FB", "Read collision: P1-PF (bit 7), P1-BL (bit 6)");
+			LabelManager.SetLabel(0x34, MemoryType.AtariMemory, "CXM0FB", "Read collision: M0-PF (bit 7), M0-BL (bit 6)");
+			LabelManager.SetLabel(0x35, MemoryType.AtariMemory, "CXM1FB", "Read collision: M1-PF (bit 7), M1-BL (bit 6)");
+			LabelManager.SetLabel(0x36, MemoryType.AtariMemory, "CXBLPF", "Read collision: BL-PF (bit 7)");
+			LabelManager.SetLabel(0x37, MemoryType.AtariMemory, "CXPPMM", "Read collision: P0-P1 (bit 7), M0-M1 (bit 6)");
+			LabelManager.SetLabel(0x38, MemoryType.AtariMemory, "INPT0", "Read pot port (paddle 0)");
+			LabelManager.SetLabel(0x39, MemoryType.AtariMemory, "INPT1", "Read pot port (paddle 1)");
+			LabelManager.SetLabel(0x3A, MemoryType.AtariMemory, "INPT2", "Read pot port (paddle 2)");
+			LabelManager.SetLabel(0x3B, MemoryType.AtariMemory, "INPT3", "Read pot port (paddle 3)");
+			LabelManager.SetLabel(0x3C, MemoryType.AtariMemory, "INPT4", "Read input (trigger 0)");
+			LabelManager.SetLabel(0x3D, MemoryType.AtariMemory, "INPT5", "Read input (trigger 1)");
+
+			SetAtariRiotLabels();
+		}
+
+		private static void SetAtari7800DefaultLabels()
+		{
+			//TIA registers: sound and buttons
+			LabelManager.SetLabel(0x01, MemoryType.AtariMemory, "INPTCTRL", "Input port control (selects the 2600 or 7800 mode)");
+			LabelManager.SetLabel(0x08, MemoryType.AtariMemory, "INPT0", "Left player: right button (bit 7)");
+			LabelManager.SetLabel(0x09, MemoryType.AtariMemory, "INPT1", "Left player: left button (bit 7)");
+			LabelManager.SetLabel(0x0A, MemoryType.AtariMemory, "INPT2", "Right player: right button (bit 7)");
+			LabelManager.SetLabel(0x0B, MemoryType.AtariMemory, "INPT3", "Right player: left button (bit 7)");
+			LabelManager.SetLabel(0x0C, MemoryType.AtariMemory, "INPT4", "Left player: fire button of a 2600 joystick (bit 7, 0 = pressed)");
+			LabelManager.SetLabel(0x0D, MemoryType.AtariMemory, "INPT5", "Right player: fire button of a 2600 joystick (bit 7, 0 = pressed)");
+			LabelManager.SetLabel(0x15, MemoryType.AtariMemory, "AUDC0", "Audio control 0");
+			LabelManager.SetLabel(0x16, MemoryType.AtariMemory, "AUDC1", "Audio control 1");
+			LabelManager.SetLabel(0x17, MemoryType.AtariMemory, "AUDF0", "Audio frequency 0");
+			LabelManager.SetLabel(0x18, MemoryType.AtariMemory, "AUDF1", "Audio frequency 1");
+			LabelManager.SetLabel(0x19, MemoryType.AtariMemory, "AUDV0", "Audio volume 0");
+			LabelManager.SetLabel(0x1A, MemoryType.AtariMemory, "AUDV1", "Audio volume 1");
+
+			//MARIA registers
+			LabelManager.SetLabel(0x20, MemoryType.AtariMemory, "BACKGRND", "Background color");
+			for(uint i = 0; i < 8; i++) {
+				for(uint j = 1; j < 4; j++) {
+					LabelManager.SetLabel(0x20 + i * 4 + j, MemoryType.AtariMemory, $"P{i}C{j}", $"Palette {i} - color {j}");
+				}
+			}
+			LabelManager.SetLabel(0x24, MemoryType.AtariMemory, "WSYNC", "Wait for the end of the line");
+			LabelManager.SetLabel(0x28, MemoryType.AtariMemory, "MSTAT", "Status: vertical blank (bit 7)");
+			LabelManager.SetLabel(0x2C, MemoryType.AtariMemory, "DPPH", "Address of the display list list (high byte)");
+			LabelManager.SetLabel(0x30, MemoryType.AtariMemory, "DPPL", "Address of the display list list (low byte)");
+			LabelManager.SetLabel(0x34, MemoryType.AtariMemory, "CHBASE", "Character base address (high byte)");
+			LabelManager.SetLabel(0x38, MemoryType.AtariMemory, "OFFSET", "Unused: should be 0");
+			LabelManager.SetLabel(0x3C, MemoryType.AtariMemory, "CTRL", "Control");
+
+			SetAtariRiotLabels();
+		}
+
+		//Register names from Epyx's documentation of the console
+		private static void SetLynxDefaultLabels()
+		{
+			//Suzy: sprites
+			LabelManager.SetLabel(0xFC00, MemoryType.LynxMemory, "TMPADRL", "Temporary address (low byte)");
+			LabelManager.SetLabel(0xFC01, MemoryType.LynxMemory, "TMPADRH", "Temporary address (high byte)");
+			LabelManager.SetLabel(0xFC02, MemoryType.LynxMemory, "TILTACUML", "Tilt accumulator (low byte)");
+			LabelManager.SetLabel(0xFC03, MemoryType.LynxMemory, "TILTACUMH", "Tilt accumulator (high byte)");
+			LabelManager.SetLabel(0xFC04, MemoryType.LynxMemory, "HOFFL", "Left edge of the screen (low byte)");
+			LabelManager.SetLabel(0xFC05, MemoryType.LynxMemory, "HOFFH", "Left edge of the screen (high byte)");
+			LabelManager.SetLabel(0xFC06, MemoryType.LynxMemory, "VOFFL", "Top edge of the screen (low byte)");
+			LabelManager.SetLabel(0xFC07, MemoryType.LynxMemory, "VOFFH", "Top edge of the screen (high byte)");
+			LabelManager.SetLabel(0xFC08, MemoryType.LynxMemory, "VIDBASL", "Address of the picture to draw (low byte)");
+			LabelManager.SetLabel(0xFC09, MemoryType.LynxMemory, "VIDBASH", "Address of the picture to draw (high byte)");
+			LabelManager.SetLabel(0xFC0A, MemoryType.LynxMemory, "COLLBASL", "Address of the collision buffer (low byte)");
+			LabelManager.SetLabel(0xFC0B, MemoryType.LynxMemory, "COLLBASH", "Address of the collision buffer (high byte)");
+			LabelManager.SetLabel(0xFC0C, MemoryType.LynxMemory, "VIDADRL", "Current address in the picture (low byte)");
+			LabelManager.SetLabel(0xFC0D, MemoryType.LynxMemory, "VIDADRH", "Current address in the picture (high byte)");
+			LabelManager.SetLabel(0xFC0E, MemoryType.LynxMemory, "COLLADRL", "Current address in the collision buffer (low byte)");
+			LabelManager.SetLabel(0xFC0F, MemoryType.LynxMemory, "COLLADRH", "Current address in the collision buffer (high byte)");
+			LabelManager.SetLabel(0xFC10, MemoryType.LynxMemory, "SCBNEXTL", "Address of the next sprite control block (low byte)");
+			LabelManager.SetLabel(0xFC11, MemoryType.LynxMemory, "SCBNEXTH", "Address of the next sprite control block (high byte)");
+			LabelManager.SetLabel(0xFC12, MemoryType.LynxMemory, "SPRDLINEL", "Address of the sprite data (low byte)");
+			LabelManager.SetLabel(0xFC13, MemoryType.LynxMemory, "SPRDLINEH", "Address of the sprite data (high byte)");
+			LabelManager.SetLabel(0xFC14, MemoryType.LynxMemory, "HPOSSTRTL", "Horizontal position (low byte)");
+			LabelManager.SetLabel(0xFC15, MemoryType.LynxMemory, "HPOSSTRTH", "Horizontal position (high byte)");
+			LabelManager.SetLabel(0xFC16, MemoryType.LynxMemory, "VPOSSTRTL", "Vertical position (low byte)");
+			LabelManager.SetLabel(0xFC17, MemoryType.LynxMemory, "VPOSSTRTH", "Vertical position (high byte)");
+			LabelManager.SetLabel(0xFC18, MemoryType.LynxMemory, "SPRHSIZL", "Horizontal size (low byte)");
+			LabelManager.SetLabel(0xFC19, MemoryType.LynxMemory, "SPRHSIZH", "Horizontal size (high byte)");
+			LabelManager.SetLabel(0xFC1A, MemoryType.LynxMemory, "SPRVSIZL", "Vertical size (low byte)");
+			LabelManager.SetLabel(0xFC1B, MemoryType.LynxMemory, "SPRVSIZH", "Vertical size (high byte)");
+			LabelManager.SetLabel(0xFC1C, MemoryType.LynxMemory, "STRETCHL", "Horizontal size increment (low byte)");
+			LabelManager.SetLabel(0xFC1D, MemoryType.LynxMemory, "STRETCHH", "Horizontal size increment (high byte)");
+			LabelManager.SetLabel(0xFC1E, MemoryType.LynxMemory, "TILTL", "Horizontal position increment (low byte)");
+			LabelManager.SetLabel(0xFC1F, MemoryType.LynxMemory, "TILTH", "Horizontal position increment (high byte)");
+			LabelManager.SetLabel(0xFC20, MemoryType.LynxMemory, "SPRDOFFL", "Offset of the next line of data (low byte)");
+			LabelManager.SetLabel(0xFC21, MemoryType.LynxMemory, "SPRDOFFH", "Offset of the next line of data (high byte)");
+			LabelManager.SetLabel(0xFC22, MemoryType.LynxMemory, "SPRVPOSL", "Current vertical position (low byte)");
+			LabelManager.SetLabel(0xFC23, MemoryType.LynxMemory, "SPRVPOSH", "Current vertical position (high byte)");
+			LabelManager.SetLabel(0xFC24, MemoryType.LynxMemory, "COLLOFFL", "Offset of the collision result (low byte)");
+			LabelManager.SetLabel(0xFC25, MemoryType.LynxMemory, "COLLOFFH", "Offset of the collision result (high byte)");
+			LabelManager.SetLabel(0xFC26, MemoryType.LynxMemory, "VSIZACUML", "Vertical size accumulator (low byte)");
+			LabelManager.SetLabel(0xFC27, MemoryType.LynxMemory, "VSIZACUMH", "Vertical size accumulator (high byte)");
+			LabelManager.SetLabel(0xFC28, MemoryType.LynxMemory, "HSIZOFFL", "Horizontal size offset (low byte)");
+			LabelManager.SetLabel(0xFC29, MemoryType.LynxMemory, "HSIZOFFH", "Horizontal size offset (high byte)");
+			LabelManager.SetLabel(0xFC2A, MemoryType.LynxMemory, "VSIZOFFL", "Vertical size offset (low byte)");
+			LabelManager.SetLabel(0xFC2B, MemoryType.LynxMemory, "VSIZOFFH", "Vertical size offset (high byte)");
+			LabelManager.SetLabel(0xFC2C, MemoryType.LynxMemory, "SCBADRL", "Address of the current sprite control block (low byte)");
+			LabelManager.SetLabel(0xFC2D, MemoryType.LynxMemory, "SCBADRH", "Address of the current sprite control block (high byte)");
+			LabelManager.SetLabel(0xFC2E, MemoryType.LynxMemory, "PROCADRL", "Current address in the sprite data (low byte)");
+			LabelManager.SetLabel(0xFC2F, MemoryType.LynxMemory, "PROCADRH", "Current address in the sprite data (high byte)");
+
+			//Suzy: math
+			LabelManager.SetLabel(0xFC52, MemoryType.LynxMemory, "MATHD", "CD, low byte");
+			LabelManager.SetLabel(0xFC53, MemoryType.LynxMemory, "MATHC", "CD, high byte");
+			LabelManager.SetLabel(0xFC54, MemoryType.LynxMemory, "MATHB", "AB, low byte");
+			LabelManager.SetLabel(0xFC55, MemoryType.LynxMemory, "MATHA", "AB, high byte: starts AB * CD = EFGH");
+			LabelManager.SetLabel(0xFC56, MemoryType.LynxMemory, "MATHP", "NP, low byte");
+			LabelManager.SetLabel(0xFC57, MemoryType.LynxMemory, "MATHN", "NP, high byte");
+			LabelManager.SetLabel(0xFC60, MemoryType.LynxMemory, "MATHH", "EFGH, byte 0");
+			LabelManager.SetLabel(0xFC61, MemoryType.LynxMemory, "MATHG", "EFGH, byte 1");
+			LabelManager.SetLabel(0xFC62, MemoryType.LynxMemory, "MATHF", "EFGH, byte 2");
+			LabelManager.SetLabel(0xFC63, MemoryType.LynxMemory, "MATHE", "EFGH, byte 3: starts EFGH / NP = ABCD");
+			LabelManager.SetLabel(0xFC6C, MemoryType.LynxMemory, "MATHM", "JKLM, byte 0");
+			LabelManager.SetLabel(0xFC6D, MemoryType.LynxMemory, "MATHL", "JKLM, byte 1");
+			LabelManager.SetLabel(0xFC6E, MemoryType.LynxMemory, "MATHK", "JKLM, byte 2");
+			LabelManager.SetLabel(0xFC6F, MemoryType.LynxMemory, "MATHJ", "JKLM, byte 3");
+
+			//Suzy: control, buttons and cartridge
+			LabelManager.SetLabel(0xFC80, MemoryType.LynxMemory, "SPRCTL0", "Sprite control 0");
+			LabelManager.SetLabel(0xFC81, MemoryType.LynxMemory, "SPRCTL1", "Sprite control 1");
+			LabelManager.SetLabel(0xFC82, MemoryType.LynxMemory, "SPRCOLL", "Sprite collision number");
+			LabelManager.SetLabel(0xFC83, MemoryType.LynxMemory, "SPRINIT", "Sprite initialization");
+			LabelManager.SetLabel(0xFC88, MemoryType.LynxMemory, "SUZYHREV", "Suzy hardware revision");
+			LabelManager.SetLabel(0xFC89, MemoryType.LynxMemory, "SUZYSREV", "Suzy software revision");
+			LabelManager.SetLabel(0xFC90, MemoryType.LynxMemory, "SUZYBUSEN", "Suzy bus enable");
+			LabelManager.SetLabel(0xFC91, MemoryType.LynxMemory, "SPRGO", "Start of the sprites");
+			LabelManager.SetLabel(0xFC92, MemoryType.LynxMemory, "SPRSYS", "System control and status");
+			LabelManager.SetLabel(0xFCB0, MemoryType.LynxMemory, "JOYSTICK", "Directions and buttons");
+			LabelManager.SetLabel(0xFCB1, MemoryType.LynxMemory, "SWITCHES", "Pause button");
+			LabelManager.SetLabel(0xFCB2, MemoryType.LynxMemory, "RCART0", "Cartridge data (bank 0)");
+			LabelManager.SetLabel(0xFCB3, MemoryType.LynxMemory, "RCART1", "Cartridge data (bank 1)");
+			LabelManager.SetLabel(0xFCC0, MemoryType.LynxMemory, "LEDS", "LEDs");
+			LabelManager.SetLabel(0xFCC2, MemoryType.LynxMemory, "PPORTSTAT", "Parallel port status");
+			LabelManager.SetLabel(0xFCC3, MemoryType.LynxMemory, "PPORTDATA", "Parallel port data");
+			LabelManager.SetLabel(0xFCC4, MemoryType.LynxMemory, "HOWIE", "Howie");
+
+			//Mikey: timers
+			LabelManager.SetLabel(0xFD00, MemoryType.LynxMemory, "TIM0BKUP", "Timer 0 (line): backup value");
+			LabelManager.SetLabel(0xFD01, MemoryType.LynxMemory, "TIM0CTLA", "Timer 0 (line): control");
+			LabelManager.SetLabel(0xFD02, MemoryType.LynxMemory, "TIM0CNT", "Timer 0 (line): counter");
+			LabelManager.SetLabel(0xFD03, MemoryType.LynxMemory, "TIM0CTLB", "Timer 0 (line): status");
+			LabelManager.SetLabel(0xFD04, MemoryType.LynxMemory, "TIM1BKUP", "Timer 1: backup value");
+			LabelManager.SetLabel(0xFD05, MemoryType.LynxMemory, "TIM1CTLA", "Timer 1: control");
+			LabelManager.SetLabel(0xFD06, MemoryType.LynxMemory, "TIM1CNT", "Timer 1: counter");
+			LabelManager.SetLabel(0xFD07, MemoryType.LynxMemory, "TIM1CTLB", "Timer 1: status");
+			LabelManager.SetLabel(0xFD08, MemoryType.LynxMemory, "TIM2BKUP", "Timer 2 (frame): backup value");
+			LabelManager.SetLabel(0xFD09, MemoryType.LynxMemory, "TIM2CTLA", "Timer 2 (frame): control");
+			LabelManager.SetLabel(0xFD0A, MemoryType.LynxMemory, "TIM2CNT", "Timer 2 (frame): counter");
+			LabelManager.SetLabel(0xFD0B, MemoryType.LynxMemory, "TIM2CTLB", "Timer 2 (frame): status");
+			LabelManager.SetLabel(0xFD0C, MemoryType.LynxMemory, "TIM3BKUP", "Timer 3: backup value");
+			LabelManager.SetLabel(0xFD0D, MemoryType.LynxMemory, "TIM3CTLA", "Timer 3: control");
+			LabelManager.SetLabel(0xFD0E, MemoryType.LynxMemory, "TIM3CNT", "Timer 3: counter");
+			LabelManager.SetLabel(0xFD0F, MemoryType.LynxMemory, "TIM3CTLB", "Timer 3: status");
+			LabelManager.SetLabel(0xFD10, MemoryType.LynxMemory, "TIM4BKUP", "Timer 4 (serial port): backup value");
+			LabelManager.SetLabel(0xFD11, MemoryType.LynxMemory, "TIM4CTLA", "Timer 4 (serial port): control");
+			LabelManager.SetLabel(0xFD12, MemoryType.LynxMemory, "TIM4CNT", "Timer 4 (serial port): counter");
+			LabelManager.SetLabel(0xFD13, MemoryType.LynxMemory, "TIM4CTLB", "Timer 4 (serial port): status");
+			LabelManager.SetLabel(0xFD14, MemoryType.LynxMemory, "TIM5BKUP", "Timer 5: backup value");
+			LabelManager.SetLabel(0xFD15, MemoryType.LynxMemory, "TIM5CTLA", "Timer 5: control");
+			LabelManager.SetLabel(0xFD16, MemoryType.LynxMemory, "TIM5CNT", "Timer 5: counter");
+			LabelManager.SetLabel(0xFD17, MemoryType.LynxMemory, "TIM5CTLB", "Timer 5: status");
+			LabelManager.SetLabel(0xFD18, MemoryType.LynxMemory, "TIM6BKUP", "Timer 6: backup value");
+			LabelManager.SetLabel(0xFD19, MemoryType.LynxMemory, "TIM6CTLA", "Timer 6: control");
+			LabelManager.SetLabel(0xFD1A, MemoryType.LynxMemory, "TIM6CNT", "Timer 6: counter");
+			LabelManager.SetLabel(0xFD1B, MemoryType.LynxMemory, "TIM6CTLB", "Timer 6: status");
+			LabelManager.SetLabel(0xFD1C, MemoryType.LynxMemory, "TIM7BKUP", "Timer 7: backup value");
+			LabelManager.SetLabel(0xFD1D, MemoryType.LynxMemory, "TIM7CTLA", "Timer 7: control");
+			LabelManager.SetLabel(0xFD1E, MemoryType.LynxMemory, "TIM7CNT", "Timer 7: counter");
+			LabelManager.SetLabel(0xFD1F, MemoryType.LynxMemory, "TIM7CTLB", "Timer 7: status");
+
+			//Mikey: sound
+			LabelManager.SetLabel(0xFD20, MemoryType.LynxMemory, "AUD0VOL", "Channel 1: volume");
+			LabelManager.SetLabel(0xFD21, MemoryType.LynxMemory, "AUD0SHFTFB", "Channel 1: feedback");
+			LabelManager.SetLabel(0xFD22, MemoryType.LynxMemory, "AUD0OUTVAL", "Channel 1: output");
+			LabelManager.SetLabel(0xFD23, MemoryType.LynxMemory, "AUD0L8SHFT", "Channel 1: shift register, low byte");
+			LabelManager.SetLabel(0xFD24, MemoryType.LynxMemory, "AUD0TBACK", "Channel 1: backup value");
+			LabelManager.SetLabel(0xFD25, MemoryType.LynxMemory, "AUD0CTL", "Channel 1: control");
+			LabelManager.SetLabel(0xFD26, MemoryType.LynxMemory, "AUD0COUNT", "Channel 1: counter");
+			LabelManager.SetLabel(0xFD27, MemoryType.LynxMemory, "AUD0MISC", "Channel 1: shift register, high bits, and status");
+			LabelManager.SetLabel(0xFD28, MemoryType.LynxMemory, "AUD1VOL", "Channel 2: volume");
+			LabelManager.SetLabel(0xFD29, MemoryType.LynxMemory, "AUD1SHFTFB", "Channel 2: feedback");
+			LabelManager.SetLabel(0xFD2A, MemoryType.LynxMemory, "AUD1OUTVAL", "Channel 2: output");
+			LabelManager.SetLabel(0xFD2B, MemoryType.LynxMemory, "AUD1L8SHFT", "Channel 2: shift register, low byte");
+			LabelManager.SetLabel(0xFD2C, MemoryType.LynxMemory, "AUD1TBACK", "Channel 2: backup value");
+			LabelManager.SetLabel(0xFD2D, MemoryType.LynxMemory, "AUD1CTL", "Channel 2: control");
+			LabelManager.SetLabel(0xFD2E, MemoryType.LynxMemory, "AUD1COUNT", "Channel 2: counter");
+			LabelManager.SetLabel(0xFD2F, MemoryType.LynxMemory, "AUD1MISC", "Channel 2: shift register, high bits, and status");
+			LabelManager.SetLabel(0xFD30, MemoryType.LynxMemory, "AUD2VOL", "Channel 3: volume");
+			LabelManager.SetLabel(0xFD31, MemoryType.LynxMemory, "AUD2SHFTFB", "Channel 3: feedback");
+			LabelManager.SetLabel(0xFD32, MemoryType.LynxMemory, "AUD2OUTVAL", "Channel 3: output");
+			LabelManager.SetLabel(0xFD33, MemoryType.LynxMemory, "AUD2L8SHFT", "Channel 3: shift register, low byte");
+			LabelManager.SetLabel(0xFD34, MemoryType.LynxMemory, "AUD2TBACK", "Channel 3: backup value");
+			LabelManager.SetLabel(0xFD35, MemoryType.LynxMemory, "AUD2CTL", "Channel 3: control");
+			LabelManager.SetLabel(0xFD36, MemoryType.LynxMemory, "AUD2COUNT", "Channel 3: counter");
+			LabelManager.SetLabel(0xFD37, MemoryType.LynxMemory, "AUD2MISC", "Channel 3: shift register, high bits, and status");
+			LabelManager.SetLabel(0xFD38, MemoryType.LynxMemory, "AUD3VOL", "Channel 4: volume");
+			LabelManager.SetLabel(0xFD39, MemoryType.LynxMemory, "AUD3SHFTFB", "Channel 4: feedback");
+			LabelManager.SetLabel(0xFD3A, MemoryType.LynxMemory, "AUD3OUTVAL", "Channel 4: output");
+			LabelManager.SetLabel(0xFD3B, MemoryType.LynxMemory, "AUD3L8SHFT", "Channel 4: shift register, low byte");
+			LabelManager.SetLabel(0xFD3C, MemoryType.LynxMemory, "AUD3TBACK", "Channel 4: backup value");
+			LabelManager.SetLabel(0xFD3D, MemoryType.LynxMemory, "AUD3CTL", "Channel 4: control");
+			LabelManager.SetLabel(0xFD3E, MemoryType.LynxMemory, "AUD3COUNT", "Channel 4: counter");
+			LabelManager.SetLabel(0xFD3F, MemoryType.LynxMemory, "AUD3MISC", "Channel 4: shift register, high bits, and status");
+			LabelManager.SetLabel(0xFD40, MemoryType.LynxMemory, "ATTEN_A", "Channel 1: left and right volume");
+			LabelManager.SetLabel(0xFD41, MemoryType.LynxMemory, "ATTEN_B", "Channel 2: left and right volume");
+			LabelManager.SetLabel(0xFD42, MemoryType.LynxMemory, "ATTEN_C", "Channel 3: left and right volume");
+			LabelManager.SetLabel(0xFD43, MemoryType.LynxMemory, "ATTEN_D", "Channel 4: left and right volume");
+			LabelManager.SetLabel(0xFD44, MemoryType.LynxMemory, "MPAN", "Enables ATTEN_A-D");
+			LabelManager.SetLabel(0xFD50, MemoryType.LynxMemory, "MSTEREO", "Disables channels on the left or on the right");
+
+			//Mikey: system
+			LabelManager.SetLabel(0xFD80, MemoryType.LynxMemory, "INTRST", "Interrupt reset");
+			LabelManager.SetLabel(0xFD81, MemoryType.LynxMemory, "INTSET", "Interrupt set, requested interrupts");
+			LabelManager.SetLabel(0xFD84, MemoryType.LynxMemory, "MAGRDY0", "Magnetic tape channel 0");
+			LabelManager.SetLabel(0xFD85, MemoryType.LynxMemory, "MAGRDY1", "Magnetic tape channel 1");
+			LabelManager.SetLabel(0xFD86, MemoryType.LynxMemory, "AUDIN", "Audio input");
+			LabelManager.SetLabel(0xFD87, MemoryType.LynxMemory, "SYSCTL1", "Power and cartridge address strobe");
+			LabelManager.SetLabel(0xFD88, MemoryType.LynxMemory, "MIKEYHREV", "Mikey hardware revision");
+			LabelManager.SetLabel(0xFD89, MemoryType.LynxMemory, "MIKEYSREV", "Mikey software revision");
+			LabelManager.SetLabel(0xFD8A, MemoryType.LynxMemory, "IODIR", "Parallel port direction");
+			LabelManager.SetLabel(0xFD8B, MemoryType.LynxMemory, "IODAT", "Parallel port data");
+			LabelManager.SetLabel(0xFD8C, MemoryType.LynxMemory, "SERCTL", "Serial port control and status");
+			LabelManager.SetLabel(0xFD8D, MemoryType.LynxMemory, "SERDAT", "Serial port data");
+			LabelManager.SetLabel(0xFD90, MemoryType.LynxMemory, "SDONEACK", "Suzy done acknowledge");
+			LabelManager.SetLabel(0xFD91, MemoryType.LynxMemory, "CPUSLEEP", "Puts the CPU to sleep while Suzy draws");
+			LabelManager.SetLabel(0xFD92, MemoryType.LynxMemory, "DISPCTL", "Display control");
+			LabelManager.SetLabel(0xFD93, MemoryType.LynxMemory, "PBKUP", "Magic P count");
+			LabelManager.SetLabel(0xFD94, MemoryType.LynxMemory, "DISPADRL", "Address of the displayed picture (low byte)");
+			LabelManager.SetLabel(0xFD95, MemoryType.LynxMemory, "DISPADRH", "Address of the displayed picture (high byte)");
+			LabelManager.SetLabel(0xFD9C, MemoryType.LynxMemory, "MTEST0", "Test bits");
+			LabelManager.SetLabel(0xFD9D, MemoryType.LynxMemory, "MTEST1", "Test bits");
+			LabelManager.SetLabel(0xFD9E, MemoryType.LynxMemory, "MTEST2", "Test bits");
+
+			for(uint i = 0; i < 16; i++) {
+				LabelManager.SetLabel(0xFDA0 + i, MemoryType.LynxMemory, $"GREEN{i:X}", $"Color {i:X}: green");
+				LabelManager.SetLabel(0xFDB0 + i, MemoryType.LynxMemory, $"BLUERED{i:X}", $"Color {i:X}: blue and red");
+			}
+
+			LabelManager.SetLabel(0xFFF9, MemoryType.LynxMemory, "MAPCTL", "Memory map control");
+		}
+
+		private static void SetAtariRiotLabels()
+		{
+			LabelManager.SetLabel(0x280, MemoryType.AtariMemory, "SWCHA", "Port A (controllers)");
+			LabelManager.SetLabel(0x281, MemoryType.AtariMemory, "SWACNT", "Port A data direction");
+			LabelManager.SetLabel(0x282, MemoryType.AtariMemory, "SWCHB", "Port B (console switches)");
+			LabelManager.SetLabel(0x283, MemoryType.AtariMemory, "SWBCNT", "Port B data direction");
+			LabelManager.SetLabel(0x284, MemoryType.AtariMemory, "INTIM", "Timer output");
+			LabelManager.SetLabel(0x285, MemoryType.AtariMemory, "TIMINT", "Interrupt flags");
+			LabelManager.SetLabel(0x294, MemoryType.AtariMemory, "TIM1T", "Set 1 clock interval");
+			LabelManager.SetLabel(0x295, MemoryType.AtariMemory, "TIM8T", "Set 8 clock interval");
+			LabelManager.SetLabel(0x296, MemoryType.AtariMemory, "TIM64T", "Set 64 clock interval");
+			LabelManager.SetLabel(0x297, MemoryType.AtariMemory, "T1024T", "Set 1024 clock interval");
 		}
 	}
 }

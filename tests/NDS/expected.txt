@@ -1,0 +1,7 @@
+# Program (tests/NDS/src), then the checksums (CRC32) of the file and of the pictures, the RAM and the sound of 60 frames
+debug.nds 82D20211 16790746 F761DF68 D0925296
+memory.nds F1DCB11A 16790746 0BA9A115 D0925296
+polygons.nds FF34E9A2 66E2FF0F 02B6606F D0925296
+save.nds 36C83CC0 16790746 3DA37608 D0925296
+screens.nds 25D937D5 9CF43848 E9012649 19CFEF4D
+tiles.nds 3417ACDA 9D2167DA 94045259 D0925296

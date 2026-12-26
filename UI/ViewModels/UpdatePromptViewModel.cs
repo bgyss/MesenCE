@@ -19,6 +19,9 @@ namespace Mesen.ViewModels
 {
 	public partial class UpdatePromptViewModel : ViewModelBase
 	{
+		//Releases of this project: the ones of the original project don't have its additional consoles
+		private const string ReleasesUrl = "https://github.com/Suikoden4Fans/MesenCE/releases/";
+
 		public Version LatestVersion { get; }
 		public Version InstalledVersion { get; }
 		public string Changelog { get; }
@@ -33,7 +36,7 @@ namespace Mesen.ViewModels
 		{
 			LatestVersion = updateInfo.LatestVersion;
 			Changelog = updateInfo.ReleaseNotes;
-			InstalledVersion = EmuApi.GetMesenVersion();
+			InstalledVersion = UpdateHelper.GetVersion();
 
 			_fileInfo = file;
 		}
@@ -43,13 +46,13 @@ namespace Mesen.ViewModels
 			UpdateInfo? updateInfo = null;
 			try {
 				using(var client = new HttpClient()) {
-					string updateData = await client.GetStringAsync("https://raw.githubusercontent.com/nesdev-org/MesenAutoUpdate/refs/heads/main/latestversion.json");
+					string updateData = await client.GetStringAsync(ReleasesUrl + "latest/download/latestversion.json");
 					updateInfo = (UpdateInfo?)JsonSerializer.Deserialize(updateData, typeof(UpdateInfo), MesenSerializerContext.Default);
 
 					if(
 						updateInfo == null ||
 						updateInfo.Files == null ||
-						updateInfo.Files.Where(f => f.DownloadUrl == null || (!f.DownloadUrl.StartsWith("https://github.com/nesdev-org/") && !f.DownloadUrl.StartsWith("https://github.com/SourMesen/"))).Count() > 0
+						updateInfo.Files.Where(f => f.DownloadUrl == null || !f.DownloadUrl.StartsWith(ReleasesUrl)).Count() > 0
 					) {
 						return null;
 					}
@@ -98,7 +101,7 @@ namespace Mesen.ViewModels
 				return false;
 			}
 
-			string downloadPath = Path.Combine(ConfigManager.BackupFolder, "Mesen." + LatestVersion.ToString(3));
+			string downloadPath = Path.Combine(ConfigManager.BackupFolder, "Mesen." + LatestVersion.ToString());
 
 			using(var client = new HttpClient()) {
 				HttpResponseMessage response = await client.GetAsync(_fileInfo.DownloadUrl, HttpCompletionOption.ResponseHeadersRead);

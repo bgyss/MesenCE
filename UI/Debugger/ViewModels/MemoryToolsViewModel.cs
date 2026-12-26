@@ -71,9 +71,9 @@ namespace Mesen.Debugger.ViewModels
 				string location;
 				string length = "";
 				if(o.length <= 1) {
-					location = ResourceHelper.GetMessage("HexEditor_Location", o.start.ToString("X2"));
+					location = ResourceHelper.GetMessage("HexEditor_Location", Config.MemoryType.GetAddressText(o.start));
 				} else {
-					location = ResourceHelper.GetMessage("HexEditor_Selection", o.start.ToString("X2"), (o.start + o.length - 1).ToString("X2"));
+					location = ResourceHelper.GetMessage("HexEditor_Selection", Config.MemoryType.GetAddressText(o.start), Config.MemoryType.GetAddressText(o.start + o.length - 1));
 					length = ResourceHelper.GetMessage("HexEditor_Length", o.length, o.length.ToString("X2"));
 				}
 
@@ -119,7 +119,14 @@ namespace Mesen.Debugger.ViewModels
 		{
 			AvailableMemoryTypes = Enum.GetValues<MemoryType>().Where(t => t.SupportsMemoryViewer() && DebugApi.GetMemorySize(t) > 0).Cast<Enum>().ToArray();
 			if(!AvailableMemoryTypes.Contains(Config.MemoryType)) {
-				Config.MemoryType = (MemoryType)(AvailableMemoryTypes.FirstOrDefault() ?? MemoryType.SnesMemory);
+				if(AvailableMemoryTypes.Contains(MemoryType.NdsMainRam)) {
+					//The DS's games keep nearly everything there
+					Config.MemoryType = MemoryType.NdsMainRam;
+				} else if(AvailableMemoryTypes.Contains(MemoryType.SaturnWorkRamHigh)) {
+					Config.MemoryType = MemoryType.SaturnWorkRamHigh;
+				} else {
+					Config.MemoryType = (MemoryType)(AvailableMemoryTypes.FirstOrDefault() ?? MemoryType.SnesMemory);
+				}
 			}
 
 			Options.UpdateAvailableOptions();

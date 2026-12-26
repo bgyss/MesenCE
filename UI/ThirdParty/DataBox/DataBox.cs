@@ -353,6 +353,18 @@ public class DataBox : TemplatedControl
 			return false;
 		}
 
+		if(Items is IDataBoxSearch search) {
+			int row = search.FindRow(column.ColumnName, _searchString);
+			if(row < 0) {
+				return false;
+			}
+
+			_rowsPresenter.SelectedIndex = row;
+			_rowsPresenter.ScrollIntoView(row);
+			_rowsPresenter.GetRow(row)?.Focus();
+			return true;
+		}
+
 		if(column is DataBoxTextColumn textColumn && textColumn.Binding is CompiledBinding columnBinding) {
 #pragma warning disable IL2026, IL3050 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
 			Binding binding = new Binding(columnBinding.Path?.ToString() ?? "");
@@ -448,6 +460,15 @@ public class DataBox : TemplatedControl
 	{
 		return _rowsPresenter?.GetRow(row)?.CellsPresenter?.GetControl<T>(column);
 	}
+}
+
+/// <summary>
+/// For lists that are too long to read the text of all their rows when the user types in the list.
+/// </summary>
+public interface IDataBoxSearch
+{
+	/// <summary>Returns the index of the first row with a text that starts with the given one in this column, or -1</summary>
+	int FindRow(string columnName, string text);
 }
 
 public class ValueGetter : AvaloniaObject

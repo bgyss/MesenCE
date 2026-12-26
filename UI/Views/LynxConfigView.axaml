@@ -1,0 +1,71 @@
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:vm="using:Mesen.ViewModels"
+	xmlns:c="using:Mesen.Controls"
+	xmlns:v="using:Mesen.Views"
+	xmlns:l="using:Mesen.Localization"
+	mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="350"
+	VerticalAlignment="Stretch"
+	HorizontalAlignment="Stretch"
+	x:DataType="vm:LynxConfigViewModel"
+	x:Class="Mesen.Views.LynxConfigView"
+>
+	<Design.DataContext>
+		<vm:LynxConfigViewModel />
+	</Design.DataContext>
+
+	<ScrollViewer AllowAutoHide="False" HorizontalScrollBarVisibility="Auto" Padding="0 0 2 0">
+		<StackPanel>
+			<c:OptionSection Header="{l:Translate tpgInput}" Margin="0">
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="{l:Translate lblController}" />
+					<Button
+						Margin="10 0 0 0"
+						Command="{Binding SetupPlayer}"
+						CommandParameter="{Binding $self}"
+						Content="{l:Translate btnSetup}"
+					/>
+				</StackPanel>
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate tpgVideo}">
+				<CheckBox IsChecked="{Binding Config.AutoRotate}" Content="{l:Translate chkAutoRotate}" />
+				<CheckBox IsChecked="{Binding Config.BlendFrames}" Content="{l:Translate chkBlendFrames}" />
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate tpgAudio}">
+				<c:GroupBox Header="{l:Translate grpVolume}" HorizontalAlignment="Left">
+					<StackPanel Orientation="Horizontal" Height="120">
+						<StackPanel.Styles>
+							<Style Selector="c|MesenSlider">
+								<Setter Property="Minimum" Value="0" />
+								<Setter Property="Maximum" Value="100" />
+								<Setter Property="Orientation" Value="Vertical" />
+								<Setter Property="Margin" Value="5 0" />
+							</Style>
+						</StackPanel.Styles>
+
+						<c:MesenSlider Text="{l:Translate lblChannel1}" Value="{Binding Config.Channel1Vol}" />
+						<c:MesenSlider Text="{l:Translate lblChannel2}" Value="{Binding Config.Channel2Vol}" />
+						<c:MesenSlider Text="{l:Translate lblChannel3}" Value="{Binding Config.Channel3Vol}" />
+						<c:MesenSlider Text="{l:Translate lblChannel4}" Value="{Binding Config.Channel4Vol}" />
+					</StackPanel>
+				</c:GroupBox>
+				<CheckBox IsChecked="{Binding Config.EnableLowPassFilter}" Content="{l:Translate chkEnableLowPassFilter}" />
+			</c:OptionSection>
+
+			<c:OptionSection Header="{l:Translate tpgEmulation}">
+				<CheckBox IsChecked="{Binding Config.UseBootRom}" Content="{l:Translate chkUseBootRom}" />
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="{l:Translate lblRamPowerOnState}" />
+					<c:EnumComboBox SelectedItem="{Binding Config.RamPowerOnState}" Width="200" />
+				</StackPanel>
+			</c:OptionSection>
+
+			<v:VideoConfigOverrideView DataContext="{Binding Config.ConfigOverrides}" Margin="0 10 0 0" />
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

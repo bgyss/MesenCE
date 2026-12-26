@@ -48,6 +48,15 @@ public partial class ConsoleOverrideConfig : BaseConfig<GameConfig>
 			case ConsoleType.Gba: return ConfigManager.Config.Gba.ConfigOverrides;
 			case ConsoleType.Ws: return ConfigManager.Config.Ws.ConfigOverrides;
 			case ConsoleType.Md: return ConfigManager.Config.Md.ConfigOverrides;
+			case ConsoleType.Atari:
+				if(romInfo.Format == RomFormat.Atari7800) {
+					return ConfigManager.Config.Atari7800.ConfigOverrides;
+				} else {
+					return ConfigManager.Config.Atari2600.ConfigOverrides;
+				}
+			case ConsoleType.Lynx: return ConfigManager.Config.Lynx.ConfigOverrides;
+			case ConsoleType.Nds: return ConfigManager.Config.Nds.ConfigOverrides;
+			case ConsoleType.Saturn: return ConfigManager.Config.Saturn.ConfigOverrides;
 		}
 
 		return null;

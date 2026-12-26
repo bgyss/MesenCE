@@ -1,0 +1,1203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Interface">
+      <UniqueIdentifier>{408276e9-8355-5f00-88d9-1aed6ab9316c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Interface\windows">
+      <UniqueIdentifier>{62801752-2a60-5f58-a844-9c63b89c54c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{e7fe2cd8-f44f-5d14-b00a-dd500e52a245}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common">
+      <UniqueIdentifier>{7b6c74d6-af9a-5d5f-afb6-f0de1292e18e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\compat">
+      <UniqueIdentifier>{cef53d6f-88e5-59ff-9dfb-0c1dc249dcc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\encodings">
+      <UniqueIdentifier>{0ed42bcd-1ddd-5411-be4c-8f9c8bfe22c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\features">
+      <UniqueIdentifier>{9e8ecb51-0f81-555a-8865-177ebfa46344}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\file">
+      <UniqueIdentifier>{e7eefbf3-b78f-567e-ad78-ea8758241a82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\formats">
+      <UniqueIdentifier>{1ee777c6-b798-5b4c-9be2-9accf742627b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\formats\7z">
+      <UniqueIdentifier>{92590d34-70a5-5df8-8ed4-c49cc6056aa6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\formats\chd">
+      <UniqueIdentifier>{1a1b6b35-46ba-5a4d-8ee5-db734a79d2e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\formats\flac">
+      <UniqueIdentifier>{3c677ed5-26b9-576d-a6d6-9185e9db2445}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\formats\mp3">
+      <UniqueIdentifier>{3025fd11-80a9-524e-a889-7c709431c1d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\formats\mpeg1">
+      <UniqueIdentifier>{b5d9f9c3-b4dd-5d42-8f39-6c580ca1fa1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include">
+      <UniqueIdentifier>{73997cce-acca-5cef-9341-175233aa998c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\7z">
+      <UniqueIdentifier>{2899d5fa-dc75-506e-8276-a69002017932}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\cdrom">
+      <UniqueIdentifier>{4733f474-6248-5695-9396-f7abece4724a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\compat">
+      <UniqueIdentifier>{c4e062cc-30a8-50fc-91d9-d28139e36306}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\encodings">
+      <UniqueIdentifier>{a7884719-c7f3-5407-8620-4408b93eb37b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\features">
+      <UniqueIdentifier>{3acc40c5-738a-5ba0-a948-3c9fe24e8e73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\file">
+      <UniqueIdentifier>{0ceb3059-c9ef-577a-82cb-0b3a64ba7559}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\formats">
+      <UniqueIdentifier>{75241c09-11de-5aa8-a202-deef7746e287}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\lists">
+      <UniqueIdentifier>{17780ff0-d2d1-5921-ad3d-5fa3078a42fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\rthreads">
+      <UniqueIdentifier>{ed4985d9-1adf-54f7-8773-bfd4448325ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\streams">
+      <UniqueIdentifier>{e0b449b9-e46a-532d-811b-daf49a732fbc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\string">
+      <UniqueIdentifier>{1519cbea-b79a-550e-b13e-15c59f69bf6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\time">
+      <UniqueIdentifier>{b26d74e9-6474-5825-83fe-c6b276ebdd70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\include\vfs">
+      <UniqueIdentifier>{74714a60-9362-5738-b8c1-a09d3edf35fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\lists">
+      <UniqueIdentifier>{4efc37d2-66e1-5340-95d4-03f447d7ea82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\memmap">
+      <UniqueIdentifier>{272b5c87-60dd-5aec-9945-64fe6edaff72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\queues">
+      <UniqueIdentifier>{272c63d6-cf3d-5f0b-9e12-e8ad4c24eed6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\rthreads">
+      <UniqueIdentifier>{23550552-eb2f-5f33-87e4-96d184e6dfc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\streams">
+      <UniqueIdentifier>{915f00e9-7808-5c58-ae97-96795fa071a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\string">
+      <UniqueIdentifier>{9626d666-2591-511c-827e-9ead2220a2e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\time">
+      <UniqueIdentifier>{1f4dbc3e-38fd-5840-908b-2ab876c5dd3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\libretro-common\vfs">
+      <UniqueIdentifier>{80cc65d9-e9cc-54c8-b725-2aab542c59b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen">
+      <UniqueIdentifier>{ccf0131e-fc2b-5e04-aee3-cc1107fccf9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\cdrom">
+      <UniqueIdentifier>{7c8c457b-965f-5684-afeb-032361fa1cd7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\hash">
+      <UniqueIdentifier>{c943c6ed-b735-5637-8420-4c0a7626b16b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\hw_cpu">
+      <UniqueIdentifier>{580c64e0-2eb0-550e-9307-92109b0178a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\hw_cpu\m68k">
+      <UniqueIdentifier>{fee6d71d-29f4-562c-b82a-fabf21f3c6ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\ss">
+      <UniqueIdentifier>{bb991d20-977e-5ccd-ba9f-53dd17840025}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\ss\cart">
+      <UniqueIdentifier>{54cf3e55-d1a1-528f-856c-a048ba81a6fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\tremor">
+      <UniqueIdentifier>{b4743e2b-c751-5fa5-9373-4c4d8f87e66b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mednafen\video">
+      <UniqueIdentifier>{e7973ac7-7c66-5ee9-9ca2-0291c3b7a333}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Interface\M68k.c">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Interface\SaturnCore.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Interface\SaturnGlue.c">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="src\calendar_rtc.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\disc.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\compat\compat_posix_string.c">
+      <Filter>src\libretro-common\compat</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\compat\compat_strcasestr.c">
+      <Filter>src\libretro-common\compat</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\compat\compat_strl.c">
+      <Filter>src\libretro-common\compat</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\compat\fopen_utf8.c">
+      <Filter>src\libretro-common\compat</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_crc32.c">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_deflate.c">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_huffman.c">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_rzstd.c">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_utf.c">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\encodings\encoding_xxh64.c">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\features\features_cpu.c">
+      <Filter>src\libretro-common\features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\file\file_path.c">
+      <Filter>src\libretro-common\file</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\file\file_path_io.c">
+      <Filter>src\libretro-common\file</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\file\retro_dirent.c">
+      <Filter>src\libretro-common\file</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\formats\7z\r7z_lzma.c">
+      <Filter>src\libretro-common\formats\7z</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\formats\chd\rchd.c">
+      <Filter>src\libretro-common\formats\chd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\formats\flac\rflac.c">
+      <Filter>src\libretro-common\formats\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\formats\mp3\rmp3.c">
+      <Filter>src\libretro-common\formats\mp3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\formats\mpeg1\rmpeg1_ps.c">
+      <Filter>src\libretro-common\formats\mpeg1</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\formats\mpeg1\rmpeg1_video.c">
+      <Filter>src\libretro-common\formats\mpeg1</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\lists\dir_list.c">
+      <Filter>src\libretro-common\lists</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\lists\string_list.c">
+      <Filter>src\libretro-common\lists</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\memmap\memalign.c">
+      <Filter>src\libretro-common\memmap</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\queues\retro_spsc.c">
+      <Filter>src\libretro-common\queues</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\rthreads\rthreads.c">
+      <Filter>src\libretro-common\rthreads</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\streams\file_stream.c">
+      <Filter>src\libretro-common\streams</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\streams\file_stream_transforms.c">
+      <Filter>src\libretro-common\streams</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\string\rstrtod.c">
+      <Filter>src\libretro-common\string</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\string\stdstring.c">
+      <Filter>src\libretro-common\string</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\time\rtime.c">
+      <Filter>src\libretro-common\time</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro-common\vfs\vfs_implementation.c">
+      <Filter>src\libretro-common\vfs</Filter>
+    </ClCompile>
+    <ClCompile Include="src\libretro_settings.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\audioreader.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\CDAccess.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\CDAccess_CCD.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\CDAccess_CHD.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\CDAccess_Image.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\cdromif.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\CDUtility.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\edc_crc32.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\galois.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\l-ec.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\lec.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdrom\recover-raw.c">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\cdstream.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\general.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\hash\crc.c">
+      <Filter>src\mednafen\hash</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\hash\md5.c">
+      <Filter>src\mednafen\hash</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\hash\sha256.c">
+      <Filter>src\mednafen\hash</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\mempatcher.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\settings.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\a64emit.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\ak93c45.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\ar4mp.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\backup.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\bootrom.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\cs1ram.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\extram.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\rom.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\stv.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cart\stv_5881.c">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\cdb.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\db.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\jitdump.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\mpeg.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scsp_dsp_jit.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scsp_dsp_jit_x86.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scu_dsp_gen.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scu_dsp_jit.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scu_dsp_jit_x86.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scu_dsp_jmp.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scu_dsp_misc.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\scu_dsp_mvi.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\sh7095_jit_x86.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\smpc.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\smpc_iodevice.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\sound.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\ss.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\stvio.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\vdp1.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\vdp1_line.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\vdp1_poly.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\vdp1_sprite.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\vdp2.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\vdp2_render.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\ss\x86emit.c">
+      <Filter>src\mednafen\ss</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\state.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\thread_eventcount.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\thread_eventcount_common.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\thread_queue.c">
+      <Filter>src\mednafen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\bitwise.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\block.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\codebook.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\floor0.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\floor1.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\framing.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\info.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\mapping0.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\mdct.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\registry.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\res012.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\sharedbook.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\synthesis.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\vorbisfile.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\tremor\window.c">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mednafen\video\Deinterlacer.c">
+      <Filter>src\mednafen\video</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zip_reader.c">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Interface\SaturnCore.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\SaturnDebug.inc">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\SaturnDebugSteps.inc">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\SaturnGlue.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\windows\strings.h">
+      <Filter>Interface\windows</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\windows\unistd.h">
+      <Filter>Interface\windows</Filter>
+    </ClInclude>
+    <ClInclude Include="src\calendar_rtc.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\disc.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\input.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\encodings\encoding_crc32_tables.h">
+      <Filter>src\libretro-common\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\features\cpu_class.h">
+      <Filter>src\libretro-common\features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\formats\mpeg1\rmpeg1_tables.h">
+      <Filter>src\libretro-common\formats\mpeg1</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\7z\r7z_lzma.h">
+      <Filter>src\libretro-common\include\7z</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\boolean.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\cdrom\cdrom.h">
+      <Filter>src\libretro-common\include\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\compat\fopen_utf8.h">
+      <Filter>src\libretro-common\include\compat</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\compat\intrinsics.h">
+      <Filter>src\libretro-common\include\compat</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\compat\msvc.h">
+      <Filter>src\libretro-common\include\compat</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\compat\posix_string.h">
+      <Filter>src\libretro-common\include\compat</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\compat\strcasestr.h">
+      <Filter>src\libretro-common\include\compat</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\compat\strl.h">
+      <Filter>src\libretro-common\include\compat</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\encodings\crc32.h">
+      <Filter>src\libretro-common\include\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\encodings\deflate.h">
+      <Filter>src\libretro-common\include\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\encodings\huffman.h">
+      <Filter>src\libretro-common\include\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\encodings\rzstd.h">
+      <Filter>src\libretro-common\include\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\encodings\utf.h">
+      <Filter>src\libretro-common\include\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\encodings\xxh64.h">
+      <Filter>src\libretro-common\include\encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\features\features_cpu.h">
+      <Filter>src\libretro-common\include\features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\file\archive_mount.h">
+      <Filter>src\libretro-common\include\file</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\file\file_path.h">
+      <Filter>src\libretro-common\include\file</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\formats\rchd.h">
+      <Filter>src\libretro-common\include\formats</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\formats\rflac.h">
+      <Filter>src\libretro-common\include\formats</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\formats\rmp3.h">
+      <Filter>src\libretro-common\include\formats</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\formats\rmpeg1_ps.h">
+      <Filter>src\libretro-common\include\formats</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\formats\rmpeg1_video.h">
+      <Filter>src\libretro-common\include\formats</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\libretro.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\lists\dir_list.h">
+      <Filter>src\libretro-common\include\lists</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\lists\string_list.h">
+      <Filter>src\libretro-common\include\lists</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\memalign.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\memmap.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_assert.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_atomic.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_common.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_common_api.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_dirent.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_endianness.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_environment.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_horizon.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_inline.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_miscellaneous.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_posix_source.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_spsc.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_timers.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\retro_waitable_spsc.h">
+      <Filter>src\libretro-common\include</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\rthreads\retro_eventcount.h">
+      <Filter>src\libretro-common\include\rthreads</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\rthreads\rthreads.h">
+      <Filter>src\libretro-common\include\rthreads</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\streams\file_stream.h">
+      <Filter>src\libretro-common\include\streams</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\string\rstrtod.h">
+      <Filter>src\libretro-common\include\string</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\string\stdstring.h">
+      <Filter>src\libretro-common\include\string</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\time\rtime.h">
+      <Filter>src\libretro-common\include\time</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation_cdrom.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation_file.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_implementation_saf.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_mtp.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\include\vfs\vfs_span.h">
+      <Filter>src\libretro-common\include\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\queues\retro_waitable_spsc.c">
+      <Filter>src\libretro-common\queues</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\string\rstrtod_pow5.inc">
+      <Filter>src\libretro-common\string</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\vfs\vfs_implementation_nfs.h">
+      <Filter>src\libretro-common\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro-common\vfs\vfs_implementation_smb.h">
+      <Filter>src\libretro-common\vfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\libretro_settings.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\link_sci.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\audioreader.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\CDAccess.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\CDAccess_CCD.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\CDAccess_CHD.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\CDAccess_Image.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\cdromif.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\CDUtility.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\dvdisaster.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\galois-inlines.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdrom\lec.h">
+      <Filter>src\mednafen\cdrom</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\cdstream.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\emuspec.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\general.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\git.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hash\crc.h">
+      <Filter>src\mednafen\hash</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hash\md5.h">
+      <Filter>src\mednafen\hash</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hash\sha256.h">
+      <Filter>src\mednafen\hash</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k.c">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_ham_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_ham_instances.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr.inc">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split0.c">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split0.inc">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split1.c">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_instr_split1.inc">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ABCD_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ADD_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ADDX_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_AND_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ASL_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ASR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BCHG_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BCLR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BSET_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_BTST_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_CHK_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_CLR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_CMP_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_DIVS_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_DIVU_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_EOR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_EXT_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_instances.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_JMP_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_JSR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_LEA_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_LSL_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_LSR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_from_SR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_to_CCR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVE_to_SR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVEA_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVEM_to_MEM_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MOVEM_to_REGS_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MULS_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_MULU_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NBCD_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NEG_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NEGX_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_NOT_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_OR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_PEA_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROL_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_RotateBase_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROXL_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ROXR_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_SBCD_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_Scc_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_ShiftBase_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_SUB_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_Subtract_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_SUBX_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_TAS_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_op_TST_body.inc.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\hw_cpu\m68k\m68k_private.h">
+      <Filter>src\mednafen\hw_cpu\m68k</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\jump.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\mapped_readahead.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\math_ops.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\mdfn_gameinfo.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\mednafen-types.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\mednafen.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\mempatcher.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\save_writer.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\settings-common.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\settings.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\a64emit.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\ak93c45.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\ar4mp.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\backup.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\bootrom.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\cs1ram.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\extram.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\rom.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\stv.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cart\stv_5881.h">
+      <Filter>src\mednafen\ss\cart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\cdb.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\db.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\db_stv.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\jitdump.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\mpeg.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sci_link.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scsp.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scsp.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scsp_dsp_jit.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_aciv1tab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_actab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_btab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_common.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_dmatab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_gentab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_jit.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_jmptab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_misctab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\scu_dsp_mvitab.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_idecodetab2.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_jit.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_mem_dispatch.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_mem_dispatch_proto.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_opdefs.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_ops.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095_sci.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095s_cnorm.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095s_ctable.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sh7095s_rsu.inc">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\smpc.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\smpc_iodevice.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\sound.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\ss.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\ss_init.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\ss_memory.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\ss_state.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\stvio.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\vdp1.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\vdp1_common.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\vdp2.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\vdp2_common.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\vdp2_deinterlace.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\vdp2_render.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\ss\x86emit.h">
+      <Filter>src\mednafen\ss</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\state.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\thread_eventcount.h">
+      <Filter>src\mednafen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\backends.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\block.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\codebook.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\codec_internal.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\ivorbiscodec.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\ivorbisfile.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\lsp_lookup.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\mdct.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\mdct_lookup.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\misc.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\ogg.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\os.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\registry.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\window.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\tremor\window_lookup.h">
+      <Filter>src\mednafen\tremor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\video\Deinterlacer.h">
+      <Filter>src\mednafen\video</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mednafen\video\surface.h">
+      <Filter>src\mednafen\video</Filter>
+    </ClInclude>
+    <ClInclude Include="src\zip_reader.h">
+      <Filter>src</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

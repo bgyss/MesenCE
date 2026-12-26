@@ -20,7 +20,7 @@ public:
 	Sh2TraceLogger(Debugger* debugger, IDebugger* cpuDebugger, MdVdp* vdp, CpuType cpuType);
 
 	void GetTraceRow(string& output, M32xSh2State& cpuState, TraceLogPpuState& ppuState, DisassemblyInfo& disassemblyInfo);
-	void LogPpuState();
+	virtual void LogPpuState();
 
 	__forceinline uint32_t GetProgramCounter(M32xSh2State& state) { return state.PC; }
 	__forceinline uint64_t GetCycleCount(M32xSh2State& state) { return state.CycleCount; }

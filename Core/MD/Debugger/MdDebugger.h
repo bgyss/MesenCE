@@ -52,6 +52,7 @@ class MdDebugger final : public IDebugger
 	unique_ptr<MdVdpTools> _ppuTools;
 	unique_ptr<CallstackManager> _callstackManager;
 	unique_ptr<CodeDataLogger> _codeDataLogger;
+	CodeDataLogger* _cdl = nullptr;
 	unique_ptr<BreakpointManager> _breakpointManager;
 	//Concrete types: ITraceLogger has no virtual destructor, so deleting through it is undefined
 	unique_ptr<MdM68kTraceLogger> _m68kTraceLogger;

@@ -52,6 +52,12 @@ namespace Mesen.Debugger.Utilities
 				entries.AddEntry("R", "$" + ((rawPalette[index] >> 8) & 0x0F).ToString());
 				entries.AddEntry("G", "$" + ((rawPalette[index] >> 4) & 0x0F).ToString());
 				entries.AddEntry("B", "$" + (rawPalette[index] & 0x0F).ToString());
+			} else if(format == RawPaletteFormat.Gbr444) {
+				//Lynx
+				entries.AddEntry("Value", "$" + rawPalette[index].ToString("X3"));
+				entries.AddEntry("R", "$" + (rawPalette[index] & 0x0F).ToString());
+				entries.AddEntry("G", "$" + ((rawPalette[index] >> 8) & 0x0F).ToString());
+				entries.AddEntry("B", "$" + ((rawPalette[index] >> 4) & 0x0F).ToString());
 			} else if(format == RawPaletteFormat.MdCram) {
 				//Mega Drive: 0000BBB0GGG0RRR0
 				entries.AddEntry("Value", "$" + rawPalette[index].ToString("X4"));

@@ -123,6 +123,10 @@ namespace Mesen.Interop
 				CpuType.Gba => GetPpuState<GbaPpuState>(cpuType),
 				CpuType.Ws => GetPpuState<WsPpuState>(cpuType),
 				CpuType.MdM68k or CpuType.MdZ80 or CpuType.McdM68k or CpuType.M32xMaster or CpuType.M32xSlave => GetPpuState<MdVdpState>(cpuType),
+				CpuType.Atari => GetPpuState<AtariVideoState>(cpuType),
+				CpuType.Lynx => GetPpuState<LynxMikeyState>(cpuType),
+				CpuType.NdsArm9 or CpuType.NdsArm7 => GetPpuState<NdsPpuState>(cpuType),
+				CpuType.SaturnMaster or CpuType.SaturnSlave or CpuType.SaturnM68k => GetPpuState<SaturnPpuState>(cpuType),
 				_ => throw new Exception("Unsupported cpu type")
 			};
 		}
@@ -146,6 +150,10 @@ namespace Mesen.Interop
 				CpuType.Gba => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
 				CpuType.Ws => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
 				CpuType.MdM68k or CpuType.MdZ80 or CpuType.McdM68k or CpuType.M32xMaster or CpuType.M32xSlave => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
+				CpuType.Atari => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
+				CpuType.Lynx => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
+				CpuType.NdsArm9 or CpuType.NdsArm7 => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
+				CpuType.SaturnMaster or CpuType.SaturnSlave or CpuType.SaturnM68k => GetPpuToolsState<EmptyPpuToolsState>(cpuType),
 				_ => throw new Exception("Unsupported cpu type")
 			};
 		}
@@ -383,6 +391,14 @@ namespace Mesen.Interop
 		[DllImport(DllPath)] public static extern DebugPaletteInfo GetPaletteInfo(CpuType cpuType, GetPaletteInfoOptions options = new());
 		[DllImport(DllPath)] public static extern void SetPaletteColor(CpuType cpuType, int colorIndex, UInt32 color);
 
+		[DllImport(DllPath)] private static extern void GetAtariPalette(AtariModel model, AtariTvSystem tvSystem, [In, Out] UInt32[] palette);
+		public static UInt32[] GetAtariPalette(AtariModel model, AtariTvSystem tvSystem)
+		{
+			UInt32[] palette = new UInt32[256];
+			DebugApi.GetAtariPalette(model, tvSystem, palette);
+			return palette;
+		}
+
 		[DllImport(DllPath)] public static extern int GetTilePixel(AddressInfo tileAddress, TileFormat format, int x, int y);
 		[DllImport(DllPath)] public static extern void SetTilePixel(AddressInfo tileAddress, TileFormat format, int x, int y, int color);
 
@@ -413,6 +429,8 @@ namespace Mesen.Interop
 		[DllImport(DllPath)] public static extern void SetEventViewerConfig(CpuType cpuType, InteropSmsEventViewerConfig config);
 		[DllImport(DllPath)] public static extern void SetEventViewerConfig(CpuType cpuType, InteropWsEventViewerConfig config);
 		[DllImport(DllPath)] public static extern void SetEventViewerConfig(CpuType cpuType, InteropMdEventViewerConfig config);
+		[DllImport(DllPath)] public static extern void SetEventViewerConfig(CpuType cpuType, InteropAtariEventViewerConfig config);
+		[DllImport(DllPath)] public static extern void SetEventViewerConfig(CpuType cpuType, InteropLynxEventViewerConfig config);
 
 		[DllImport(DllPath, EntryPoint = "GetEventViewerEvent")] private static extern DebugEventInfo GetEventViewerEventWrapper(CpuType cpuType, UInt16 scanline, UInt16 cycle);
 		public static DebugEventInfo? GetEventViewerEvent(CpuType cpuType, UInt16 scanline, UInt16 cycle)
@@ -564,6 +582,11 @@ namespace Mesen.Interop
 				CpuType.McdM68k => state is MdM68kState,
 				CpuType.M32xMaster or CpuType.M32xSlave => state is M32xSh2State,
 				CpuType.MdZ80 => state is SmsCpuState,
+				CpuType.Atari => state is AtariCpuState,
+				CpuType.Lynx => state is LynxCpuState,
+				CpuType.NdsArm9 or CpuType.NdsArm7 => state is GbaCpuState,
+				CpuType.SaturnMaster or CpuType.SaturnSlave => state is M32xSh2State,
+				CpuType.SaturnM68k => state is MdM68kState,
 				_ => false
 			};
 		}
@@ -579,6 +602,10 @@ namespace Mesen.Interop
 				ConsoleType.Gba => state is GbaPpuState,
 				ConsoleType.Ws => state is WsPpuState,
 				ConsoleType.Md => state is MdVdpState,
+				ConsoleType.Atari => state is AtariVideoState,
+				ConsoleType.Lynx => state is LynxMikeyState,
+				ConsoleType.Nds => state is NdsPpuState,
+				ConsoleType.Saturn => state is SaturnPpuState,
 				_ => false
 			};
 		}
@@ -613,6 +640,13 @@ namespace Mesen.Interop
 		McdMemory,
 		M32xMasterMemory,
 		M32xSlaveMemory,
+		AtariMemory,
+		LynxMemory,
+		NdsArm9Memory,
+		NdsArm7Memory,
+		SaturnMasterMemory,
+		SaturnSlaveMemory,
+		SaturnM68kMemory,
 
 		SnesPrgRom,
 		SnesWorkRam,
@@ -719,6 +753,40 @@ namespace Mesen.Interop
 		M32xFrameBuffer,
 		M32xPalette,
 		M32xBootRom,
+
+		AtariPrgRom,
+		AtariWorkRam,
+		AtariCartRam,
+		AtariRiotRam,
+
+		LynxPrgRom,
+		LynxWorkRam,
+		LynxSaveRam,
+		LynxBootRom,
+
+		NdsPrgRom,
+		NdsMainRam,
+		NdsSharedWram,
+		NdsArm7Wram,
+		NdsItcm,
+		NdsDtcm,
+		NdsVideoRam,
+		NdsPaletteRam,
+		NdsSpriteRam,
+		NdsSaveRam,
+		NdsArm9BootRom,
+		NdsArm7BootRom,
+
+		SaturnWorkRamHigh,
+		SaturnWorkRamLow,
+		SaturnVdp1Ram,
+		SaturnVdp1FrameBuffer,
+		SaturnVdp2Ram,
+		SaturnColorRam,
+		SaturnSoundRam,
+		SaturnBackupRam,
+		SaturnCartRam,
+		SaturnBootRom,
 
 		None,
 	}
@@ -1062,6 +1130,58 @@ namespace Mesen.Interop
 		[MarshalAs(UnmanagedType.I1)] public bool ShowPreviousFrameEvents;
 	}
 
+	//Mirrors AtariEventViewerConfig in Core/Atari/Debugger/AtariEventManager.h
+	[StructLayout(LayoutKind.Sequential)]
+	public class InteropAtariEventViewerConfig
+	{
+		public InteropEventViewerCategoryCfg Irq;
+		public InteropEventViewerCategoryCfg Nmi;
+		public InteropEventViewerCategoryCfg MarkedBreakpoints;
+
+		public InteropEventViewerCategoryCfg TiaSyncWrite;
+		public InteropEventViewerCategoryCfg TiaColorWrite;
+		public InteropEventViewerCategoryCfg TiaPlayfieldWrite;
+		public InteropEventViewerCategoryCfg TiaObjectWrite;
+		public InteropEventViewerCategoryCfg TiaPositionWrite;
+		public InteropEventViewerCategoryCfg TiaAudioWrite;
+		public InteropEventViewerCategoryCfg TiaRead;
+
+		public InteropEventViewerCategoryCfg RiotWrite;
+		public InteropEventViewerCategoryCfg RiotRead;
+
+		public InteropEventViewerCategoryCfg MariaSyncWrite;
+		public InteropEventViewerCategoryCfg MariaColorWrite;
+		public InteropEventViewerCategoryCfg MariaListWrite;
+		public InteropEventViewerCategoryCfg MariaRead;
+
+		public InteropEventViewerCategoryCfg PokeyWrite;
+		public InteropEventViewerCategoryCfg PokeyRead;
+
+		[MarshalAs(UnmanagedType.I1)] public bool ShowPreviousFrameEvents;
+	}
+
+	//Mirrors LynxEventViewerConfig in Core/Lynx/Debugger/LynxEventManager.h
+	[StructLayout(LayoutKind.Sequential)]
+	public class InteropLynxEventViewerConfig
+	{
+		public InteropEventViewerCategoryCfg Irq;
+		public InteropEventViewerCategoryCfg MarkedBreakpoints;
+
+		public InteropEventViewerCategoryCfg SuzySpriteWrite;
+		public InteropEventViewerCategoryCfg SuzyMathWrite;
+		public InteropEventViewerCategoryCfg SuzyRead;
+		public InteropEventViewerCategoryCfg CartAccess;
+
+		public InteropEventViewerCategoryCfg MikeyTimerWrite;
+		public InteropEventViewerCategoryCfg MikeyAudioWrite;
+		public InteropEventViewerCategoryCfg MikeyDisplayWrite;
+		public InteropEventViewerCategoryCfg MikeyPaletteWrite;
+		public InteropEventViewerCategoryCfg MikeySystemWrite;
+		public InteropEventViewerCategoryCfg MikeyRead;
+
+		[MarshalAs(UnmanagedType.I1)] public bool ShowPreviousFrameEvents;
+	}
+
 	[StructLayout(LayoutKind.Sequential)]
 	public class InteropWsEventViewerConfig
 	{
@@ -1380,6 +1500,7 @@ namespace Mesen.Interop
 		Rgb444,
 		Bgr444,
 		MdCram, //Mega Drive CRAM word: 0000BBB0GGG0RRR0
+		Gbr444,
 	}
 
 	public unsafe struct DebugPaletteInfo
@@ -1608,7 +1729,14 @@ namespace Mesen.Interop
 		MdZ80,
 		McdM68k,
 		M32xMaster,
-		M32xSlave
+		M32xSlave,
+		Atari,
+		Lynx,
+		NdsArm9,
+		NdsArm7,
+		SaturnMaster,
+		SaturnSlave,
+		SaturnM68k
 	}
 
 	public enum StepType

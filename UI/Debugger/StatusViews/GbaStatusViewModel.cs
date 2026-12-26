@@ -46,8 +46,16 @@ namespace Mesen.Debugger.StatusViews
 		[ObservableProperty] public partial UInt16 Scanline { get; set; }
 		[ObservableProperty] public partial UInt16 Cycle { get; set; }
 
-		public GbaStatusViewModel()
+		private CpuType _cpuType;
+
+		[Obsolete("For designer only")]
+		public GbaStatusViewModel() : this(CpuType.Gba) { }
+
+		//Also used for the processors of the Nintendo DS
+		public GbaStatusViewModel(CpuType cpuType)
 		{
+			_cpuType = cpuType;
+
 			this.ObserveProp([
 				nameof(FlagZero),
 				nameof(FlagCarry),
@@ -77,8 +85,7 @@ namespace Mesen.Debugger.StatusViews
 
 		protected override void InternalUpdateUiState()
 		{
-			GbaCpuState cpu = DebugApi.GetCpuState<GbaCpuState>(CpuType.Gba);
-			GbaPpuState ppu = DebugApi.GetPpuState<GbaPpuState>(CpuType.Gba);
+			GbaCpuState cpu = DebugApi.GetCpuState<GbaCpuState>(_cpuType);
 			UpdateCycleCount(cpu.CycleCount);
 
 			Reg0 = cpu.R[0];
@@ -114,20 +121,27 @@ namespace Mesen.Debugger.StatusViews
 			}
 
 			StringBuilder sb = new StringBuilder();
-			byte[] stackValues = DebugApi.GetMemoryValues(MemoryType.GbaMemory, cpu.R[13], cpu.R[13] + 30 * 4 - 1);
+			byte[] stackValues = DebugApi.GetMemoryValues(_cpuType.ToMemoryType(), cpu.R[13], cpu.R[13] + 30 * 4 - 1);
 			for(int i = 0; i < stackValues.Length; i += 4) {
 				UInt32 value = (uint)stackValues[i] | (uint)(stackValues[i + 1] << 8) | (uint)(stackValues[i + 2] << 16) | (uint)(stackValues[i + 3] << 24);
 				sb.Append($"${value:X8} ");
 			}
 			StackPreview = sb.ToString();
 
-			Scanline = ppu.Scanline;
-			Cycle = ppu.Cycle;
+			if(_cpuType == CpuType.Gba) {
+				GbaPpuState ppu = DebugApi.GetPpuState<GbaPpuState>(_cpuType);
+				Scanline = ppu.Scanline;
+				Cycle = ppu.Cycle;
+			} else {
+				NdsPpuState ppu = DebugApi.GetPpuState<NdsPpuState>(_cpuType);
+				Scanline = (UInt16)ppu.Scanline;
+				Cycle = (UInt16)ppu.Cycle;
+			}
 		}
 
 		protected override void InternalUpdateConsoleState()
 		{
-			GbaCpuState cpu = DebugApi.GetCpuState<GbaCpuState>(CpuType.Gba);
+			GbaCpuState cpu = DebugApi.GetCpuState<GbaCpuState>(_cpuType);
 
 			cpu.R[0] = Reg0;
 			cpu.R[1] = Reg1;
@@ -154,7 +168,7 @@ namespace Mesen.Debugger.StatusViews
 			cpu.CPSR.FiqDisable = FlagFiqDisable;
 			cpu.CPSR.Thumb = FlagThumb;
 
-			DebugApi.SetCpuState(cpu, CpuType.Gba);
+			DebugApi.SetCpuState(cpu, _cpuType);
 		}
 	}
 }

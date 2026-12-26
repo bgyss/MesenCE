@@ -18,6 +18,7 @@ namespace Mesen.Debugger.Utilities
 		private static ConcurrentDictionary<Window, bool> _openedWindows = new();
 		private static ReaderWriterLockSlim _windowNotifLock = new();
 		private static bool _loadingGame = false;
+		private static bool _hasPictureViewers = true;
 
 		public static T CreateDebugWindow<T>(Func<T> createWindow) where T : MesenWindow
 		{
@@ -142,6 +143,12 @@ namespace Mesen.Debugger.Utilities
 				case ConsoleNotificationType.GameLoadFailed:
 					//Load operation is done, allow notifications to be sent to windows
 					_loadingGame = false;
+					if(e.NotificationType == ConsoleNotificationType.GameLoaded) {
+						_hasPictureViewers = EmuApi.GetRomInfo().ConsoleType.HasPictureViewers();
+						if(!_hasPictureViewers) {
+							Dispatcher.UIThread.Post(() => CloseUnsupportedWindows());
+						}
+					}
 					break;
 			}
 
@@ -157,7 +164,7 @@ namespace Mesen.Debugger.Utilities
 				if(_windowNotifLock.TryEnterReadLock(100)) {
 					try {
 						foreach(Window window in _openedWindows.Keys) {
-							if(window is INotificationHandler handler) {
+							if(window is INotificationHandler handler && IsWindowSupported(window)) {
 								handler.ProcessNotification(e);
 							}
 						}
@@ -191,6 +198,28 @@ namespace Mesen.Debugger.Utilities
 				case ConsoleNotificationType.EmulationStopped:
 					Dispatcher.UIThread.Post(() => DebugWindowManager.CloseAllWindows());
 					break;
+			}
+		}
+
+		//These windows can't be used with every console (see ConsoleTypeExtensions.HasPictureViewers)
+		private static bool IsWindowSupported(Window wnd)
+		{
+			return _hasPictureViewers || !(wnd is EventViewerWindow || wnd is RegisterViewerWindow || wnd is TilemapViewerWindow || wnd is TileViewerWindow || wnd is SpriteViewerWindow || wnd is PaletteViewerWindow);
+		}
+
+		private static void CloseUnsupportedWindows()
+		{
+			bool closed = false;
+			foreach(Window window in _openedWindows.Keys) {
+				if(!IsWindowSupported(window)) {
+					window.Close();
+					closed = true;
+				}
+			}
+
+			if(closed) {
+				//The debugger may have paused the previous game
+				EmuApi.Resume();
 			}
 		}
 

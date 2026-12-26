@@ -83,6 +83,11 @@ namespace Mesen.Config
 			foreach(string code in Codes.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)) {
 				encodedCheats.Add(new InteropCheatCode(Type, code));
 			}
+
+			if(Type == CheatType.NdsActionReplay) {
+				//Ends the conditions and loops of this cheat, which would otherwise apply to the next one, too
+				encodedCheats.Add(new InteropCheatCode(Type, "D2000000 00000000"));
+			}
 			return encodedCheats;
 		}
 

@@ -1,0 +1,48 @@
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:cfg="using:Mesen.Config"
+	xmlns:c="using:Mesen.Controls"
+	xmlns:dc="using:Mesen.Debugger.Controls"
+	mc:Ignorable="d"
+	Design.Width="200"
+	Design.Height="400"
+	VerticalAlignment="Stretch"
+	HorizontalAlignment="Stretch"
+	x:DataType="cfg:LynxEventViewerConfig"
+	x:Class="Mesen.Debugger.Views.LynxEventViewerConfigView"
+>
+	<Design.DataContext>
+		<cfg:LynxEventViewerConfig />
+	</Design.DataContext>
+
+	<StackPanel>
+		<c:OptionSection Header="Suzy" Margin="0" />
+		<StackPanel>
+			<dc:EventViewerCategoryControl Text="Sprites (writes)" Config="{Binding SuzySpriteWrite}" />
+			<dc:EventViewerCategoryControl Text="Math (writes)" Config="{Binding SuzyMathWrite}" />
+			<dc:EventViewerCategoryControl Text="Reads" Config="{Binding SuzyRead}" />
+			<dc:EventViewerCategoryControl Text="Cartridge" Config="{Binding CartAccess}" />
+		</StackPanel>
+
+		<c:OptionSection Header="Mikey" />
+		<StackPanel>
+			<dc:EventViewerCategoryControl Text="Timers (writes)" Config="{Binding MikeyTimerWrite}" />
+			<dc:EventViewerCategoryControl Text="Sound (writes)" Config="{Binding MikeyAudioWrite}" />
+			<dc:EventViewerCategoryControl Text="Display (writes)" Config="{Binding MikeyDisplayWrite}" />
+			<dc:EventViewerCategoryControl Text="Palette (writes)" Config="{Binding MikeyPaletteWrite}" />
+			<dc:EventViewerCategoryControl Text="Other writes" Config="{Binding MikeySystemWrite}" />
+			<dc:EventViewerCategoryControl Text="Reads" Config="{Binding MikeyRead}" />
+		</StackPanel>
+
+		<c:OptionSection Header="Other events" />
+		<StackPanel>
+			<dc:EventViewerCategoryControl Text="IRQ" Config="{Binding Irq}" />
+			<dc:EventViewerCategoryControl Text="Marked Breakpoints" Config="{Binding MarkedBreakpoints}" />
+		</StackPanel>
+
+		<CheckBox Margin="0 10 0 0" IsChecked="{Binding ShowPreviousFrameEvents}" Content="Show previous frame events" />
+	</StackPanel>
+</UserControl>

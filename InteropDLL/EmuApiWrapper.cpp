@@ -13,6 +13,7 @@
 #include "Core/Shared/CheatManager.h"
 #include "Core/Shared/DebuggerRequest.h"
 #include "Core/Netplay/GameClient.h"
+#include "Core/Saturn/SaturnConsole.h"
 #include "Utilities/ArchiveReader.h"
 #include "Utilities/FolderUtilities.h"
 #include "Utilities/StringUtilities.h"
@@ -115,7 +116,7 @@ extern "C"
 			_viewerHandle = viewerHandle;
 			_softwareRenderer = softwareRenderer;
 
-			_emu->SetAudioVideoInitCallback(noVideo ? nullptr : InitSoundManager, noAudio ? nullptr : InitRenderer);
+			_emu->SetAudioVideoInitCallback(noAudio ? nullptr : InitSoundManager, noVideo ? nullptr : InitRenderer);
 
 			if(!noInput) {
 #ifdef _WIN32
@@ -196,7 +197,7 @@ extern "C"
 		std::ostringstream out;
 		unique_ptr<ArchiveReader> reader = ArchiveReader::GetReader(filename);
 		if(reader) {
-			for(string romName : reader->GetFileList(VirtualFile::RomExtensions)) {
+			for(string romName : reader->GetRomFileList()) {
 				out << romName << "[!|!]";
 			}
 		}
@@ -315,6 +316,36 @@ extern "C"
 		StringUtilities::CopyToBuffer(_emu->GetHash(hashType), outBuffer, maxLength);
 	}
 
+	DllExport void __stdcall GetSaturnDiscs(char* outBuffer, uint32_t maxLength)
+	{
+		string discs;
+		shared_ptr<IConsole> console = _emu->GetConsole();
+		if(SaturnConsole* saturn = dynamic_cast<SaturnConsole*>(console.get())) {
+			for(string& disc : saturn->GetDiscList()) {
+				discs += disc + "\n";
+			}
+		}
+		StringUtilities::CopyToBuffer(discs, outBuffer, maxLength);
+	}
+
+	DllExport void __stdcall GetSaturnCurrentDisc(char* outBuffer, uint32_t maxLength)
+	{
+		string disc;
+		shared_ptr<IConsole> console = _emu->GetConsole();
+		if(SaturnConsole* saturn = dynamic_cast<SaturnConsole*>(console.get())) {
+			disc = saturn->GetCurrentDisc();
+		}
+		StringUtilities::CopyToBuffer(disc, outBuffer, maxLength);
+	}
+
+	DllExport void __stdcall ChangeSaturnDisc(char* filename)
+	{
+		shared_ptr<IConsole> console = _emu->GetConsole();
+		if(SaturnConsole* saturn = dynamic_cast<SaturnConsole*>(console.get())) {
+			saturn->ChangeDisc(filename);
+		}
+	}
+
 	DllExport void __stdcall InputBarcode(uint64_t barcode, uint32_t digitCount)
 	{
 		_emu->InputBarcode(barcode, digitCount);
@@ -349,9 +380,9 @@ extern "C"
 	{
 		_emu->GetSaveStateManager()->LoadState(stateIndex);
 	}
-	DllExport void __stdcall SaveStateFile(char* filepath)
+	DllExport void __stdcall SaveStateFile(char* filepath, bool compress)
 	{
-		_emu->GetSaveStateManager()->SaveState(filepath);
+		_emu->GetSaveStateManager()->SaveState(filepath, true, compress);
 	}
 
 	DllExport void __stdcall LoadStateFile(char* filepath)

@@ -253,10 +253,19 @@ namespace Mesen.Debugger.Windows
 					Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.GoToAddress),
 					OnClick = async () => {
 						MemoryType memType = _model.Config.MemoryType;
+						bool useMemoryMap = memType.HasMemoryMapAddresses() && !memType.IsRelativeMemory();
+						if(useMemoryMap) {
+							//Any address of the console's memory map can be used
+							memType = EmuApi.GetRomInfo().ConsoleType.GetMainCpuType().ToMemoryType();
+						}
 						int? address = await new GoToWindow(memType.ToCpuType(), memType, DebugApi.GetMemorySize(memType) - 1).ShowCenteredDialog<int?>(this);
 						if(address != null) {
-							_editor.SetCursorPosition(address.Value, scrollToTop: true);
-							_editor.Focus();
+							if(useMemoryMap) {
+								GoToMemoryMapAddress(address.Value);
+							} else {
+								_editor.SetCursorPosition(address.Value, scrollToTop: true);
+								_editor.Focus();
+							}
 						}
 					}
 				},
@@ -375,6 +384,30 @@ namespace Mesen.Debugger.Windows
 			DebugShortcutManager.RegisterActions(this, _model.SearchMenuItems);
 		}
 
+		private void GoToMemoryMapAddress(int address)
+		{
+			//Position in the current memory
+			MemoryType memType = _model.Config.MemoryType;
+			int size = DebugApi.GetMemorySize(memType);
+			int position = address - memType.GetBaseAddress();
+			if(position < 0 || position >= size) {
+				position = address;
+			}
+
+			if(position < size) {
+				SetCursorPosition(memType, position);
+			} else {
+				//Address of another memory (or of the console's registers)
+				AddressInfo relAddr = new AddressInfo() { Address = address, Type = EmuApi.GetRomInfo().ConsoleType.GetMainCpuType().ToMemoryType() };
+				AddressInfo absAddr = DebugApi.GetAbsoluteAddress(relAddr);
+				if(absAddr.Address >= 0) {
+					SetCursorPosition(absAddr.Type, absAddr.Address);
+				} else {
+					SetCursorPosition(relAddr.Type, relAddr.Address);
+				}
+			}
+		}
+
 		private void OpenSearchWindow()
 		{
 			if(_searchWnd == null) {
@@ -416,7 +449,7 @@ namespace Mesen.Debugger.Windows
 				ActionType = ActionType.ViewInMemoryViewer,
 				DynamicText = () => ResourceHelper.GetMessage("ViewInAction", (GetAddress() is AddressInfo addr) ? ResourceHelper.GetEnumText(addr.Type) : "[n/a]"),
 				IsVisible = () => GetAddress() != null,
-				HintText = () => "$" + _editor.SelectionStart.ToString("X2"),
+				HintText = () => "$" + _model.Config.MemoryType.GetAddressText(_editor.SelectionStart),
 				OnClick = () => {
 					if(GetAddress() is AddressInfo addr) {
 						SetCursorPosition(addr.Type, addr.Address);
@@ -447,7 +480,7 @@ namespace Mesen.Debugger.Windows
 				ActionType = ActionType.ViewInDebugger,
 				Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.MemoryViewer_ViewInDebugger),
 				IsEnabled = () => GetAddress() != null,
-				HintText = () => "$" + _editor.SelectionStart.ToString("X2"),
+				HintText = () => "$" + _model.Config.MemoryType.GetAddressText(_editor.SelectionStart),
 				OnClick = () => {
 					AddressInfo? relAddr = GetAddress();
 					if(relAddr?.Address >= 0) {
@@ -528,7 +561,7 @@ namespace Mesen.Debugger.Windows
 
 			return new ContextMenuAction() {
 				ActionType = ActionType.EditLabel,
-				HintText = () => "$" + _editor.SelectionStart.ToString("X2"),
+				HintText = () => "$" + _model.Config.MemoryType.GetAddressText(_editor.SelectionStart),
 				Shortcut = () => ConfigManager.Config.Debug.Shortcuts.Get(DebuggerShortcut.MemoryViewer_EditLabel),
 
 				IsEnabled = () => GetAddress(_model.Config.MemoryType, _editor.SelectionStart) != null,
@@ -623,9 +656,10 @@ namespace Mesen.Debugger.Windows
 				HintText = () => GetAddressRange(),
 				IsVisible = () => _model.Config.MemoryType.SupportsFreezeAddress(),
 				OnClick = () => {
-					UInt32 start = (UInt32)_editor.SelectionStart;
-					UInt32 end = (UInt32)(_editor.SelectionStart + Math.Max(1, _editor.SelectionLength) - 1);
-					DebugApi.UpdateFrozenAddresses(_model.Config.MemoryType.ToCpuType(), start, end, action == ActionType.FreezeMemory);
+					MemoryType memType = _model.Config.MemoryType;
+					UInt32 start = memType.GetFreezeAddressOffset() + (UInt32)_editor.SelectionStart;
+					UInt32 end = start + (UInt32)Math.Max(1, _editor.SelectionLength) - 1;
+					DebugApi.UpdateFrozenAddresses(memType.ToCpuType(), start, end, action == ActionType.FreezeMemory);
 				},
 				Shortcut = () => cfg.Shortcuts.Get(shortcut)
 			};
@@ -643,9 +677,10 @@ namespace Mesen.Debugger.Windows
 
 		private string GetAddressRange()
 		{
-			string address = "$" + _editor.SelectionStart.ToString("X2");
+			MemoryType memType = _model.Config.MemoryType;
+			string address = "$" + memType.GetAddressText(_editor.SelectionStart);
 			if(_editor.SelectionLength > 1) {
-				address += "-$" + (_editor.SelectionStart + _editor.SelectionLength - 1).ToString("X2");
+				address += "-$" + memType.GetAddressText(_editor.SelectionStart + _editor.SelectionLength - 1);
 			}
 			return address;
 		}

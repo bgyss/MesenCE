@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Mesen.Debugger.StatusViews
 {
-	//32X SH-2 (master or slave). R15 is the stack pointer.
+	//SH-2 (master or slave) of the 32X or the Saturn. R15 is the stack pointer.
 	public partial class Sh2StatusViewModel : BaseConsoleStatusViewModel
 	{
 		[ObservableProperty] public partial UInt32 RegR0 { get; set; }
@@ -72,7 +72,6 @@ namespace Mesen.Debugger.StatusViews
 		protected override void InternalUpdateUiState()
 		{
 			M32xSh2State cpu = DebugApi.GetCpuState<M32xSh2State>(_cpuType);
-			MdVdpState vdp = DebugApi.GetPpuState<MdVdpState>(CpuType.MdM68k);
 			UpdateCycleCount(cpu.CycleCount);
 			RegR0 = cpu.R[0];
 			RegR1 = cpu.R[1];
@@ -98,13 +97,21 @@ namespace Mesen.Debugger.StatusViews
 			RegMACL = cpu.MACL;
 			RegSR = cpu.SR;
 			Sleeping = cpu.Sleeping;
-			Scanline = vdp.Scanline;
-			Cycle = vdp.HClock;
+			bool isSaturn = _cpuType is CpuType.SaturnMaster or CpuType.SaturnSlave;
+			if(isSaturn) {
+				SaturnPpuState ppu = DebugApi.GetPpuState<SaturnPpuState>(_cpuType);
+				Scanline = (UInt16)ppu.Scanline;
+				Cycle = (UInt16)ppu.Cycle;
+			} else {
+				MdVdpState vdp = DebugApi.GetPpuState<MdVdpState>(CpuType.MdM68k);
+				Scanline = vdp.Scanline;
+				Cycle = vdp.HClock;
+			}
 
 			MemoryType memType = _cpuType.ToMemoryType();
 			StringBuilder sb = new StringBuilder();
 			for(UInt32 i = 0; i < 32; i += 4) {
-				UInt32 addr = (cpu.R[15] + i) & 0x1FFFFFFF;
+				UInt32 addr = (cpu.R[15] + i) & (isSaturn ? 0x07FFFFFFu : 0x1FFFFFFFu);
 				sb.Append($"${DebugApi.GetMemoryValue(memType, addr):X2}{DebugApi.GetMemoryValue(memType, addr + 1):X2}{DebugApi.GetMemoryValue(memType, addr + 2):X2}{DebugApi.GetMemoryValue(memType, addr + 3):X2} ");
 			}
 			StackPreview = sb.ToString();

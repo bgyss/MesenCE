@@ -56,6 +56,7 @@ namespace Mesen.Debugger.ViewModels
 			for(int i = 0; i < stackFrames.Length; i++) {
 				bool isMapped = DebugApi.GetRelativeAddress(stackFrames[i].AbsSource, CpuType).Address >= 0;
 				stack.Insert(0, new StackInfo() {
+					CpuType = CpuType,
 					EntryPoint = GetEntryPoint(i == 0 ? null : stackFrames[i - 1]),
 					EntryPointAddr = i == 0 ? null : stackFrames[i - 1].AbsTarget,
 					RelAddress = stackFrames[i].Source,
@@ -67,6 +68,7 @@ namespace Mesen.Debugger.ViewModels
 
 			//Add current location
 			stack.Insert(0, new StackInfo() {
+				CpuType = CpuType,
 				EntryPoint = GetEntryPoint(stackFrames.Length > 0 ? stackFrames[^1] : null),
 				EntryPointAddr = stackFrames.Length > 0 ? stackFrames[^1].AbsTarget : null,
 				RelAddress = DebugApi.GetProgramCounter(CpuType, true),
@@ -150,16 +152,17 @@ namespace Mesen.Debugger.ViewModels
 
 	public class StackInfo
 	{
+		public CpuType CpuType { get; set; }
 		public string EntryPoint { get; set; } = "";
 
-		public string PcAddress => $"${RelAddress:X4}";
+		public string PcAddress => "$" + RelAddress.ToString("X" + CpuType.GetAddressSize());
 
 		public string AbsAddress
 		{
 			get
 			{
 				if(Address.Address >= 0) {
-					return $"${Address.Address:X4} [{Address.Type.GetShortName()}]";
+					return "$" + Address.Type.GetAddressText(Address.Address, "X4") + " [" + Address.Type.GetShortName() + "]";
 				} else {
 					return "";
 				}

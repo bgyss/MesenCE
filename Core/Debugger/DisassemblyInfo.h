@@ -66,6 +66,7 @@ public:
 	bool IsReturnInstruction();
 
 	bool CanDisassembleNextOp();
+	bool HasFinalDelaySlot(); //SH-2 jumps and returns: the code ends after the next instruction
 
 	bool IsUnconditionalJump();
 	bool IsJump();

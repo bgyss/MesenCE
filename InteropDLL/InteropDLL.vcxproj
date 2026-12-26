@@ -218,11 +218,17 @@
     <ClCompile Include="TestApiWrapper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BeetleSaturn\BeetleSaturn.vcxproj">
+      <Project>{7d1b6c0a-4e5f-4c39-a7f2-5b0e9c3d8a61}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\Core\Core.vcxproj">
       <Project>{78fef1a1-6df1-4cbb-a373-ae6fa7ce5ce0}</Project>
     </ProjectReference>
     <ProjectReference Include="..\Lua\Lua.vcxproj">
       <Project>{b609e0a0-5050-4871-91d6-e760633bcdd1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\MelonDS\MelonDS.vcxproj">
+      <Project>{0e3c1c55-6d5b-4e0c-9d6b-3a7b8e5b1d42}</Project>
     </ProjectReference>
     <ProjectReference Include="..\SevenZip\SevenZip.vcxproj">
       <Project>{52c4ba3a-e699-4305-b23f-c9083fd07ab6}</Project>

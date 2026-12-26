@@ -28,6 +28,13 @@ public:
 			case CpuType::McdM68k: return MemoryType::McdMemory;
 			case CpuType::M32xMaster: return MemoryType::M32xMasterMemory;
 			case CpuType::M32xSlave: return MemoryType::M32xSlaveMemory;
+			case CpuType::Atari: return MemoryType::AtariMemory;
+			case CpuType::Lynx: return MemoryType::LynxMemory;
+			case CpuType::NdsArm9: return MemoryType::NdsArm9Memory;
+			case CpuType::NdsArm7: return MemoryType::NdsArm7Memory;
+			case CpuType::SaturnMaster: return MemoryType::SaturnMasterMemory;
+			case CpuType::SaturnSlave: return MemoryType::SaturnSlaveMemory;
+			case CpuType::SaturnM68k: return MemoryType::SaturnM68kMemory;
 		}
 
 		throw std::runtime_error("Invalid CPU type");
@@ -54,6 +61,13 @@ public:
 			case CpuType::McdM68k: return 6;
 			case CpuType::M32xMaster: return 8;
 			case CpuType::M32xSlave: return 8;
+			case CpuType::Atari: return 4;
+			case CpuType::Lynx: return 4;
+			case CpuType::NdsArm9: return 8;
+			case CpuType::NdsArm7: return 8;
+			case CpuType::SaturnMaster: return 8;
+			case CpuType::SaturnSlave: return 8;
+			case CpuType::SaturnM68k: return 6;
 		}
 
 		throw std::runtime_error("Invalid CPU type");
@@ -64,6 +78,8 @@ public:
 		switch(type) {
 			case CpuType::St018:
 			case CpuType::Gba:
+			case CpuType::NdsArm9:
+			case CpuType::NdsArm7:
 				return ByteCodeFormat::HexValue;
 		}
 
@@ -224,6 +240,57 @@ public:
 			case MemoryType::M32xSlaveMemory:
 				return CpuType::M32xSlave;
 
+			case MemoryType::AtariMemory:
+			case MemoryType::AtariPrgRom:
+			case MemoryType::AtariWorkRam:
+			case MemoryType::AtariCartRam:
+			case MemoryType::AtariRiotRam:
+				return CpuType::Atari;
+
+			case MemoryType::LynxMemory:
+			case MemoryType::LynxPrgRom:
+			case MemoryType::LynxWorkRam:
+			case MemoryType::LynxSaveRam:
+			case MemoryType::LynxBootRom:
+				return CpuType::Lynx;
+
+			case MemoryType::NdsArm9Memory:
+			case MemoryType::NdsPrgRom:
+			case MemoryType::NdsMainRam:
+			case MemoryType::NdsSharedWram:
+			case MemoryType::NdsItcm:
+			case MemoryType::NdsDtcm:
+			case MemoryType::NdsVideoRam:
+			case MemoryType::NdsPaletteRam:
+			case MemoryType::NdsSpriteRam:
+			case MemoryType::NdsSaveRam:
+			case MemoryType::NdsArm9BootRom:
+				return CpuType::NdsArm9;
+
+			case MemoryType::NdsArm7Memory:
+			case MemoryType::NdsArm7Wram:
+			case MemoryType::NdsArm7BootRom:
+				return CpuType::NdsArm7;
+
+			case MemoryType::SaturnMasterMemory:
+			case MemoryType::SaturnWorkRamHigh:
+			case MemoryType::SaturnWorkRamLow:
+			case MemoryType::SaturnVdp1Ram:
+			case MemoryType::SaturnVdp1FrameBuffer:
+			case MemoryType::SaturnVdp2Ram:
+			case MemoryType::SaturnColorRam:
+			case MemoryType::SaturnBackupRam:
+			case MemoryType::SaturnCartRam:
+			case MemoryType::SaturnBootRom:
+				return CpuType::SaturnMaster;
+
+			case MemoryType::SaturnSlaveMemory:
+				return CpuType::SaturnSlave;
+
+			case MemoryType::SaturnM68kMemory:
+			case MemoryType::SaturnSoundRam:
+				return CpuType::SaturnM68k;
+
 			default:
 				throw std::runtime_error("Invalid CPU type");
 		}
@@ -236,7 +303,7 @@ public:
 
 	static constexpr MemoryType GetLastCpuMemoryType()
 	{
-		return MemoryType::M32xSlaveMemory;
+		return MemoryType::SaturnM68kMemory;
 	}
 
 	static constexpr bool IsPpuMemory(MemoryType memType)
@@ -278,6 +345,66 @@ public:
 			case MemoryType::MdVScrollRam:
 				return true;
 
+			case MemoryType::NdsVideoRam:
+			case MemoryType::NdsPaletteRam:
+			case MemoryType::NdsSpriteRam:
+				return true;
+
+			case MemoryType::SaturnVdp1Ram:
+			case MemoryType::SaturnVdp1FrameBuffer:
+			case MemoryType::SaturnVdp2Ram:
+			case MemoryType::SaturnColorRam:
+				return true;
+
+			default:
+				return false;
+		}
+	}
+
+	//Order of the bytes of the 16 and 32-bit values. The 68000 and the SH-2 store the upper byte first.
+	static constexpr bool IsBigEndian(MemoryType memType)
+	{
+		switch(memType) {
+			case MemoryType::MdMemory:
+			case MemoryType::MdPrgRom:
+			case MemoryType::MdWorkRam:
+			case MemoryType::MdSaveRam:
+			case MemoryType::MdVideoRam:
+			case MemoryType::MdTmssRom:
+				//Not the palette and the vertical scroll RAM: they are arrays of 16-bit values in the emulator's own order
+				return true;
+
+			case MemoryType::McdMemory:
+			case MemoryType::McdPrgRam:
+			case MemoryType::McdWordRam:
+			case MemoryType::McdBackupRam:
+			case MemoryType::McdPcmRam:
+			case MemoryType::McdCdcRam:
+			case MemoryType::McdBios:
+				return true;
+
+			case MemoryType::M32xMasterMemory:
+			case MemoryType::M32xSlaveMemory:
+			case MemoryType::M32xSdram:
+			case MemoryType::M32xFrameBuffer:
+			case MemoryType::M32xBootRom:
+				return true;
+
+			case MemoryType::SaturnMasterMemory:
+			case MemoryType::SaturnSlaveMemory:
+			case MemoryType::SaturnM68kMemory:
+			case MemoryType::SaturnWorkRamHigh:
+			case MemoryType::SaturnWorkRamLow:
+			case MemoryType::SaturnVdp1Ram:
+			case MemoryType::SaturnVdp1FrameBuffer:
+			case MemoryType::SaturnVdp2Ram:
+			case MemoryType::SaturnColorRam:
+			case MemoryType::SaturnSoundRam:
+			case MemoryType::SaturnBackupRam:
+			case MemoryType::SaturnCartRam:
+			case MemoryType::SaturnBootRom:
+				return true;
+
 			default:
 				return false;
 		}
@@ -300,6 +427,9 @@ public:
 			case MemoryType::GbaPrgRom:
 			case MemoryType::WsPrgRom:
 			case MemoryType::MdPrgRom:
+			case MemoryType::AtariPrgRom:
+			case MemoryType::LynxPrgRom:
+			case MemoryType::NdsPrgRom:
 				return true;
 
 			default:
@@ -323,6 +453,9 @@ public:
 			case MemoryType::MdTmssRom:
 			case MemoryType::McdBios:
 			case MemoryType::M32xBootRom:
+			case MemoryType::NdsArm9BootRom:
+			case MemoryType::NdsArm7BootRom:
+			case MemoryType::SaturnBootRom:
 				return true;
 
 			default:
@@ -348,6 +481,9 @@ public:
 			case MemoryType::WsCartRam:
 			case MemoryType::MdSaveRam:
 			case MemoryType::McdBackupRam:
+			case MemoryType::NdsSaveRam:
+			case MemoryType::SaturnBackupRam:
+			case MemoryType::SaturnCartRam:
 				return false;
 
 			default:
@@ -357,7 +493,14 @@ public:
 
 	static constexpr CpuType GetLastCpuType()
 	{
-		return CpuType::M32xSlave;
+		return CpuType::SaturnM68k;
+	}
+
+	//False for memory that can't contain code, and that is too big (the DS's cartridges have up to 512 MB) to store
+	//the disassembly and the number of accesses of each byte
+	static constexpr bool SupportsAccessInfo(MemoryType memType)
+	{
+		return memType != MemoryType::NdsPrgRom && memType != MemoryType::NdsSaveRam && memType != MemoryType::SaturnVdp1FrameBuffer && memType != MemoryType::SaturnBackupRam;
 	}
 
 	static string AddressToHex(CpuType cpuType, int32_t address)

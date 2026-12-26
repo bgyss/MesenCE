@@ -202,6 +202,12 @@ enum EvalValues : int64_t
 	RegBP,
 	RegIP,
 
+	RegPR,
+	RegGBR,
+	RegVBR,
+	RegMACH,
+	RegMACL,
+
 	FirstLabelIndex,
 };
 
@@ -288,6 +294,18 @@ private:
 
 	unordered_map<string, int64_t>& GetWsTokens();
 	int64_t GetWsTokenValue(int64_t token, EvalResultType& resultType);
+
+	unordered_map<string, int64_t>& GetAtariTokens();
+	int64_t GetAtariTokenValue(int64_t token, EvalResultType& resultType);
+
+	unordered_map<string, int64_t>& GetLynxTokens();
+	int64_t GetLynxTokenValue(int64_t token, EvalResultType& resultType);
+
+	unordered_map<string, int64_t>& GetNdsTokens();
+	int64_t GetNdsTokenValue(int64_t token, EvalResultType& resultType);
+
+	unordered_map<string, int64_t>& GetSaturnTokens();
+	int64_t GetSaturnTokenValue(int64_t token, EvalResultType& resultType);
 
 	unordered_map<string, int64_t>& GetMdM68kTokens();
 	int64_t GetMdM68kTokenValue(int64_t token, EvalResultType& resultType);

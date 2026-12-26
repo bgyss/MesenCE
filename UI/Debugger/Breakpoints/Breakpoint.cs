@@ -110,12 +110,10 @@ namespace Mesen.Debugger
 
 		public string GetAddressString(bool showLabel)
 		{
-			string addr = "";
 			string format = MemoryType.GetFormatString();
-			if(StartAddress == EndAddress) {
-				addr += $"${StartAddress.ToString(format)}";
-			} else {
-				addr = $"${StartAddress.ToString(format)} - ${EndAddress.ToString(format)}";
+			string addr = "$" + MemoryType.GetAddressText((int)StartAddress, format);
+			if(StartAddress != EndAddress) {
+				addr += " - $" + MemoryType.GetAddressText((int)EndAddress, format);
 			}
 
 			if(showLabel) {

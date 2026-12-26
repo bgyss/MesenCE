@@ -131,7 +131,9 @@ int BreakpointManager::InternalCheckBreakpoint(MemoryOperationInfo operationInfo
 			}
 
 			if(breakpoints[i].IsMarked() && processMarkedBreakpoints) {
-				_eventManager->AddEvent(DebugEventType::Breakpoint, operationInfo, breakpoints[i].GetId());
+				if(_eventManager) {
+					_eventManager->AddEvent(DebugEventType::Breakpoint, operationInfo, breakpoints[i].GetId());
+				}
 			}
 			if(breakpoints[i].IsEnabled()) {
 				return breakpoints[i].GetId();

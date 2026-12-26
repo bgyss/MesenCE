@@ -4,6 +4,7 @@
 #include <sstream>
 #include <algorithm>
 #include "FolderUtilities.h"
+#include "VirtualFile.h"
 #include "ZipReader.h"
 #include "SZReader.h"
 
@@ -43,6 +44,16 @@ vector<string> ArchiveReader::GetFileList(std::initializer_list<string> extensio
 		}
 	}
 
+	return filenames;
+}
+
+vector<string> ArchiveReader::GetRomFileList()
+{
+	vector<string> filenames = GetFileList(VirtualFile::RomExtensions);
+	if(filenames.empty()) {
+		//.bin is also used by CD tracks, firmware, etc. - only list these files when there is nothing else to load
+		filenames = GetFileList({ ".bin" });
+	}
 	return filenames;
 }
 

@@ -7,7 +7,7 @@
 #include "NES/Debugger/NesDisUtils.h"
 #include "Debugger/LabelManager.h"
 
-NesAssembler::NesAssembler(LabelManager* labelManager) : Base6502Assembler<NesAddrMode>(labelManager, CpuType::Nes)
+NesAssembler::NesAssembler(LabelManager* labelManager, CpuType cpuType) : Base6502Assembler<NesAddrMode>(labelManager, cpuType)
 {
 }
 

@@ -53,6 +53,12 @@
 		<DataTemplate DataType="{x:Type cfg:MdEventViewerConfig}">
 			<v:MdEventViewerConfigView />
 		</DataTemplate>
+		<DataTemplate DataType="{x:Type cfg:AtariEventViewerConfig}">
+			<v:AtariEventViewerConfigView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type cfg:LynxEventViewerConfig}">
+			<v:LynxEventViewerConfigView />
+		</DataTemplate>
 		<DataTemplate DataType="{x:Type cfg:WsEventViewerConfig}">
 			<v:WsEventViewerConfigView />
 		</DataTemplate>	

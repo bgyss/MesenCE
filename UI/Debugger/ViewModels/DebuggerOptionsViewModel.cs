@@ -16,6 +16,8 @@ namespace Mesen.Debugger.ViewModels
 		public bool IsSms { get; }
 		public bool IsGba { get; }
 		public bool IsWs { get; }
+		public bool IsAtari { get; }
+		public bool IsLynx { get; }
 
 		public bool HasSpecificBreakOptions { get; }
 
@@ -32,8 +34,10 @@ namespace Mesen.Debugger.ViewModels
 			IsSms = cpuType == CpuType.Sms;
 			IsGba = cpuType == CpuType.Gba;
 			IsWs = cpuType == CpuType.Ws;
+			IsAtari = cpuType == CpuType.Atari;
+			IsLynx = cpuType == CpuType.Lynx;
 
-			HasSpecificBreakOptions = IsSnes || IsSpc || IsNes || IsGameboy || IsPce || IsSms || IsGba || IsWs;
+			HasSpecificBreakOptions = IsSnes || IsSpc || IsNes || IsGameboy || IsPce || IsSms || IsGba || IsWs || IsAtari || IsLynx;
 		}
 	}
 }

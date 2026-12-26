@@ -55,6 +55,16 @@ namespace Mesen.Controls
 			NavigateTo(ConfigWindowTab.Gba);
 		}
 
+		private void OnClickNds(object sender, RoutedEventArgs e)
+		{
+			NavigateTo(ConfigWindowTab.Nds);
+		}
+
+		private void OnClickSaturn(object sender, RoutedEventArgs e)
+		{
+			NavigateTo(ConfigWindowTab.Saturn);
+		}
+
 		private void OnClickPcEngine(object sender, RoutedEventArgs e)
 		{
 			NavigateTo(ConfigWindowTab.PcEngine);
@@ -73,6 +83,11 @@ namespace Mesen.Controls
 		private void OnClickMd(object sender, RoutedEventArgs e)
 		{
 			NavigateTo(ConfigWindowTab.Md);
+		}
+
+		private void OnClickAtari(object sender, RoutedEventArgs e)
+		{
+			NavigateTo(ConfigWindowTab.Atari);
 		}
 
 		private void NavigateTo(ConfigWindowTab console)

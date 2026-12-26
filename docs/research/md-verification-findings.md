@@ -549,6 +549,30 @@ pulse covers exactly one envelope step. (Earlier KNOWN texts said "well under on
   (`up`, `down`, `left`, `right`, `start`, `a`, `b`, `c`, `x`, `y`, `z`, `mode`; mouse and guns
   also `x`/`y` coordinates). Found while writing the accessory tests, which depend on it.
 
+### D6. Freeze in the Work RAM view; 16-bit writes and RAM copies ignored it (2026-12-24, fixed)
+
+- Before: the memory viewer's Freeze/Unfreeze only appeared in CPU address space views ("68000
+  Memory"), not in "Work RAM". Now they do (menu, shortcuts, frozen byte colour). They freeze the
+  byte's 68000 address, $FF0000 + offset (as `MdMemoryManager::GetRelativeAddress`), so both views
+  share one list.
+- Repro: `tools/md-freeze-check` has a built-in cartridge that writes to Work RAM with byte, word,
+  long, `movem`, read-modify-write and short-address instructions. The core before this change fails
+  8 of its 11 scenarios:
+  - `Debugger::ProcessMemoryWrite` only looked up the word's own address: a frozen odd byte still
+    changed with a 16-bit write, and a frozen even byte also held the byte after it;
+  - a write through another copy of Work RAM ($E00000-$FEFFFF) changed a frozen byte.
+- Source for the intended behaviour: the list holds single bytes, a 68000 word write is two byte
+  lanes, and $E00000-$FFFFFF is one 64 KB RAM repeated (`addr & 0xFFFF` in `MdMemoryManager`).
+- Fix: `FrozenAddressManager::SetMirroredRam` maps every copy to $FFxxxx, and
+  `Debugger::ProcessFrozenAddresses` keeps the frozen half of a word. Other CPUs are unchanged. The
+  code only runs while a debugger is attached.
+- Regression: `mise run test:md-freeze`, 11/11.
+- Limits: a freeze only stops the CPU it was set for, as on the other consoles, so a Z80 write to
+  Work RAM through its bank window still goes through. The UI part was checked by compiling it and by
+  running its address rules on their own, not by an automated UI test.
+- Not fixed (read in the code, not tested): the other CPUs with 16/32-bit writes (GBA, WonderSwan,
+  ST018, Sega CD sub CPU, SH-2) still only look up the access's own address.
+
 ### R4. Headless runner: a Lua script's input was dropped right after `--load-state` (fixed)
 
 - Repro: `io_menacer_hl` replayed from a state saved after frame 2 read the gun's buttons as
@@ -1995,3 +2019,48 @@ Mega Drive: 14 of 1,130 flagged, 6 reviewed.
 ### Results
 
 Mega Drive: 11 of 1,130 flagged, 8 reviewed. Sega CD 3 of 30, 32X 0 of 40.
+
+## C19: the debugger windows of the other processors didn't open (fixed) (2026-12-26)
+
+- **Reproduction:** on Windows, Debug → Z80 Debugger with any game: "The resource avares://Mesen/Assets/MdZ80Debugger.png
+  could not be found", and no window. The 68000 of the Sega CD and both SH-2s of the 32X have the same problem.
+- **Cause:** `DebuggerWindowViewModel` builds the name of the window's picture from the processor's type. The pictures of these
+  four processors didn't exist, and nothing checks that when the project is built.
+- **Fix:** the four pictures were added, also for the menu.
+- **Test:** `mise run test:ui-assets` (`tools/ui-check/check_assets.py`) looks for each picture that the UI's code uses. It finds
+  these four in the previous version.
+- The trace logger's default format didn't include the registers of the 68000, the Z80 and the SH-2s, although the core knows
+  them. Now it does, and the help of the custom format lists them (it stopped with an exception before).
+
+## C20: 16 and 32-bit values were read with the wrong byte order (fixed) (2026-12-26)
+
+- **Reproduction:** memory search window, Work RAM, 16-bit: the value `$1234` of a game (`move.w #$1234,...`) is shown as `$3412`, and can't be
+  found. The same in the memory viewer's search ("Integer"), in tooltips, in conditions and watches (`{$FF0000}`), and with Lua's
+  `read16`, `read32`, `write16` and `write32`.
+- **Cause:** MesenCE's other consoles store the lower byte first. The 68000 and the SH-2 are big endian processors: the upper byte is
+  first (Motorola's and Hitachi's programming manuals).
+- **Fix:** `DebugUtilities::IsBigEndian` (and `IsBigEndian` in `MemoryTypeExtensions.cs`) says which memories have this order: those of the
+  68000 (Mega Drive, Sega CD, Saturn) and of the SH-2 (32X, Saturn). Not the Z80's memory, and not the palette and the vertical scroll
+  RAM, which are arrays of 16-bit values in the emulator's own order.
+- **Lua scripts** that changed the order of the bytes themselves after `read16` or `read32` must not do it anymore.
+- **Test:** `tests/MD/mcd/debugger.lua` (`test:md-synthetic`; it had the wrong order as its expected value), `test:ui-number-box`, and the
+  scripts and breakpoints of `test:saturn`.
+- Found at the same time in the memory viewer's search: "Integer, any size" always searched for a 32-bit value. Now it uses the smallest
+  size that can contain the value.
+
+## C21: "Go to" → "Reset", "HInt" and "VInt" showed another address (fixed) (2026-12-26)
+
+- **Reproduction:** debugger of the 68000, Search → Go to...: the address of these handlers is `$0000` when they are in the first 64 KB
+  of the cartridge.
+- **Cause:** the addresses in the 68000's vector table have 32 bits, with the upper byte first. The window read 16 bits, lower byte first, like for
+  the 6502 and the 65816.
+- **Fix:** `InitGoToCpuVectorActions` in `DebuggerWindowViewModel.cs`.
+
+## C22: the debugger's windows didn't show which code had run (fixed) (2026-12-26)
+
+- **Reproduction:** debugger of the 68000 or of an SH-2 of the 32X: the instructions that just ran have the color of code that never ran,
+  "Code" stays at 0 %, and the list of functions is empty. `emu.getCdlData` in `tests/MD/mcd/debugger.lua` and
+  `tests/MD/m32x/debugger.lua` (these new checks fail with the old code).
+- **Cause:** the 68000 and the Z80 each had their own code/data log of the ROM, and the windows read the last one, the Z80's. The two SH-2
+  also had two logs of the SDRAM.
+- **Fix:** both processors use the same log (`_cdl` in `MdDebugger` and `Sh2Debugger`), like the 65816 and the SA-1 of the SNES.

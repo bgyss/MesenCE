@@ -495,7 +495,7 @@ namespace Mesen.Debugger.Controls
 
 					//Draw row headers for each row
 					while(y < Bounds.Height && headerByte < dataLength) {
-						string rowText = headerByte.ToString("X" + _headerCharLength);
+						string rowText = _dataProvider.GetAddressText(headerByte).PadLeft((int)_headerCharLength, '0');
 						int count = font.CountGlyphs(rowText);
 						var buffer = builder.AllocateRun(font, count, (float)xOffset, (float)(row * _rowHeight + drawOffsetY));
 						font.GetGlyphs(rowText, buffer.Glyphs);

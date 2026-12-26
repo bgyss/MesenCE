@@ -566,10 +566,20 @@ namespace Mesen.Debugger.Utilities
 
 		[IconFile("SpcDebugger")]
 		OpenSpcDebugger,
+		[IconFile("MdZ80Debugger")]
 		OpenMdZ80Debugger,
+		[IconFile("McdM68kDebugger")]
 		OpenMcdM68kDebugger,
+		[IconFile("M32xMasterDebugger")]
 		OpenM32xMasterDebugger,
+		[IconFile("M32xSlaveDebugger")]
 		OpenM32xSlaveDebugger,
+		[IconFile("NdsArm7Debugger")]
+		OpenNdsArm7Debugger,
+		[IconFile("SaturnSlaveDebugger")]
+		OpenSaturnSlaveDebugger,
+		[IconFile("SaturnM68kDebugger")]
+		OpenSaturnM68kDebugger,
 		[IconFile("Cx4Debugger")]
 		OpenCx4Debugger,
 		[IconFile("NecDspDebugger")]
@@ -675,6 +685,10 @@ namespace Mesen.Debugger.Utilities
 		Gameboy,
 		[IconFile("GbaIcon")]
 		Gba,
+		[IconFile("NdsIcon")]
+		Nds,
+		[IconFile("SaturnIcon")]
+		Saturn,
 		[IconFile("PceIcon")]
 		PcEngine,
 		[IconFile("SmsIcon")]
@@ -683,6 +697,8 @@ namespace Mesen.Debugger.Utilities
 		Ws,
 		[IconFile("MdIcon")]
 		Md,
+		[IconFile("AtariIcon")]
+		Atari,
 		[IconFile("Drive")]
 		OtherConsoles,
 		[IconFile("MediaPause")]
@@ -696,6 +712,11 @@ namespace Mesen.Debugger.Utilities
 		SelectDisk,
 		[IconFile("MediaEject")]
 		EjectDisk,
+
+		[IconFile("Disc")]
+		ChangeDisc,
+		[IconFile("Folder")]
+		SelectDiscFile,
 
 		[IconFile("Coins")]
 		InsertCoin1,
@@ -712,10 +733,14 @@ namespace Mesen.Debugger.Utilities
 		SaveStateDialog,
 		[IconFile("SaveFloppy")]
 		SaveStateToFile,
+		[IconFile("SaveFloppy")]
+		SaveStateUncompressed,
 		[IconFile("SplitView")]
 		LoadStateDialog,
 		[IconFile("Folder")]
 		LoadStateFromFile,
+		[IconFile("Folder")]
+		LoadStateUncompressed,
 
 		RecentFiles,
 		LoadLastSession,

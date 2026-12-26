@@ -1,8 +1,101 @@
 # Changelog
 
-Changes in this fork (bgyss/MesenCE) since upstream MesenCE 2.2.1. Each entry links to the
+Changes in this project (Suikoden4Fans/MesenCE) since upstream MesenCE 2.2.1. Version 2.2.1-fork.1 is the release of
+[bgyss/MesenCE](https://github.com/bgyss/MesenCE), which this project is based on. Each entry links to the
 findings log that holds its evidence: the reproduction, the source for the intended behaviour, and
 the test that keeps it fixed.
+
+## 2.2.1.2
+
+### New: Sega Saturn
+
+- The core of Beetle Saturn, from Mednafen (in `BeetleSaturn/`): discs as `.cue`, `.ccd`, `.chd` and `.m3u`, games with several discs
+  (Game → Change Disc), control pad, mouse and light gun, saves in the console's memory and in a cartridge, extended RAM
+  cartridges, Action Replay cheats, save states, rewind, movies, memory viewer with freeze and unfreeze for 8 memories, memory
+  search. The BIOS of the console is needed (`sega_101.bin` or `mpr-17933.bin`).
+- The debugger for the 3 processors (both SH-2 and the 68000 of the sound): breakpoints, steps, step back, disassembly with the names
+  of the registers, call stack, trace logger, profiler, watch and Lua scripts.
+- The memory viewer, the memory search and the debugger show the addresses of the console's memory map (`$06000000`...), like the
+  other Saturn emulators.
+- Checked with programs written for it, on Linux and Windows:
+  [saturn-verification-findings.md](docs/research/saturn-verification-findings.md).
+
+### New
+
+- Memory search: right click on an address to freeze it, to unfreeze it, or to see it in the memory viewer.
+- The BIOS of a console can be in a zip file, and the message for a file with a wrong size also shows the size of this file.
+- Debugger of the 32X's SH-2 processors: the registers, and the addresses used by the instructions with their values.
+
+### Fixed
+
+- Mega Drive, Sega CD and 32X: 16 and 32-bit values have the correct byte order in the memory search, the memory viewer's search,
+  tooltips, watches, conditions and Lua (`read16`, `read32`, `write16`, `write32`). Scripts that changed the order themselves must
+  not do it anymore ([md-verification-findings.md](docs/research/md-verification-findings.md), C20).
+- Mega Drive and Sega CD: "Go to" → "Reset" and the interrupts in the debugger (C21), and the stack shown for the Sega CD's 68000.
+- Mega Drive and 32X: the debugger shows which code has run, the percentage of the ROM, and the list of functions (C22).
+- Memory viewer: searching an integer of any size finds the values that have 8 or 16 bits, too.
+- Debugger of the Mega Drive, the Sega CD and the 32X: what comes after the end of a function isn't shown as code before it runs, and
+  the battery-backed RAM of the cartridges doesn't fill the disassembly with one block for each byte
+  ([saturn-verification-findings.md](docs/research/saturn-verification-findings.md), S16, S17).
+- Debugger of the DS: "Find occurrences" lists each instruction once.
+- Debugger of all consoles: no more additional line at the end of a block of 64 KB (S15).
+
+## 2.2.1.1 (2026-12-26)
+
+The first release of this project. A short version of this list is in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
+### New: Atari 2600
+
+- A new console core: 6507 (cycle by cycle, 2.56M SingleStepTests), TIA and RIOT, for NTSC, PAL, SECAM
+  and PAL60 games; 47 variants of bank switching, the DPC chip and the Supercharger; joystick, paddles,
+  driving controller and keypad, selected for each game; the debugger, cheats, save states, rewind,
+  movies, netplay and Lua. The TIA, the cartridge types and their detection are ported from Stella.
+- Checked against Stella frame by frame (picture, RAM and every sound sample) on generated cartridges:
+  [atari-verification-findings.md](docs/research/atari-verification-findings.md).
+
+### New: Atari 7800
+
+- 6502C, MARIA, TIA and POKEY (1 or 2 chips), NTSC and PAL; SuperGame, Activision, Absolute and bank set
+  cartridges; 2-button joystick, light gun and the console's switches; the same tools as for the 2600.
+- Checked against the circuit of the k7800 core (run with Verilator), access by access and pixel by pixel.
+
+### New: Atari Lynx
+
+- 65C02 (2.53M SingleStepTests), Suzy and Mikey (ported from Gearlynx), cartridges with save RAM or EEPROM, no boot
+  ROM needed; rotated games; the same tools as for the 2600.
+- Checked against Gearlynx after every instruction of 3,850 generated programs. The speed of the memory follows
+  recordings of a real console.
+
+### New: Nintendo DS
+
+- The core of melonDS (exact copies of its files, in `MelonDS/`): both screens, touch screen with the mouse, sound, saves;
+  Action Replay cheats, save states, rewind, movies, Lua, memory viewer with freeze and unfreeze, memory search. No BIOS needed.
+- The debugger for both processors (ARM9 and ARM7): breakpoints, steps, step back, disassembly, call stack, trace logger,
+  profiler and watch.
+- Checked with programs written for it, on Linux and Windows. Four problems of the engine that games would have shown are
+  avoided (white screens in the second game, states loaded just after the start, wrong first picture after loading, the ARM7's
+  division function): [nds-verification-findings.md](docs/research/nds-verification-findings.md).
+
+### New
+
+- Zipped Mega Drive games open.
+- "Save As Uncompressed" and "Load As Uncompressed" for save states.
+- Freeze and unfreeze for the Mega Drive's Work RAM in the memory viewer.
+- "Check for updates" looks for this project's releases. Before, it would have replaced the application by the next version of
+  the original MesenCE, which doesn't have the additional consoles. The version number has 4 parts: the version of MesenCE,
+  and the number of this project's release.
+- Help → About names the projects whose code was added, and the zip of a release contains their licenses.
+
+### Fixed
+
+- Windows: MesenCE no longer crashes at the start on a PC without a sound device.
+- Mega Drive: the debugger windows of the Z80, of the Sega CD's 68000 and of the 32X's processors open (their pictures were
+  missing), and the trace logger shows the registers of all these processors
+  ([md-verification-findings.md](docs/research/md-verification-findings.md), C19).
+- The help of the script window lists the processors and memories of all the consoles.
+- Memory search: no error anymore when typing a 32-bit value ("Value was either too large or too small for an Int32"), and
+  values above 2,147,483,647 work. With big memories (4 MB on the Nintendo DS), the window needs 1 GB less memory and doesn't
+  slow down the application ([nds-verification-findings.md](docs/research/nds-verification-findings.md), N8).
 
 ## 2.2.1-fork.1 (2026-11-24)
 

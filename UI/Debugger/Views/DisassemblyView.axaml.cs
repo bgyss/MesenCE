@@ -398,7 +398,7 @@ namespace Mesen.Debugger.Views
 			} else if(loc?.RelAddress != null) {
 				return "$" + loc.RelAddress.Value.Address.ToString(GetFormatString());
 			} else if(loc?.AbsAddress != null) {
-				return "[$" + loc.AbsAddress.Value.Address.ToString(GetFormatString()) + "]";
+				return "[$" + loc.AbsAddress.Value.Type.GetAddressText(loc.AbsAddress.Value.Address, GetFormatString()) + "]";
 			}
 
 			return string.Empty;

@@ -73,10 +73,10 @@
 			<TextBlock Grid.Column="0" Grid.Row="2" Text="{l:Translate lblAddress}" />
 			<StackPanel Grid.Column="1" Grid.Row="2" Orientation="Horizontal">
 				<TextBlock Margin="0 0 3 0">$</TextBlock>
-				<c:MesenNumericTextBox Name="startAddress" Value="{Binding Breakpoint.StartAddress}" Hex="True" Trim="True" Width="60" />
+				<c:MesenNumericTextBox Name="startAddress" Value="{Binding StartAddress}" Hex="True" Trim="True" HexDigits="{Binding AddressDigits}" Width="60" />
 
 				<TextBlock Margin="3 0 3 0" Text="{l:Translate lblAddressTo}" />
-				<c:MesenNumericTextBox Value="{Binding Breakpoint.EndAddress}" Hex="True" Trim="True" Width="60" />
+				<c:MesenNumericTextBox Value="{Binding EndAddress}" Hex="True" Trim="True" HexDigits="{Binding AddressDigits}" Width="60" />
 			</StackPanel>
 
 			<TextBlock Grid.Column="0" Grid.Row="3" Text="{l:Translate lblCondition}" />

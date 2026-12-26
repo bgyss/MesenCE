@@ -83,6 +83,23 @@ void BatteryManager::LoadBattery(string extension, uint8_t* data, uint32_t lengt
 	}
 }
 
+vector<uint8_t> BatteryManager::GetStartData(string extension, vector<uint8_t> currentData)
+{
+	shared_ptr<IBatteryProvider> provider = _provider.lock();
+	if(provider) {
+		vector<uint8_t> recordedData = provider->LoadBattery(extension);
+		if(!recordedData.empty()) {
+			currentData = recordedData;
+		}
+	}
+
+	shared_ptr<IBatteryRecorder> recorder = _recorder.lock();
+	if(recorder) {
+		recorder->OnLoadBattery(extension, currentData);
+	}
+	return currentData;
+}
+
 uint32_t BatteryManager::GetBatteryFileSize(string extension)
 {
 	return (uint32_t)LoadBattery(extension).size();

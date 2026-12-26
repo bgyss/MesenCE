@@ -19,6 +19,29 @@ failures. `<name>.png` is the result screen at the time of recording. **Both ROM
 against cores with the corresponding fix reverted:** the SMS ROM reports the pre-fix timings from
 sms #2–#3 (8 failures), and the SA-1 ROM reports BRK/COP 2 cycles short.
 
+`Atari/2600/` works differently: `gen.py` writes 221 cartridges (random pictures and sounds, every type of
+bank switching, TV formats), and `expected.txt` holds the checksums of what each one shows, stores and
+plays, recorded when MesenCE matched Stella on all of them. `mise run test:atari2600` compares them; to
+record a new list, run `bin/atari-check carts bin/atari2600 tests/Atari/2600/expected.txt --record`, and
+say in `docs/research/atari-verification-findings.md` why the new results are right.
+
+`Atari/7800/` is the same thing for the Atari 7800 (`mise run test:atari7800`): 172 cartridges with random
+display lists and programs, and every type of cartridge. The pictures were recorded when MesenCE matched
+the k7800 circuit on them.
+
+`Atari/Lynx/` too (`mise run test:lynx`): 190 random programs (sprites, timers, sound, serial port, math) and 51
+cartridges, recorded when MesenCE matched Gearlynx on them. To record a new list, run
+`bin/lynx-check programs bin/lynx tests/Atari/Lynx/expected.txt --record`.
+
+`NDS/` has 6 programs for the Nintendo DS (`mise run test:nds`), written in C and assembly (`src/`) and stored in `programs.zip`, so
+that the tests don't need an ARM compiler. After a change in `src/`: `python3 tests/NDS/build.py bin/nds` (needs `arm-none-eabi-gcc`), then
+`bin/nds-check programs bin/nds tests/NDS/expected.txt --record`. `disassembly.txt` is a list of instructions with their text;
+`bin/nds-check disassembly tests/NDS/disassembly.txt --record` writes it again after a change in the disassembler's style.
+
+`Saturn/` has 12 programs for the Sega Saturn (`mise run test:saturn`), in C and assembly, stored in `programs.zip`. They are used instead of
+the console's BIOS. After a change in `src/`: `python3 tests/Saturn/build.py bin/saturn` (needs `sh-elf-gcc`), then
+`bin/saturn-check programs bin/saturn tests/Saturn/expected.txt --record`.
+
 ## Working with the tests
 
 | Task | What it does |

@@ -1,0 +1,588 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Interface">
+      <UniqueIdentifier>{b4e6fd52-226f-5b6a-a2ea-31bc9618d6bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Interface\windows">
+      <UniqueIdentifier>{8a75afa1-4930-5bb6-84c7-94afd1625b73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{73a528b3-0374-5c63-ba1b-092f1ba18508}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\blip-buf">
+      <UniqueIdentifier>{d97d5b90-0256-58c5-a3bf-e958e250fd5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\debug">
+      <UniqueIdentifier>{27c82f56-fa8f-5cd2-86e3-a3d8defc9a3b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\DSP_HLE">
+      <UniqueIdentifier>{28e0a110-3d92-5f26-8396-275c0060af15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\fatfs">
+      <UniqueIdentifier>{10ed3492-aea1-5171-90ca-360109d68ab4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\NDSCart">
+      <UniqueIdentifier>{fa0dbace-0e1a-57b0-83ab-7415d36d0a7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\sha1">
+      <UniqueIdentifier>{cb718317-838a-532c-b7be-6571afce2966}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\teakra">
+      <UniqueIdentifier>{e5164c1b-6af9-5ae3-871b-1a7147f82e75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\teakra\include">
+      <UniqueIdentifier>{ff0090ce-0a68-50ec-919a-0f86065238fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\teakra\include\teakra">
+      <UniqueIdentifier>{591a3839-4781-5fda-87d2-490989a55de5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\teakra\src">
+      <UniqueIdentifier>{4cbcc3ae-6a79-56fb-befc-7524c8f2daf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\tiny-AES-c">
+      <UniqueIdentifier>{5d81262e-6a46-5839-93bd-c032460316b2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Interface\NdsCore.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Interface\NdsEngine.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Interface\NdsGdbStub.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Interface\NdsPlatform.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="src\AREngine.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ARM.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ARMInterpreter.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ARMInterpreter_ALU.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ARMInterpreter_Branch.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ARMInterpreter_LoadStore.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CP15.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CRC32.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DMA.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DMA_Timings.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_AES.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_Camera.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_DSP.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_I2C.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_I2S.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_NAND.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_NDMA.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_NWifi.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_SD.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSi_SPI_TSC.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSP_HLE\AACUcode.cpp">
+      <Filter>src\DSP_HLE</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSP_HLE\G711Ucode.cpp">
+      <Filter>src\DSP_HLE</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSP_HLE\GraphicsUcode.cpp">
+      <Filter>src\DSP_HLE</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DSP_HLE\UcodeBase.cpp">
+      <Filter>src\DSP_HLE</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fatfs\ff.c">
+      <Filter>src\fatfs</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fatfs\ffsystem.c">
+      <Filter>src\fatfs</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fatfs\ffunicode.c">
+      <Filter>src\fatfs</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FATIO.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FATStorage.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FreeBIOS.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GBACart.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GBACartMotionPak.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GPU.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GPU2D.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GPU2D_Soft.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GPU3D.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GPU3D_Soft.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GPU_Soft.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Mic.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDS.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartCommon.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartHomebrew.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartR4.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartRetail.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartRetailBT.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartRetailIR.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartRetailNAND.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NDSCart\CartSD.cpp">
+      <Filter>src\NDSCart</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ROMList.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\RTC.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Savestate.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sha1\sha1.c">
+      <Filter>src\sha1</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SPI.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SPI_Firmware.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SPU.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\ahbm.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\apbp.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\btdmp.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\dma.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\memory_interface.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\mmio.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\processor.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\teakra.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\teakra\src\timer.cpp">
+      <Filter>src\teakra\src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\tiny-AES-c\aes.c">
+      <Filter>src\tiny-AES-c</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Utils.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Wifi.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\WifiAP.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Interface\NdsCore.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\NdsEngine.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\version.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\windows\dirent.h">
+      <Filter>Interface\windows</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARCodeFile.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\AREngine.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Args.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARM.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARM_InstrTable.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARMInterpreter.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARMInterpreter_ALU.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARMInterpreter_Branch.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARMInterpreter_LoadStore.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARMJIT.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ARMJIT_Memory.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\blip-buf\blip_buf.h">
+      <Filter>src\blip-buf</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CRC32.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\debug\GdbArch.h">
+      <Filter>src\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\debug\GdbCmds.h">
+      <Filter>src\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\debug\GdbStub.h">
+      <Filter>src\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DMA.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DMA_Timings.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_AES.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_Camera.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_DSP.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_I2C.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_I2S.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_NAND.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_NDMA.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_NWifi.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_SD.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_SPI_TSC.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSi_TMD.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSP_HLE\AACUcode.h">
+      <Filter>src\DSP_HLE</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSP_HLE\G711Ucode.h">
+      <Filter>src\DSP_HLE</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSP_HLE\GraphicsUcode.h">
+      <Filter>src\DSP_HLE</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DSP_HLE\UcodeBase.h">
+      <Filter>src\DSP_HLE</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fatfs\diskio.h">
+      <Filter>src\fatfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fatfs\ff.h">
+      <Filter>src\fatfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fatfs\ffconf.h">
+      <Filter>src\fatfs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\FATIO.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\FATStorage.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\FIFO.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\FreeBIOS.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\FreeBIOS_Data.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GBACart.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU2D.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU2D_Soft.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU3D.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU3D_Soft.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU_ColorOp.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GPU_Soft.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\MemConstants.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\MemRegion.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Mic.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDS.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDS_Header.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartCommon.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartHomebrew.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartR4.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartRetail.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartRetailBT.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartRetailIR.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartRetailNAND.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\CartSD.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NDSCart\melonDLDI.h">
+      <Filter>src\NDSCart</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NonStupidBitfield.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Platform.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ROMList.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\RTC.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Savestate.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sha1\sha1.h">
+      <Filter>src\sha1</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sha1\sha1.hpp">
+      <Filter>src\sha1</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SPI.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SPI_Firmware.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SPU.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\include\teakra\teakra.h">
+      <Filter>src\teakra\include\teakra</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\ahbm.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\apbp.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\bit.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\btdmp.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\common_types.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\core_timing.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\crash.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\decoder.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\dma.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\icu.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\interpreter.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\matcher.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\memory_interface.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\mmio.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\operand.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\processor.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\register.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\shared_memory.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\teakra\src\timer.h">
+      <Filter>src\teakra\src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\tiny-AES-c\aes.h">
+      <Filter>src\tiny-AES-c</Filter>
+    </ClInclude>
+    <ClInclude Include="src\tiny-AES-c\aes.hpp">
+      <Filter>src\tiny-AES-c</Filter>
+    </ClInclude>
+    <ClInclude Include="src\types.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Utils.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Wifi.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\WifiAP.h">
+      <Filter>src</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

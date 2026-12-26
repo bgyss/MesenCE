@@ -107,7 +107,9 @@ public static class OpCodeHelper
 
 	private static void InitNesDocumentation()
 	{
+		//The Atari consoles use the same 6502 instructions
 		InitDocumentation(CpuType.Nes, ReadDocumentationFile("NesDocumentation.json"));
+		InitDocumentation(CpuType.Atari, ReadDocumentationFile("NesDocumentation.json"));
 	}
 
 	private static void InitSnesDocumentation()
@@ -128,6 +130,9 @@ public static class OpCodeHelper
 			dict.TryGetValue(opName.Substring(0, Math.Min(opName.Length, 3)), out desc);
 			return desc;
 		};
+
+		//The Lynx's 65C02 has the same instructions, except for the PC Engine's own ones: its disassembler never shows them
+		_data[CpuType.Lynx] = _data[CpuType.Pce];
 	}
 
 	private static void InitGbDocumentation()
@@ -317,6 +322,20 @@ public static class OpCodeHelper
 
 		//Use same tooltips for ST018 ARMv3 CPU
 		_data[CpuType.St018] = _data[CpuType.Gba];
+
+		//Nintendo DS: the ARM9 has more instructions
+		InitDocumentation(CpuType.NdsArm9, ReadDocumentationFile("NdsDocumentation.json"), new(_data[CpuType.Gba].OpDesc));
+		_data[CpuType.NdsArm9].OpDescGetter = (dict, opName, codeSegment) => {
+			foreach(string suffix in new string[] { "d", "bt", "t" }) {
+				//e.g. LDREQD: the condition is before the last part of the name
+				if((opName.StartsWith("ldr") || opName.StartsWith("str")) && opName.Length == 5 + suffix.Length && opName.EndsWith(suffix) && conditions.Contains(opName.Substring(3, 2))) {
+					opName = opName.Substring(0, 3) + suffix + opName.Substring(3, 2);
+					break;
+				}
+			}
+			return _data[CpuType.Gba].OpDescGetter?.Invoke(dict, opName, codeSegment);
+		};
+		_data[CpuType.NdsArm7] = _data[CpuType.NdsArm9];
 	}
 
 	private static DocFileFormat? ReadDocumentationFile(string filename)

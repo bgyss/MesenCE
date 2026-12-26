@@ -319,7 +319,7 @@ bool MesenMovie::LoadCheat(string cheatData, CheatCode& code)
 
 	if(data.size() == 2) {
 		auto cheatType = magic_enum::enum_cast<CheatType>(data[0]);
-		if(cheatType.has_value() && data[1].size() <= 15) {
+		if(cheatType.has_value() && data[1].size() < sizeof(code.Code)) {
 			code.Type = cheatType.value();
 			memcpy(code.Code, data[1].c_str(), data[1].size() + 1);
 			return true;

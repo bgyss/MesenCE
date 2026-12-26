@@ -4,57 +4,75 @@
 #include "Shared/SaveStateManager.h"
 #include "Utilities/CompressionHelper.h"
 
-void RewindData::GetStateData(stringstream& stateData, deque<RewindData>& prevStates, int32_t position)
+const vector<uint8_t>& RewindData::GetCompressedData()
 {
-	vector<uint8_t> data;
-	CompressionHelper::Decompress(_saveStateData, data);
-
-	if(!IsFullState) {
-		position = (position > 0 ? position : (int32_t)prevStates.size()) - 1;
-		ProcessXorState(data, prevStates, position);
-	}
-
-	stateData.write((char*)data.data(), data.size());
+	return _asyncSaveStateData.valid() ? _asyncSaveStateData.get() : _saveStateData;
 }
 
-template<typename T>
-void RewindData::ProcessXorState(T& data, deque<RewindData>& prevStates, int32_t position)
+uint32_t RewindData::GetStateSize()
 {
-	//Find last full state and XOR with it
+	if(_asyncSaveStateData.valid() && _asyncSaveStateData.wait_for(std::chrono::seconds(0)) != std::future_status::ready) {
+		//Not compressed yet - don't wait for it
+		return 0;
+	}
+	return (uint32_t)GetCompressedData().size();
+}
+
+shared_ptr<vector<uint8_t>> RewindData::GetLastFullState(deque<RewindData>& prevStates, int32_t position)
+{
 	while(position >= 0 && position < prevStates.size()) {
 		RewindData& prevState = prevStates[position];
 		if(prevState.IsFullState) {
-			//XOR with previous state to restore state data to its initial state
-			if(!prevState._uncompressedData.empty()) {
-				for(size_t i = 0, len = std::min(prevState._uncompressedData.size(), data.size()); i < len; i++) {
-					data[i] ^= prevState._uncompressedData[i];
-				}
-			} else {
-				vector<uint8_t> prevStateData;
-				CompressionHelper::Decompress(prevState._saveStateData, prevStateData);
-				for(size_t i = 0, len = std::min(prevStateData.size(), data.size()); i < len; i++) {
-					data[i] ^= prevStateData[i];
-				}
+			if(prevState._uncompressedData) {
+				return prevState._uncompressedData;
 			}
-			break;
+
+			shared_ptr<vector<uint8_t>> data = std::make_shared<vector<uint8_t>>();
+			CompressionHelper::Decompress(prevState.GetCompressedData(), *data);
+			return data;
 		}
 		position--;
 	}
+	return nullptr;
+}
+
+template<typename T>
+void RewindData::ProcessXorState(T& data, vector<uint8_t>& fullState)
+{
+	for(size_t i = 0, len = std::min(fullState.size(), data.size()); i < len; i++) {
+		data[i] ^= fullState[i];
+	}
+}
+
+void RewindData::GetUncompressedData(vector<uint8_t>& data, deque<RewindData>& prevStates, int32_t position)
+{
+	CompressionHelper::Decompress(GetCompressedData(), data);
+
+	if(!IsFullState) {
+		//XOR with the last full state to restore the state's data to its initial state
+		position = (position > 0 ? position : (int32_t)prevStates.size()) - 1;
+		shared_ptr<vector<uint8_t>> fullState = GetLastFullState(prevStates, position);
+		if(fullState) {
+			ProcessXorState(data, *fullState);
+		}
+	}
+}
+
+void RewindData::GetStateData(stringstream& stateData, deque<RewindData>& prevStates, int32_t position)
+{
+	vector<uint8_t> data;
+	GetUncompressedData(data, prevStates, position);
+	stateData.write((char*)data.data(), data.size());
 }
 
 void RewindData::LoadState(Emulator* emu, deque<RewindData>& prevStates, int32_t position, bool sendNotification)
 {
-	if(_saveStateData.size() == 0) {
+	if(GetCompressedData().size() == 0) {
 		return;
 	}
 
 	vector<uint8_t> data;
-	CompressionHelper::Decompress(_saveStateData, data);
-
-	if(!IsFullState) {
-		position = (position > 0 ? position : (int32_t)prevStates.size()) - 1;
-		ProcessXorState(data, prevStates, position);
-	}
+	GetUncompressedData(data, prevStates, position);
 
 	stringstream stream;
 	stream.write((char*)data.data(), data.size());
@@ -69,12 +87,13 @@ void RewindData::SaveState(Emulator* emu, deque<RewindData>& prevStates, int32_t
 	emu->Serialize(state, true, 0);
 
 	string data = state.str();
+	shared_ptr<vector<uint8_t>> fullState;
 
 	position = position > 0 ? position : (int32_t)prevStates.size();
 
 	if(position > 0 && (position % 30) != 0) {
-		position--;
-		ProcessXorState(data, prevStates, position);
+		//Only keep what changed since the last full state
+		fullState = GetLastFullState(prevStates, position - 1);
 	} else {
 		IsFullState = true;
 		while(position > 0) {
@@ -88,9 +107,23 @@ void RewindData::SaveState(Emulator* emu, deque<RewindData>& prevStates, int32_t
 		}
 
 		//Keep uncompressed data for the next 30 states - this avoids having to decompress the state 30 times
-		_uncompressedData = vector<uint8_t>(data.begin(), data.end());
+		_uncompressedData = std::make_shared<vector<uint8_t>>(data.begin(), data.end());
 	}
 
-	CompressionHelper::Compress(data, 1, _saveStateData);
+	auto compressState = [](string data, shared_ptr<vector<uint8_t>> fullState) {
+		if(fullState) {
+			ProcessXorState(data, *fullState);
+		}
+
+		vector<uint8_t> compressedData;
+		CompressionHelper::Compress(data, 1, compressedData);
+		return compressedData;
+	};
+
+	if(data.size() >= AsyncCompressionSize) {
+		_asyncSaveStateData = std::async(std::launch::async, compressState, std::move(data), fullState).share();
+	} else {
+		_saveStateData = compressState(std::move(data), fullState);
+	}
 	FrameCount = 0;
 }

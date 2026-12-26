@@ -412,6 +412,22 @@ namespace Mesen.Debugger.ViewModels
 					};
 					break;
 
+				case CpuType.Lynx:
+					//The console has no tiles: these are the pictures in its memory
+					Tabs = new() {
+						new() { Title = "Displayed", Layer = 0 },
+						new() { Title = "Being drawn", Layer = 1 },
+						new() { Title = "Collisions", Layer = 2 }
+					};
+					break;
+
+				case CpuType.Atari:
+					//Nothing to show: only used when an Atari game is loaded while the window is already open
+					Tabs = new() {
+						new() { Title = "", Layer = 0 }
+					};
+					break;
+
 				default:
 					throw new Exception("unsupported cpu type");
 			}

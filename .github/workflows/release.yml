@@ -1,0 +1,70 @@
+name: Release
+
+# Makes a release with the Windows version, if the version number of master (<Version> in UI/UI.csproj) has no release yet.
+# Only starts by hand: Actions -> Release -> Run workflow. The owner of the project decides when there is a new release.
+# The text of the release is RELEASE_NOTES.md. latestversion.json is read by "Check for updates" in the application.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      is-new: ${{ steps.version.outputs.is-new }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Look for a release with this version number
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 tools/make-release/release.py version)
+          count=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[].tag_name' | grep -cxF "$version" || true)
+          echo "Version $version: $count release(s)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "is-new=$([ "$count" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    if: needs.version.outputs.is-new == 'true'
+    uses: ./.github/workflows/windows.yml
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Get Mesen.exe
+        uses: actions/download-artifact@v5
+        with:
+          name: Mesen (Windows)
+          path: app
+
+      - name: Make the files of the release
+        run: python3 tools/make-release/release.py pack "$(find app -name Mesen.exe)" "$GITHUB_REPOSITORY" out
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          python3 tools/make-release/release.py notes > notes.md
+          gh release create "$VERSION" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MesenCE $VERSION" --notes-file notes.md

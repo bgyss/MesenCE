@@ -22,6 +22,11 @@
 #include "WS/Debugger/WsDisUtils.h"
 #include "MD/Debugger/MdDisUtils.h"
 #include "MD/Debugger/Sh2DisUtils.h"
+#include "MD/MdTypes.h"
+#include "Atari/Debugger/AtariDisUtils.h"
+#include "Lynx/Debugger/LynxDisUtils.h"
+#include "NDS/NdsTypes.h"
+#include "NDS/Debugger/NdsDisUtils.h"
 #include "Shared/EmuSettings.h"
 
 DisassemblyInfo::DisassemblyInfo()
@@ -84,10 +89,17 @@ void DisassemblyInfo::GetDisassembly(string& out, uint32_t memoryAddr, LabelMana
 		case CpuType::Gba: GbaDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
 		case CpuType::Ws: WsDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
 		case CpuType::MdM68k:
-		case CpuType::McdM68k: MdDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: MdDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: Sh2DisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: Sh2DisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
 		case CpuType::MdZ80: SmsDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
+		case CpuType::Atari: AtariDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
+		case CpuType::Lynx: LynxDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: NdsDisUtils::GetDisassembly(*this, out, memoryAddr, labelManager, settings); break;
 
 		default:
 			throw std::runtime_error("GetDisassembly - Unsupported CPU type");
@@ -125,10 +137,40 @@ EffectiveAddressInfo DisassemblyInfo::GetEffectiveAddress(Debugger* debugger, vo
 		case CpuType::Ws: return WsDisUtils::GetEffectiveAddress(*this, (WsConsole*)debugger->GetConsole(), *(WsCpuState*)cpuState);
 		case CpuType::MdM68k:
 		case CpuType::McdM68k:
+		case CpuType::SaturnM68k:
 		case CpuType::MdZ80:
+			return {};
+
 		case CpuType::M32xMaster:
 		case CpuType::M32xSlave:
-			return {};
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: {
+			EffectiveAddressInfo result = Sh2DisUtils::GetEffectiveAddress((uint16_t)GetFullOpCode<CpuType::M32xMaster>(), *(M32xSh2State*)cpuState);
+			if(result.Address >= 0) {
+				if((result.Address >> 29) > 1) {
+					//Registers of the processor, cache
+					result.ValueSize = 0;
+				} else {
+					bool isSaturn = _cpuType == CpuType::SaturnMaster || _cpuType == CpuType::SaturnSlave;
+					result.Address &= isSaturn ? 0x07FFFFFF : 0x1FFFFFFF;
+					AddressInfo address = { (int32_t)result.Address, DebugUtilities::GetCpuMemoryType(_cpuType) };
+					if(isSaturn && debugger->GetConsole()->GetAbsoluteAddress(address).Address < 0) {
+						//The debugger can't read the console's registers
+						result.ValueSize = 0;
+					}
+				}
+			}
+			return result;
+		}
+
+		case CpuType::Atari: return AtariDisUtils::GetEffectiveAddress(*this, *(AtariCpuState*)cpuState, debugger->GetMemoryDumper());
+		case CpuType::Lynx: return LynxDisUtils::GetEffectiveAddress(*this, *(LynxCpuState*)cpuState, debugger->GetMemoryDumper());
+
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: {
+			NdsCpuState& state = *(NdsCpuState*)cpuState;
+			return NdsDisUtils::GetEffectiveAddress(GetFullOpCode<CpuType::NdsArm9>(), _flags, state.Pipeline.Execute.Address, state.R, state.CPSR.ToInt32(), cpuType);
+		}
 	}
 
 	throw std::runtime_error("GetEffectiveAddress - Unsupported CPU type");
@@ -153,10 +195,15 @@ uint32_t DisassemblyInfo::GetFullOpCode()
 		case CpuType::Cx4: return _byteCode[1];
 		case CpuType::MdM68k:
 		case CpuType::McdM68k:
+		case CpuType::SaturnM68k:
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: return (_byteCode[0] << 8) | _byteCode[1];
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return (_byteCode[0] << 8) | _byteCode[1];
 		case CpuType::St018: return _byteCode[0] | (_byteCode[1] << 8) | (_opSize == 4 ? ((_byteCode[2] << 16) | (_byteCode[3] << 24)) : 0);
-		case CpuType::Gba: return _byteCode[0] | (_byteCode[1] << 8) | (_opSize == 4 ? ((_byteCode[2] << 16) | (_byteCode[3] << 24)) : 0);
+		case CpuType::Gba:
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: return _byteCode[0] | (_byteCode[1] << 8) | (_opSize == 4 ? ((_byteCode[2] << 16) | (_byteCode[3] << 24)) : 0);
 		case CpuType::Ws: return WsDisUtils::GetFullOpCode(*this);
 	}
 }
@@ -217,10 +264,17 @@ uint8_t DisassemblyInfo::GetOpSize(uint32_t opCode, uint8_t flags, CpuType type,
 		case CpuType::Gba: return GbaDisUtils::GetOpSize(opCode, flags);
 		case CpuType::Ws: return WsDisUtils::GetOpSize(cpuAddress, memType, memoryDumper);
 		case CpuType::MdM68k:
-		case CpuType::McdM68k: return MdDisUtils::GetOpSize(cpuAddress, memType, memoryDumper);
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: return MdDisUtils::GetOpSize(cpuAddress, memType, memoryDumper);
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: return Sh2DisUtils::GetOpSize();
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return Sh2DisUtils::GetOpSize();
 		case CpuType::MdZ80: return SmsDisUtils::GetOpSize(opCode, cpuAddress, memType, memoryDumper);
+		case CpuType::Atari: return AtariDisUtils::GetOpSize(opCode);
+		case CpuType::Lynx: return LynxDisUtils::GetOpSize(opCode);
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: return NdsDisUtils::GetOpSize(opCode | (memoryDumper->GetMemoryValue(memType, cpuAddress + 1) << 8), flags);
 	}
 
 	throw std::runtime_error("GetOpSize - Unsupported CPU type");
@@ -243,10 +297,17 @@ bool DisassemblyInfo::IsJumpToSub()
 		case CpuType::Gba: return GbaDisUtils::IsJumpToSub(GetFullOpCode<CpuType::Gba>(), _flags);
 		case CpuType::Ws: return WsDisUtils::IsJumpToSub(GetFullOpCode<CpuType::Ws>());
 		case CpuType::MdM68k:
-		case CpuType::McdM68k: return MdDisUtils::IsJumpToSub(GetFullOpCode<CpuType::MdM68k>());
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: return MdDisUtils::IsJumpToSub(GetFullOpCode<CpuType::MdM68k>());
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: return Sh2DisUtils::IsJumpToSub((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return Sh2DisUtils::IsJumpToSub((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
 		case CpuType::MdZ80: return SmsDisUtils::IsJumpToSub(GetOpCode());
+		case CpuType::Atari: return AtariDisUtils::IsJumpToSub(GetOpCode());
+		case CpuType::Lynx: return LynxDisUtils::IsJumpToSub(GetOpCode());
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: return NdsDisUtils::IsJumpToSub(GetFullOpCode<CpuType::NdsArm9>(), _flags);
 	}
 
 	throw std::runtime_error("IsJumpToSub - Unsupported CPU type");
@@ -269,10 +330,17 @@ bool DisassemblyInfo::IsReturnInstruction()
 		case CpuType::Gba: return GbaDisUtils::IsReturnInstruction(GetFullOpCode<CpuType::Gba>(), _flags);
 		case CpuType::Ws: return WsDisUtils::IsReturnInstruction(GetFullOpCode<CpuType::Ws>());
 		case CpuType::MdM68k:
-		case CpuType::McdM68k: return MdDisUtils::IsReturnInstruction(GetFullOpCode<CpuType::MdM68k>());
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: return MdDisUtils::IsReturnInstruction(GetFullOpCode<CpuType::MdM68k>());
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: return Sh2DisUtils::IsReturnInstruction((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return Sh2DisUtils::IsReturnInstruction((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
 		case CpuType::MdZ80: return SmsDisUtils::IsReturnInstruction(GetOpCode() | (GetOpSize() > 1 ? (GetByteCode()[1] << 8) : 0));
+		case CpuType::Atari: return AtariDisUtils::IsReturnInstruction(GetOpCode());
+		case CpuType::Lynx: return LynxDisUtils::IsReturnInstruction(GetOpCode());
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: return NdsDisUtils::IsReturnInstruction(GetFullOpCode<CpuType::NdsArm9>(), _flags);
 	}
 
 	throw std::runtime_error("IsReturnInstruction - Unsupported CPU type");
@@ -280,8 +348,9 @@ bool DisassemblyInfo::IsReturnInstruction()
 
 bool DisassemblyInfo::CanDisassembleNextOp()
 {
-	if(IsUnconditionalJump() && _cpuType != CpuType::M32xMaster && _cpuType != CpuType::M32xSlave) {
-		//(an SH-2 jump is followed by its delay slot)
+	if(HasFinalDelaySlot()) {
+		return true;
+	} else if(IsUnconditionalJump()) {
 		return false;
 	}
 
@@ -290,7 +359,25 @@ bool DisassemblyInfo::CanDisassembleNextOp()
 		case CpuType::Sa1: return SnesDisUtils::CanDisassembleNextOp(GetOpCode());
 		case CpuType::Gsu: return GsuDisUtils::CanDisassembleNextOp(GetOpCode());
 		case CpuType::Cx4: return Cx4DisUtils::CanDisassembleNextOp(GetByteCode()[1]);
+		case CpuType::MdM68k:
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: return !IsReturnInstruction();
 		default: return true;
+	}
+}
+
+bool DisassemblyInfo::HasFinalDelaySlot()
+{
+	if(!_initialized) {
+		return false;
+	}
+
+	switch(_cpuType) {
+		case CpuType::M32xMaster:
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return IsUnconditionalJump() || IsReturnInstruction();
+		default: return false;
 	}
 }
 
@@ -311,10 +398,17 @@ bool DisassemblyInfo::IsUnconditionalJump()
 		case CpuType::Gba: return GbaDisUtils::IsUnconditionalJump(GetFullOpCode<CpuType::Gba>(), _flags);
 		case CpuType::Ws: return WsDisUtils::IsUnconditionalJump(GetFullOpCode<CpuType::Ws>());
 		case CpuType::MdM68k:
-		case CpuType::McdM68k: return MdDisUtils::IsUnconditionalJump(GetFullOpCode<CpuType::MdM68k>());
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: return MdDisUtils::IsUnconditionalJump(GetFullOpCode<CpuType::MdM68k>());
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: return Sh2DisUtils::IsUnconditionalJump((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return Sh2DisUtils::IsUnconditionalJump((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
 		case CpuType::MdZ80: return SmsDisUtils::IsUnconditionalJump(GetOpCode());
+		case CpuType::Atari: return AtariDisUtils::IsUnconditionalJump(GetOpCode());
+		case CpuType::Lynx: return LynxDisUtils::IsUnconditionalJump(GetOpCode());
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: return NdsDisUtils::IsUnconditionalJump(GetFullOpCode<CpuType::NdsArm9>(), _flags);
 	}
 
 	throw std::runtime_error("IsUnconditionalJump - Unsupported CPU type");
@@ -342,10 +436,17 @@ bool DisassemblyInfo::IsJump()
 		case CpuType::Gba: return GbaDisUtils::IsConditionalJump(GetFullOpCode<CpuType::Gba>(), _flags);
 		case CpuType::Ws: return WsDisUtils::IsConditionalJump(GetFullOpCode<CpuType::Ws>());
 		case CpuType::MdM68k:
-		case CpuType::McdM68k: return MdDisUtils::IsConditionalJump(GetFullOpCode<CpuType::MdM68k>());
+		case CpuType::McdM68k:
+		case CpuType::SaturnM68k: return MdDisUtils::IsConditionalJump(GetFullOpCode<CpuType::MdM68k>());
 		case CpuType::M32xMaster:
-		case CpuType::M32xSlave: return Sh2DisUtils::IsConditionalJump((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
+		case CpuType::M32xSlave:
+		case CpuType::SaturnMaster:
+		case CpuType::SaturnSlave: return Sh2DisUtils::IsConditionalJump((uint16_t)GetFullOpCode<CpuType::M32xMaster>());
 		case CpuType::MdZ80: return SmsDisUtils::IsConditionalJump(GetOpCode());
+		case CpuType::Atari: return AtariDisUtils::IsConditionalJump(GetOpCode());
+		case CpuType::Lynx: return LynxDisUtils::IsConditionalJump(GetOpCode());
+		case CpuType::NdsArm9:
+		case CpuType::NdsArm7: return NdsDisUtils::IsConditionalJump(GetFullOpCode<CpuType::NdsArm9>(), _flags);
 	}
 
 	throw std::runtime_error("IsJump - Unsupported CPU type");

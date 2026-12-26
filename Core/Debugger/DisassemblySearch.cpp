@@ -2,6 +2,7 @@
 #include "Debugger/Disassembler.h"
 #include "Debugger/DisassemblySearch.h"
 #include "Debugger/LabelManager.h"
+#include "Shared/Interfaces/IConsole.h"
 
 DisassemblySearch::DisassemblySearch(Disassembler* disassembler, LabelManager* labelManager)
 {
@@ -50,6 +51,25 @@ uint32_t DisassemblySearch::SearchDisassembly(CpuType cpuType, const char* searc
 
 	int32_t prevAddress = -1;
 
+	//The memory maps of the DS and the Saturn are large, mostly empty, and contain many copies of the RAM: only search in the first ones
+	bool isLargeMap = cpuType >= CpuType::NdsArm9 && cpuType <= CpuType::SaturnM68k;
+	IConsole* console = _disassembler->_console;
+	auto isCopy = [&](AddressInfo absAddress, int32_t cpuAddress) {
+		return isLargeMap && absAddress.Address >= 0 && console->GetRelativeAddress(absAddress, cpuType).Address != cpuAddress;
+	};
+	auto isSkipped = [&](int32_t bankStart) {
+		if(!isLargeMap) {
+			return false;
+		}
+		for(AddressInfo relAddress = { bankStart, memType }; relAddress.Address < bankStart + 0x10000; relAddress.Address += 0x1000) {
+			AddressInfo absAddress = console->GetAbsoluteAddress(relAddress);
+			if(absAddress.Address >= 0 && !isCopy(absAddress, relAddress.Address)) {
+				return false;
+			}
+		}
+		return true;
+	};
+
 	CodeLineData lineData = {};
 	int rowCounter = 0;
 
@@ -72,9 +92,13 @@ uint32_t DisassemblySearch::SearchDisassembly(CpuType cpuType, const char* searc
 				}
 			}
 
-			rowCounter++;
-
 			prevAddress = rows[i].CpuAddress;
+
+			if(isCopy(rows[i].Address, rows[i].CpuAddress)) {
+				continue;
+			}
+
+			rowCounter++;
 
 			_disassembler->GetLineData(rows[i], cpuType, memType, lineData);
 			if(lineData.Flags & LineFlags::BlockStart) {
@@ -137,7 +161,12 @@ uint32_t DisassemblySearch::SearchDisassembly(CpuType cpuType, const char* searc
 			nextBank = 0;
 		}
 		bank = (uint16_t)nextBank;
-		rows = _disassembler->Disassemble(cpuType, bank);
+		int32_t bankStart = (int32_t)bank << 16;
+		if(isSkipped(bankStart)) {
+			rows = { DisassemblyResult(bankStart, LineFlags::BlockStart) };
+		} else {
+			rows = _disassembler->Disassemble(cpuType, bank);
+		}
 		if(rows.empty()) {
 			return resultCount;
 		}

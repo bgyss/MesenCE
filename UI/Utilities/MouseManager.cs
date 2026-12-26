@@ -203,6 +203,8 @@ namespace Mesen.Utilities
 					InputApi.HasControlDevice(ControllerType.FamicomArkanoidController) ||
 					InputApi.HasControlDevice(ControllerType.NesArkanoidController) ||
 					InputApi.HasControlDevice(ControllerType.HoriTrack) ||
+					InputApi.HasControlDevice(ControllerType.AtariPaddles) ||
+					InputApi.HasControlDevice(ControllerType.AtariDrivingController) ||
 					InputApi.HasControlDevice(ControllerType.MdMouse)
 				);
 
@@ -229,7 +231,9 @@ namespace Mesen.Utilities
 					InputApi.HasControlDevice(ControllerType.SuperScope) ||
 					InputApi.HasControlDevice(ControllerType.BandaiHyperShot) ||
 					InputApi.HasControlDevice(ControllerType.MdMenacer) ||
-					InputApi.HasControlDevice(ControllerType.MdJustifier)
+					InputApi.HasControlDevice(ControllerType.MdJustifier) ||
+					InputApi.HasControlDevice(ControllerType.Atari7800LightGun) ||
+					InputApi.HasControlDevice(ControllerType.SaturnLightGun)
 				);
 
 				if(hasLightGun) {
@@ -240,6 +244,9 @@ namespace Mesen.Utilities
 					}
 				} else if(InputApi.HasControlDevice(ControllerType.OekaKidsTablet)) {
 					return CursorImage.Cross;
+				} else if(InputApi.HasControlDevice(ControllerType.NdsController)) {
+					//The mouse is the stylus: only hide it when it isn't used
+					return (DateTime.Now - _lastMouseMove).TotalSeconds > 5 ? CursorImage.Hidden : CursorImage.Cross;
 				}
 
 				if((DateTime.Now - _lastMouseMove).TotalSeconds > 1) {

@@ -3,6 +3,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Mesen.Config;
 using Mesen.Debugger.Utilities;
+using Mesen.Interop;
 using Mesen.Utilities;
 using Mesen.ViewModels;
 using System;
@@ -102,34 +103,25 @@ public partial class MemoryViewerFindViewModel : DisposableViewModel
 
 			case SearchDataType.Integer:
 				if(long.TryParse(SearchString, out long value)) {
-					switch(IntType) {
-						case SearchIntType.IntAuto:
-							if(value >= Int32.MinValue && value <= UInt32.MaxValue) {
-								return new SearchData(new byte[] { (byte)(value & 0xFF), (byte)((value >> 8) & 0xFF), (byte)((value >> 16) & 0xFF), (byte)((value >> 24) & 0xFF) });
-							} else if(value >= Int16.MinValue && value <= UInt16.MaxValue) {
-								return new SearchData(new byte[] { (byte)(value & 0xFF), (byte)((value >> 8) & 0xFF) });
-							} else if(value >= sbyte.MinValue && value <= byte.MaxValue) {
-								return new SearchData(new byte[] { (byte)(value & 0xFF) });
-							}
-							break;
+					bool isInt8 = value >= sbyte.MinValue && value <= byte.MaxValue;
+					bool isInt16 = value >= Int16.MinValue && value <= UInt16.MaxValue;
+					bool isInt32 = value >= Int32.MinValue && value <= UInt32.MaxValue;
 
-						case SearchIntType.Int32:
-							if(value >= Int32.MinValue && value <= UInt32.MaxValue) {
-								return new SearchData(new byte[] { (byte)(value & 0xFF), (byte)((value >> 8) & 0xFF), (byte)((value >> 16) & 0xFF), (byte)((value >> 24) & 0xFF) });
-							}
-							break;
+					//Any size: the smallest one that can contain the value - this finds the value in the bigger ones, too
+					int size = IntType switch {
+						SearchIntType.Int8 => isInt8 ? 1 : 0,
+						SearchIntType.Int16 => isInt16 ? 2 : 0,
+						SearchIntType.Int32 => isInt32 ? 4 : 0,
+						_ => isInt8 ? 1 : (isInt16 ? 2 : (isInt32 ? 4 : 0))
+					};
 
-						case SearchIntType.Int16:
-							if(value >= Int16.MinValue && value <= UInt16.MaxValue) {
-								return new SearchData(new byte[] { (byte)(value & 0xFF), (byte)((value >> 8) & 0xFF) });
-							}
-							break;
-
-						case SearchIntType.Int8:
-							if(value >= sbyte.MinValue && value <= byte.MaxValue) {
-								return new SearchData(new byte[] { (byte)(value & 0xFF) });
-							}
-							break;
+					if(size > 0) {
+						bool isBigEndian = _memToolsModel.Config.MemoryType.IsBigEndian();
+						byte[] data = new byte[size];
+						for(int i = 0; i < size; i++) {
+							data[isBigEndian ? size - 1 - i : i] = (byte)(value >> (i * 8));
+						}
+						return new SearchData(data);
 					}
 				}
 				break;

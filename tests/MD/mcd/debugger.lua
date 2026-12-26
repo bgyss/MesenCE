@@ -2,7 +2,8 @@
 --   - an exec callback on the sub CPU (cpuType mcdM68k) fires at its entry point ($000200);
 --   - the sub CPU's memory reads the program the main CPU copied into program RAM, through the
 --     sub CPU's address space (mcdMemory) and program RAM (mcdPrgRam);
---   - backup RAM, PCM RAM, word RAM and the CDC buffer are exposed with their sizes.
+--   - backup RAM, PCM RAM, word RAM and the CDC buffer are exposed with their sizes;
+--   - the code/data log of the ROM, which the debugger's windows show, contains the main CPU's code.
 -- Stops with code 0 when everything holds, 1 otherwise (printing what failed).
 local hits = 0
 local failures = {}
@@ -27,7 +28,8 @@ emu.addEventCallback(function()
   check(emu.read(0x200, emu.memType.mcdPrgRam) == 0x33, "mcdPrgRam[$200]")
   check(emu.read(0x201, emu.memType.mcdPrgRam) == 0xFC, "mcdPrgRam[$201]")
   check(emu.read(0x202, emu.memType.mcdMemory) == 0x12, "mcdMemory[$202]")
-  check(emu.read16(0x202, emu.memType.mcdMemory) == 0x3412, "mcdMemory word at $202 (little-endian read16)")
+  check(emu.read16(0x202, emu.memType.mcdMemory) == 0x1234, "mcdMemory word at $202")
+  check(emu.read32(0x200, emu.memType.mcdPrgRam) == 0x33FC1234, "mcdPrgRam 32-bit value at $200")
   check(emu.getMemorySize(emu.memType.mcdPrgRam) == 0x80000, "program RAM size")
   check(emu.getMemorySize(emu.memType.mcdWordRam) == 0x40000, "word RAM size")
   check(emu.getMemorySize(emu.memType.mcdBackupRam) == 0x2000, "backup RAM size")
@@ -37,6 +39,14 @@ emu.addEventCallback(function()
   -- A write through the sub CPU's address space lands in program RAM
   emu.write(0x7F00, 0x5A, emu.memType.mcdMemory)
   check(emu.read(0x7F00, emu.memType.mcdPrgRam) == 0x5A, "write through mcdMemory")
+  -- 16 and 32-bit values have the 68000's byte order
+  emu.write16(0x7F02, 0x1122, emu.memType.mcdMemory)
+  emu.write32(0x7F04, 0x33445566, emu.memType.mcdPrgRam)
+  check(emu.read(0x7F02, emu.memType.mcdPrgRam) == 0x11 and emu.read(0x7F03, emu.memType.mcdPrgRam) == 0x22, "write16")
+  check(emu.read32(0x7F02, emu.memType.mcdMemory) == 0x11223344 and emu.read16(0x7F06, emu.memType.mcdMemory) == 0x5566, "write32")
+  local entry = emu.read32(4, emu.memType.mdPrgRom)
+  local cdl = emu.getCdlData(emu.memType.mdPrgRom)
+  check(cdl[entry] & 1 == 1, "code log of the ROM at the reset vector's address")
   for _, f in ipairs(failures) do
     emu.log("FAIL " .. f)
   end

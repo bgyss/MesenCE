@@ -10,7 +10,7 @@ namespace Mesen.Debugger.Utilities
 		{
 			return new ContextMenuAction() {
 				ActionType = ActionType.MarkSelectionAs,
-				HintText = () => GetAddressRange(getSelStart(), getSelEnd()),
+				HintText = () => GetAddressRange(getMemType(), getSelStart(), getSelEnd()),
 				IsVisible = isVisible,
 				SubActions = new() {
 					new ContextMenuAction() {
@@ -35,11 +35,11 @@ namespace Mesen.Debugger.Utilities
 			};
 		}
 
-		private static string GetAddressRange(int start, int end)
+		private static string GetAddressRange(MemoryType memType, int start, int end)
 		{
-			string address = "$" + start.ToString("X2");
+			string address = "$" + memType.GetAddressText(start);
 			if(end > start) {
-				address += "-$" + end.ToString("X2");
+				address += "-$" + memType.GetAddressText(end);
 			}
 			return address;
 		}

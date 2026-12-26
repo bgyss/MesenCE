@@ -90,11 +90,15 @@ namespace Mesen.Debugger.ViewModels
 			DebugShortcutManager.RegisterActions(wnd, ViewMenuActions);
 
 			LabelManager.OnLabelUpdated += LabelManager_OnLabelUpdated;
+
+			//The DS's core only tells the debugger about each instruction when a window needs it
+			ConfigApi.SetDebuggerFlag(DebuggerFlags.ProcessorToolsEnabled, true);
 		}
 
 		protected override void DisposeView()
 		{
 			LabelManager.OnLabelUpdated -= LabelManager_OnLabelUpdated;
+			ConfigApi.SetDebuggerFlag(DebuggerFlags.ProcessorToolsEnabled, false);
 		}
 
 		private void LabelManager_OnLabelUpdated(object? sender, EventArgs e)
@@ -237,7 +241,7 @@ namespace Mesen.Debugger.ViewModels
 				CodeLabel? label = LabelManager.GetLabel((UInt32)func.Address.Address, func.Address.Type);
 
 				int hexCount = cpuType.GetAddressSize();
-				functionName = func.Address.Type.GetShortName() + ": $" + func.Address.Address.ToString("X" + hexCount.ToString());
+				functionName = func.Address.Type.GetShortName() + ": $" + func.Address.Type.GetAddressText(func.Address.Address, "X" + hexCount.ToString());
 				if(label != null) {
 					functionName = label.Label + " (" + functionName + ")";
 				}

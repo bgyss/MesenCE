@@ -34,6 +34,12 @@ enum class RomFormat
 	Ws,
 
 	Md,
+
+	Atari2600,
+	Atari7800,
+	Lynx,
+	Nds,
+	SaturnCdRom,
 };
 
 struct DipSwitchInfo

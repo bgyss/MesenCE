@@ -40,7 +40,12 @@ enum class FirmwareType
 	McdJapan,
 	M32xMasterBios,
 	M32xSlaveBios,
-	M32xVectorBios
+	M32xVectorBios,
+	LynxBootRom,
+	SaturnJapan,
+	SaturnUsaEurope,
+	SaturnKof95,
+	SaturnUltraman
 };
 
 struct MissingFirmwareMessage
@@ -390,6 +395,46 @@ public:
 		}
 	}
 
+	//Saturn BIOS (512 KiB). The emulation core reads the file itself: this only makes sure that it is there.
+	static bool LoadSaturnBios(Emulator* emu, string filename, bool isJapan)
+	{
+		vector<uint8_t> bios;
+		uint32_t size = 0x80000;
+		if(AttemptLoadFirmware(bios, filename, size)) {
+			return true;
+		}
+
+		MissingFirmwareMessage msg(filename.c_str(), isJapan ? FirmwareType::SaturnJapan : FirmwareType::SaturnUsaEurope, size);
+		emu->GetNotificationManager()->SendNotification(ConsoleNotificationType::MissingFirmware, &msg);
+
+		if(AttemptLoadFirmware(bios, filename, size)) {
+			return true;
+		}
+
+		MessageManager::DisplayMessage("Error", "Could not find the Sega Saturn BIOS (" + filename + ")");
+		return false;
+	}
+
+	//Two games have a part of their data in a cartridge (2 MiB)
+	static bool LoadSaturnCartridge(Emulator* emu, string filename)
+	{
+		vector<uint8_t> rom;
+		uint32_t size = 0x200000;
+		if(AttemptLoadFirmware(rom, filename, size)) {
+			return true;
+		}
+
+		MissingFirmwareMessage msg(filename.c_str(), filename == "mpr-18811-mx.ic1" ? FirmwareType::SaturnKof95 : FirmwareType::SaturnUltraman, size);
+		emu->GetNotificationManager()->SendNotification(ConsoleNotificationType::MissingFirmware, &msg);
+
+		if(AttemptLoadFirmware(rom, filename, size)) {
+			return true;
+		}
+
+		MessageManager::DisplayMessage("Error", "Could not find the file of this game's cartridge (" + filename + ")");
+		return false;
+	}
+
 	static bool LoadPceGamesExpressFirmware(Emulator* emu, vector<uint8_t>& biosRom)
 	{
 		string filename = "[BIOS] Games Express CD Card (Japan).pce";
@@ -476,6 +521,25 @@ public:
 		}
 
 		MessageManager::DisplayMessage("Error", "Could not find boot rom for the WonderSwan, skipping boot screen.");
+		return false;
+	}
+
+	static bool LoadLynxBootRom(Emulator* emu, vector<uint8_t>& bootRom)
+	{
+		string filename = "lynxboot.img";
+		uint32_t size = 0x200;
+		if(AttemptLoadFirmware(bootRom, filename, size)) {
+			return true;
+		}
+
+		MissingFirmwareMessage msg(filename.c_str(), FirmwareType::LynxBootRom, size);
+		emu->GetNotificationManager()->SendNotification(ConsoleNotificationType::MissingFirmware, &msg);
+
+		if(AttemptLoadFirmware(bootRom, filename, size)) {
+			return true;
+		}
+
+		MessageManager::DisplayMessage("Error", "Could not find the boot ROM of the Lynx, skipping boot screen.");
 		return false;
 	}
 

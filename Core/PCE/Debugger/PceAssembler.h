@@ -6,17 +6,17 @@
 
 class LabelManager;
 
-class PceAssembler final : public Base6502Assembler<PceAddrMode>
+class PceAssembler : public Base6502Assembler<PceAddrMode>
 {
 private:
 	string GetOpName(uint8_t opcode) override;
 	PceAddrMode GetOpMode(uint8_t opcode) override;
 	bool IsOfficialOp(uint8_t opcode) override;
-	void AdjustLabelOperand(AssemblerOperand& operand);
+	virtual void AdjustLabelOperand(AssemblerOperand& operand);
 	void AdjustLabelOperands(AssemblerLineData& op);
 	AssemblerSpecialCodes ResolveOpMode(AssemblerLineData& op, uint32_t instructionAddress, bool firstPass) override;
 
 public:
-	PceAssembler(LabelManager* labelManager);
+	PceAssembler(LabelManager* labelManager, CpuType cpuType = CpuType::Pce);
 	virtual ~PceAssembler() = default;
 };

@@ -52,6 +52,8 @@ namespace Mesen.Debugger.Utilities
 					return (Int32)Math.Min(Int32.MaxValue, Math.Max(v, Int32.MinValue));
 				} else if(targetType == typeof(UInt32)) {
 					return (UInt32)Math.Min(UInt32.MaxValue, Math.Max(v, UInt32.MinValue));
+				} else if(targetType == typeof(Int64)) {
+					return v;
 				}
 			}
 

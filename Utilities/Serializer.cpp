@@ -85,8 +85,8 @@ bool Serializer::LoadFrom(istream& file)
 		uint32_t compressedSize;
 		file.read((char*)&compressedSize, sizeof(compressedSize));
 
-		if(decompressedSize >= 1024 * 1024 * 10 || compressedSize >= 1024 * 1024 * 10) {
-			//Limit to 10mb the data's size
+		if(decompressedSize >= 1024 * 1024 * 100 || compressedSize >= 1024 * 1024 * 100) {
+			//Limit to 100mb the data's size (the DS's states are the biggest: 7 MB, and the game's save memory)
 			return false;
 		}
 
