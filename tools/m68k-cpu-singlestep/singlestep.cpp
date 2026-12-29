@@ -574,6 +574,26 @@ static int RunScenarios()
 		M68kRegisters a = c.GetRegisters();
 		check("STOP waits, an interrupt resumes after the operand (stacked PC = STOP+4)", stopped && stillStopped && !c.IsStopped() && a.Pc == 0x2604 && rd16(c, 0xFFFEFE) == 0x1004);
 	}
+	{
+		// An odd reset PC: the address error during reset processing halts the CPU (double bus
+		// fault, MC68000 UM 6.3.9). It used to escape Reset() as an exception and end the process
+		// (found by tools/fuzz/fuzz_rom_md, docs/research/robustness-verification-findings.md).
+		auto cHolder = std::make_unique<TestCpu>(); //heap: ~2 MiB dispatch table
+		TestCpu& c = *cHolder;
+		setup(c);
+		word(c, 6, 0x1001); // PC = 0x1001
+		bool threw = false;
+		try {
+			c.Reset();
+		} catch(...) {
+			threw = true;
+		}
+		bool halted = !threw && c.IsHalted();
+		if(halted) {
+			c.Step(); // a halted CPU stays halted
+		}
+		check("odd reset PC: address error during reset halts the CPU", halted && c.IsHalted());
+	}
 	return failures;
 }
 

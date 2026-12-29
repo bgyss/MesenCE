@@ -244,4 +244,12 @@ void GbNoiseChannel::Serialize(Serializer& s)
 	SV(_state.Timer);
 	SV(_state.Output);
 	SV(_dac);
+
+	//MesenCE: values no running channel holds would hang GbApu::Run, which steps by the smallest timer
+	//(a timer of 0 never advances; found by tools/fuzz/fuzz_state_gb)
+	if(!s.IsSaving()) {
+		if(_state.Timer == 0) {
+			_state.Timer = 1;
+		}
+	}
 }

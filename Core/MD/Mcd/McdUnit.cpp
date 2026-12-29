@@ -844,6 +844,10 @@ void McdUnit::Serialize(Serializer& s)
 	SV(_subCycles);
 	SV(_catchUpTarget);
 	SV(_deferredCount);
+	if(_deferredCount > MaxDeferredWrites) {
+		//A damaged or hostile save state: ApplyDeferredWrites would read past the queue
+		_deferredCount = 0;
+	}
 	for(uint8_t i = 0; i < MaxDeferredWrites; i++) {
 		SVI(_deferred[i].Clock);
 		SVI(_deferred[i].Reg);

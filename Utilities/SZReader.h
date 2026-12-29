@@ -16,6 +16,8 @@ private:
 	ISzAlloc _allocImp { SzAlloc, SzFree };
 	ISzAlloc _allocTempImp { SzAllocTemp, SzFreeTemp };
 
+	string GetEntryName(uint32_t index);
+
 protected:
 	bool InternalLoadArchive(void* buffer, size_t size);
 	vector<string> InternalGetFileList();

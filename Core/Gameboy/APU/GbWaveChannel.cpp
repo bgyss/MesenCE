@@ -259,4 +259,13 @@ void GbWaveChannel::Serialize(Serializer& s)
 	SVArray(_state.Ram, 0x10);
 	SV(_allowRamAccess);
 	SV(_dac);
+
+	//MesenCE: values no running channel holds would hang GbApu::Run, which steps by the smallest timer
+	//(a timer of 0 never advances; found by tools/fuzz/fuzz_state_gb)
+	if(!s.IsSaving()) {
+		_state.Frequency &= 0x7FF; //11 bits, as NRx3/NRx4 write it
+		if(_state.Timer == 0) {
+			_state.Timer = 1;
+		}
+	}
 }

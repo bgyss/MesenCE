@@ -63,6 +63,7 @@ public:
 	uint64_t GetElapsedApuCycles();
 
 	void Run();
+	void SyncAfterLoad();
 	void SetEnabled(bool enabled) { _overclockApuEnabled = enabled; }
 
 	void PlayQueuedAudio();

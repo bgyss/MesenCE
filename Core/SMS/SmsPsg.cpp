@@ -29,6 +29,15 @@ SmsPsg::SmsPsg(Emulator* emu, SmsConsole* console)
 	blip_set_rates(_rightChannel, _console->GetMasterClockRate(), SmsPsg::SampleRate);
 }
 
+//MesenCE: free the buffers (there was no destructor: each SMS/GG load leaked about 48 KB, found by
+//tools/fuzz/fuzz_rom_sms running out of memory)
+SmsPsg::~SmsPsg()
+{
+	blip_delete(_leftChannel);
+	blip_delete(_rightChannel);
+	delete[] _soundBuffer;
+}
+
 void SmsPsg::SetRegion(ConsoleRegion region)
 {
 	blip_clear(_leftChannel);

@@ -123,6 +123,7 @@ void NesConsole::Serialize(Serializer& s)
 
 	if(!s.IsSaving()) {
 		UpdateRegion(true);
+		_ppu->SyncAfterLoad(_cpu->GetMasterClock());
 	}
 }
 

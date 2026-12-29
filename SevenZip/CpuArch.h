@@ -100,6 +100,22 @@ Stop_Compiling_Bad_Endian
 
 #ifdef MY_CPU_LE_UNALIGN
 
+#if defined(__GNUC__) || defined(__clang__)
+/* MesenCE: loading an UInt32 through a misaligned UInt32* is undefined behavior (UBSan's alignment
+   check reports it in SzArEx_Open2 on x86-64). Types with alignment 1 tell the compiler the access may
+   be unaligned; on x86 it still emits a single load or store. */
+typedef UInt16 __attribute__((aligned(1), may_alias)) CUnalignedUInt16;
+typedef UInt32 __attribute__((aligned(1), may_alias)) CUnalignedUInt32;
+typedef UInt64 __attribute__((aligned(1), may_alias)) CUnalignedUInt64;
+
+#define GetUi16(p) (*(const CUnalignedUInt16 *)(const void *)(p))
+#define GetUi32(p) (*(const CUnalignedUInt32 *)(const void *)(p))
+#define GetUi64(p) (*(const CUnalignedUInt64 *)(const void *)(p))
+
+#define SetUi16(p, v) { *(CUnalignedUInt16 *)(void *)(p) = (v); }
+#define SetUi32(p, v) { *(CUnalignedUInt32 *)(void *)(p) = (v); }
+#define SetUi64(p, v) { *(CUnalignedUInt64 *)(void *)(p) = (v); }
+#else
 #define GetUi16(p) (*(const UInt16 *)(const void *)(p))
 #define GetUi32(p) (*(const UInt32 *)(const void *)(p))
 #define GetUi64(p) (*(const UInt64 *)(const void *)(p))
@@ -107,6 +123,7 @@ Stop_Compiling_Bad_Endian
 #define SetUi16(p, v) { *(UInt16 *)(p) = (v); }
 #define SetUi32(p, v) { *(UInt32 *)(p) = (v); }
 #define SetUi64(p, v) { *(UInt64 *)(p) = (v); }
+#endif
 
 #else
 

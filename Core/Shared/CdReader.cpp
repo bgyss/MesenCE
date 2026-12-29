@@ -128,6 +128,10 @@ bool CdReader::LoadCue(VirtualFile& cueFile, DiscInfo& disc)
 			}
 
 			vector<string> entry = StringUtilities::Split(line, ' ');
+			if(entry.size() < 2) {
+				MessageManager::Log("[CUE] Invalid PREGAP entry");
+				return false;
+			}
 
 			CueGapEntry gap = {};
 
@@ -155,6 +159,10 @@ bool CdReader::LoadCue(VirtualFile& cueFile, DiscInfo& disc)
 			}
 
 			vector<string> entry = StringUtilities::Split(line, ' ');
+			if(entry.size() < 3) {
+				MessageManager::Log("[CUE] Invalid INDEX entry");
+				return false;
+			}
 			CueIndexEntry idx = {};
 			try {
 				idx.Number = std::stoi(entry[1]);
@@ -179,6 +187,19 @@ bool CdReader::LoadCue(VirtualFile& cueFile, DiscInfo& disc)
 			}
 
 			files[files.size() - 1].Tracks[files[files.size() - 1].Tracks.size() - 1].Indexes.push_back(idx);
+		}
+	}
+
+	//MesenCE: a sheet with no FILE, or a FILE with no TRACK, has no track to end the disc or file
+	//with (an empty sheet indexed disc.Tracks[-1]; found by tools/fuzz/fuzz_cue)
+	if(files.empty()) {
+		MessageManager::Log("[CUE] No FILE entry");
+		return false;
+	}
+	for(CueFileEntry& file : files) {
+		if(file.Tracks.empty()) {
+			MessageManager::Log("[CUE] FILE entry without TRACK: " + file.Filename);
+			return false;
 		}
 	}
 

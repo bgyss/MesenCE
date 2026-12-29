@@ -14,7 +14,12 @@ int64_t BpsPatcher::ReadBase128Number(std::istream& file)
 		if(file.eof()) {
 			return -1;
 		}
-		result += (buffer & 0x7F) << shift;
+		if(shift > 49) {
+			//MesenCE: longer than any valid size (and the shifts below would overflow; found by
+			//tools/fuzz/fuzz_patch)
+			return -1;
+		}
+		result += (int64_t)(buffer & 0x7F) << shift;
 		shift += 7;
 		if(buffer & 0x80) {
 			break;
@@ -61,6 +66,12 @@ bool BpsPatcher::PatchBuffer(std::istream& bpsFile, vector<uint8_t>& input, vect
 
 	bpsFile.seekg(metadataSize, std::ios::cur);
 
+	//MesenCE: the output size comes from the patch. Refuse a patch for another input size before
+	//allocating (the input CRC check at the end rejected it anyway) and sizes past any ROM (found by
+	//tools/fuzz/fuzz_patch)
+	if(inputFileSize != (int64_t)input.size() || outputFileSize > MaxOutputSize) {
+		return false;
+	}
 	output.resize((size_t)outputFileSize);
 
 	uint32_t outputOffset = 0;
@@ -79,7 +90,8 @@ bool BpsPatcher::PatchBuffer(std::istream& bpsFile, vector<uint8_t>& input, vect
 			case 0:
 				//SourceRead
 				while(length--) {
-					if(outputOffset >= output.size()) {
+					if(outputOffset >= output.size() || outputOffset >= input.size()) {
+						//MesenCE: SourceRead past the end of the input read out of bounds (tools/fuzz/fuzz_patch)
 						return false;
 					}
 
@@ -97,6 +109,10 @@ bool BpsPatcher::PatchBuffer(std::istream& bpsFile, vector<uint8_t>& input, vect
 
 					uint8_t value = 0;
 					bpsFile.read((char*)&value, 1);
+					if(!bpsFile) {
+						//MesenCE: TargetRead past the end of the patch (it went on filling the output with zeros)
+						return false;
+					}
 
 					output[outputOffset++] = value;
 				}

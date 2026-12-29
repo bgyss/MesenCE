@@ -120,6 +120,14 @@ void GbApu::Run()
 	}
 }
 
+void GbApu::SyncAfterLoad()
+{
+	//MesenCE: a saved state always has _prevClockCount equal to the APU cycle count (saving runs the APU
+	//first). A state where it isn't made the next Run() step through up to 4 billion clocks, pushing the
+	//blip buffer time far past its end (tools/fuzz/fuzz_state_gb). Called once everything is loaded.
+	_prevClockCount = _gameboy->GetApuCycleCount();
+}
+
 void GbApu::UpdateOutput(GameboyConfig& cfg)
 {
 	int16_t baseLeftOutput =
@@ -526,6 +534,11 @@ void GbApu::Serialize(Serializer& s)
 	SV(_prevLeftOutput);
 	SV(_prevRightOutput);
 	SV(_clockCounter);
+	if(!s.IsSaving() && _clockCounter >= (uint32_t)blip_clocks_needed(_leftChannel, GbApu::MaxSamples)) {
+		//MesenCE: the clock counter is the time of the next audio change in the (just cleared) blip
+		//buffers; past their capacity, blip_add_delta wrote out of bounds (tools/fuzz/fuzz_state_gb)
+		_clockCounter = 0;
+	}
 	SV(_prevClockCount);
 	SV(_skipFirstEventCounter);
 	SV(_powerOnCycle);

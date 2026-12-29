@@ -14,7 +14,12 @@ int64_t UpsPatcher::ReadBase128Number(std::istream& file)
 		if(file.eof()) {
 			return -1;
 		}
-		result += (buffer & 0x7F) << shift;
+		if(shift > 49) {
+			//MesenCE: longer than any valid size (and the shifts below would overflow; found by
+			//tools/fuzz/fuzz_patch)
+			return -1;
+		}
+		result += (int64_t)(buffer & 0x7F) << shift;
 		shift += 7;
 		if(buffer & 0x80) {
 			break;
@@ -54,8 +59,16 @@ bool UpsPatcher::PatchBuffer(std::istream& upsFile, vector<uint8_t>& input, vect
 		return false;
 	}
 
+	//MesenCE: the output size comes from the patch. Refuse a patch for another input size before
+	//allocating (the input CRC check at the end rejected it anyway, after allocating up to the declared
+	//output size: a 28-byte patch asked for 807 MB) and sizes past any ROM, and copy only as much of
+	//the input as fits: an output smaller than the input overflowed the buffer. Found by
+	//tools/fuzz/fuzz_patch.
+	if(inputFileSize != (int64_t)input.size() || outputFileSize > MaxOutputSize) {
+		return false;
+	}
 	output.resize((size_t)outputFileSize);
-	std::copy(input.begin(), input.end(), output.begin());
+	std::copy(input.begin(), input.begin() + std::min(input.size(), output.size()), output.begin());
 
 	uint32_t pos = 0;
 	while((size_t)upsFile.tellg() < fileSize - 12) {
@@ -75,6 +88,10 @@ bool UpsPatcher::PatchBuffer(std::istream& upsFile, vector<uint8_t>& input, vect
 				return false;
 			}
 
+			if(pos >= output.size()) {
+				//MesenCE: a write past the declared output size (unchecked before; tools/fuzz/fuzz_patch)
+				return false;
+			}
 			output[pos] ^= xorValue;
 			pos++;
 

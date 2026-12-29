@@ -1,0 +1,4 @@
+FILE "track.bin" BINARY
+  TRACK 01 MODE1/2352
+    PREGAP
+    INDEX 01 00:00:00

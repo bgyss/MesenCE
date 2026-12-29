@@ -92,7 +92,10 @@ enum class ChrMemoryType
 	MapperRam,
 };
 
-enum MemoryAccessType
+//MesenCE: a fixed underlying type (int, the size it had) so any value a save state holds is a valid
+//MemoryAccessType: without one, loading an out-of-range value was undefined behaviour (found by
+//tools/fuzz/fuzz_state_nes). The save-state format is unchanged.
+enum MemoryAccessType : int
 {
 	Unspecified = -1,
 	NoAccess = 0x00,

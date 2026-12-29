@@ -365,6 +365,7 @@ run = '''
 set -euo pipefail
 [ -d bin/Tests ] || { echo "bin/Tests missing: run mise run test:ci once to clone MesenTests"; exit 1; }
 python3 -I tools/savestate-roundtrip/extract-mtp-roms.py bin/savestate-roms bin/Tests tests
+python3 -I tests/savestate/nes_multicart.py bin/savestate-roms/NES # mapper 49 / GN-45 registers (robustness findings R4.3)
 objdir=$(ls -d InteropDLL/obj.* | head -1)
 lib=$(ls "$objdir"/MesenCore.* | head -1)
 clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/savestate-roundtrip/roundtrip.cpp "$lib" -pthread -o bin/savestate-roundtrip
@@ -378,27 +379,67 @@ done
 exit $status
 '''
 
+[tasks."test:determinism"]
+description = "Random-input determinism: replay and save/load under seeded random pad input (mise run test:determinism -- [--seed S] [--runs R] [--frames N] [--saves K] [roms|archives|dirs]; default: the ROMs test:savestate-all and test:md-synthetic extract into bin/)"
+depends = ["core"]
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+objdir=$(ls -d InteropDLL/obj.* | head -1)
+lib=$(ls "$objdir"/MesenCore.* | head -1)
+mkdir -p bin
+clang++ -std=c++17 -O2 -Wno-undefined-inline -I. -ICore -IUtilities tools/determinism-check/determinism.cpp "$lib" -pthread -o bin/determinism-check
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/$objdir" LD_LIBRARY_PATH="$PWD/$objdir"
+havePath=0
+for a in "$@"; do [ -e "$a" ] && havePath=1; done
+if [ $havePath -eq 0 ]; then
+  # Redistributable ROMs: MesenTests' and tests/ (test:savestate-all extracts them), the synthetic
+  # Mega Drive cartridges (test:md-synthetic generates them)
+  for d in bin/savestate-roms/{NES,GB,SNES,SMS,PCE,WS} bin/md-synthetic; do [ -d "$d" ] && set -- "$@" "$d"; done
+  [ $# -gt 0 ] || { echo "no ROMs: pass paths, or run mise run test:savestate-all / test:md-synthetic first"; exit 2; }
+fi
+exec bin/determinism-check "$@"
+'''
+
+[tasks."test:fuzz"]
+description = "Loader fuzzing: build the libFuzzer harnesses and replay the regression inputs in tests/fuzz (fuzzing itself: tools/fuzz/run.sh)"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+make -f tools/fuzz/Makefile -j"$(getconf _NPROCESSORS_ONLN)"
+exec tools/fuzz/run.sh --regress
+'''
+
 [tasks.tla]
-description = "Model-check the TLA+ specs in docs/research/tla (NES DMA: MC_*.cfg, GB IRQ: GbIrq_*.cfg)"
+description = "Model-check the TLA+ specs in docs/research/tla (NES DMA: MC_*.cfg, GB IRQ: GbIrq_*.cfg, Sega CD catch-up: McdCatchUp_*.cfg)"
 dir = "docs/research/tla"
 run = '''
 #!/usr/bin/env bash
 set -uo pipefail
 meta=$(mktemp -d)
 trap 'rm -rf "$meta"' EXIT
+status=0
 check() { # <spec.tla> <configs...>
   local spec=$1; shift
   for cfg in "$@"; do
+    local out
+    out=$(tlc -config "$cfg" -workers auto -metadir "$meta/${cfg%.cfg}" "$spec" 2>&1)
     case "$cfg" in
       *_prefix_*) echo "=== $spec / $cfg  (pre-fix code: a violation is EXPECTED)" ;;
       *) echo "=== $spec / $cfg" ;;
     esac
-    tlc -config "$cfg" -workers auto -metadir "$meta/${cfg%.cfg}" "$spec" \
-      | grep -E "^Error|No error has been found|distinct states found" || true
+    grep -E "^Error|No error has been found|distinct states found" <<< "$out" || true
+    # A config for the current code must pass, a *_prefix_* config (old code) must be violated.
+    case "$cfg" in
+      *_prefix_*) grep -q "^Error: Invariant" <<< "$out" || { echo "UNEXPECTED: no violation"; status=1; } ;;
+      *) grep -q "No error has been found" <<< "$out" || { echo "UNEXPECTED: not a pass"; status=1; } ;;
+    esac
   done
 }
 check NesDmaScheduler.tla MC_*.cfg
 check GbIrqStateMachine.tla GbIrq_*.cfg
+check McdCatchUp.tla McdCatchUp_*.cfg
+exit $status
 '''
 
 [tasks.format]

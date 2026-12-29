@@ -17,6 +17,13 @@ void iNesLoader::LoadRom(RomData& romData, vector<uint8_t>& romFile, NesHeader* 
 	if(preloadedHeader) {
 		header = *preloadedHeader;
 	} else {
+		if(romFile.size() < sizeof(NesHeader)) {
+			//MesenCE: RomLoader only guarantees 15 bytes; a shorter file made dataSize wrap around and the
+			//CRC below read far past the buffer (found by tools/fuzz/fuzz_rom_nes)
+			romData.Error = true;
+			MessageManager::Log("[iNes] Invalid file (shorter than the header) - load operation cancelled.");
+			return;
+		}
 		memcpy((char*)&header, buffer, sizeof(NesHeader));
 		buffer += sizeof(NesHeader);
 		dataSize -= sizeof(NesHeader);

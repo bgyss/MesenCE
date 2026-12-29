@@ -866,6 +866,7 @@ public:
 	virtual ~NesCpu() = default;
 
 	uint64_t GetCycleCount() { return _state.CycleCount; }
+	uint64_t GetMasterClock() { return _masterClock; }
 	void SetMasterClockDivider(ConsoleRegion region);
 	void SetNmiFlag() { _state.NmiFlag = true; }
 	void ClearNmiFlag() { _state.NmiFlag = false; }

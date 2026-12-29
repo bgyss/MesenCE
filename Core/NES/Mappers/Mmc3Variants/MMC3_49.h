@@ -7,7 +7,10 @@ class MMC3_49 : public MMC3
 private:
 	uint8_t _selectedBlock = 0;
 	uint8_t _prgReg = 0;
-	uint8_t _prgMode = 0;
+	//MesenCE: was _prgMode, which hid MMC3::_prgMode: both were saved under the key "prgMode" and a
+	//loaded state gave this one MMC3's value (found by tools/determinism-check and the save-state
+	//round trip on Super HIK 4-in-1)
+	uint8_t _multicartPrgMode = 0;
 
 protected:
 	uint16_t RegisterStartAddress() override { return 0x6000; }
@@ -18,13 +21,17 @@ protected:
 		MMC3::Serialize(s);
 		SV(_selectedBlock);
 		SV(_prgReg);
-		SV(_prgMode);
+		SV(_multicartPrgMode);
+		if(!s.IsSaving()) {
+			//MesenCE: MMC3::Serialize maps the banks before this class's fields are loaded
+			UpdateState();
+		}
 	}
 
 	void Reset(bool softReset) override
 	{
 		_prgReg = 0;
-		_prgMode = false;
+		_multicartPrgMode = 0;
 		_selectedBlock = 0;
 		UpdateState();
 	}
@@ -38,7 +45,7 @@ protected:
 
 	void SelectPrgPage(uint16_t slot, uint16_t page, PrgMemoryType memoryType = PrgMemoryType::PrgRom) override
 	{
-		if(_prgMode) {
+		if(_multicartPrgMode) {
 			page &= 0x0F;
 			page |= 0x10 * _selectedBlock;
 		} else {
@@ -53,7 +60,7 @@ protected:
 			if(CanWriteToWorkRam()) {
 				_selectedBlock = (value >> 6) & 0x03;
 				_prgReg = (value >> 4) & 0x03;
-				_prgMode = value & 0x01;
+				_multicartPrgMode = value & 0x01;
 				UpdateState();
 			}
 		} else {

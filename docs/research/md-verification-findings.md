@@ -1995,3 +1995,20 @@ Mega Drive: 14 of 1,130 flagged, 6 reviewed.
 ### Results
 
 Mega Drive: 11 of 1,130 flagged, 8 reviewed. Sega CD 3 of 30, 32X 0 of 40.
+
+## C19: an odd reset PC ended the process; loader fuzzing and random-input determinism (2026-12-23)
+
+- **Found by:** the libFuzzer ROM harnesses (`tools/fuzz`, `fuzz_rom_md` and `fuzz_rom_32x`).
+  Details and the other systems' findings: `docs/research/robustness-verification-findings.md`
+  (R1.1).
+- **Bug:** a cartridge with an odd reset vector raised a 68000 address error inside
+  `M68kCore::Reset()`, where nothing caught it, so the process terminated.
+- **Source:** MC68000 User's Manual 6.3.9: an address error during reset processing is a double
+  bus fault, and the CPU halts.
+- **Fix:** `Reset()` halts the CPU.
+- **Tests:**
+  - the scenario "odd reset PC" in `test:m68k-cpu --scenarios` (fails on the old core);
+  - `tests/fuzz/rom_md/odd-reset-pc.bin` and `rom_32x` in `mise run test:fuzz`.
+- **Determinism:** `mise run test:determinism` ran 150 Mega Drive and 40 32X titles, each for 600
+  frames of random pad input with save/load at 3 random frames. Both properties held for all 190
+  titles.
